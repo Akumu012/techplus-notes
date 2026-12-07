@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Encryption use cases Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="18" y="26" width="24" height="20" rx="4"/><path class="" d="M22 26v-8a8 8 0 0 1 16 0v8"/><circle class="s" cx="30" cy="36" r="2.5"/><path class="" d="M6 14l6 6-6 6M58 14l-6 6 6 6"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 6.4</div>
+    <h1>Encryption use cases</h1>
+    <p class="lead">Encryption scrambles <b>plain text</b> into <b>cipher text</b>. Only people with the <b>key</b> can read it.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li><b>Encryption</b> turns readable plain text into unreadable cipher text. Only people with the key can read it.</li><li>The <b>Caesar cipher</b> shifts each letter. With a shift of 3, COMPTIA becomes FRPSWLD. You must know the shift to decrypt.</li><li>Modern encryption uses complex maths made by computers. <b>128-bit</b> keys (2 to the power 128) are the most common, and supercomputers cannot crack them.</li><li>Not everything needs encrypting (bank data and trade secrets yes, a business address no). Encrypting everything is costly, so know whether data is <b>at rest</b> or <b>in transit</b>.</li><li><b>At rest</b> (stored): encrypt the device, database, files or folders, use permissions and a lock screen. Keys must stay safe a long time. A session token disappears when you log out.</li><li><b>In transit</b> (moving): <b>HTTPS</b> protects browser to website. A <b>VPN</b> makes a safe tunnel so even ISP equipment cannot see your traffic.</li></ul></section>
+  <section class="panel" aria-label="Key words from the guide"><h2>Key words from the guide</h2><div class="rows"><div class="row A"><span class="e" aria-hidden="true">📄</span><span><b>Plaintext</b> readable data before encryption.</span></div><div class="row A"><span class="e" aria-hidden="true">🔀</span><span><b>Ciphertext</b> the scrambled, unreadable result.</span></div><div class="row B"><span class="e" aria-hidden="true">🧮</span><span><b>Algorithm</b> the steps used to scramble the data (in the Caesar cipher: shift every letter).</span></div><div class="row B"><span class="e" aria-hidden="true">🔑</span><span><b>Key</b> the secret value the algorithm uses (in the Caesar cipher: the number 3). Only people with the key can decrypt.</span></div><div class="row D"><span class="e" aria-hidden="true">🔓</span><span><b>Decrypt</b> turn ciphertext back into plaintext with the key.</span></div></div><p class="note">The guide says keys for <b>data at rest</b> are harder to protect, because they must stay secret for as long as the data is stored. A <b>session token</b> (session ID) is the opposite: it is <b>non-persistent</b> and is thrown away when you log out.</p></section>
+  <section class="panel" aria-label="The Caesar cipher: shift every letter by 3"><h2>The Caesar cipher: shift every letter by 3</h2><div class="flow"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path class="" d="M40 4v12h12"/><path class="" d="M22 28h22M22 36h22M22 44h14"/></svg><b>COMPTIA</b><small>plain text</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M32 46V18M20 30l12-12 12 12"/></svg><b>Shift 3 right</b><small>A→D, B→E, C→F</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M10 22c6-10 10-10 14 0s8 10 14 0 8-10 14 0M10 42c6-10 10-10 14 0s8 10 14 0 8-10 14 0"/></svg><b>FRPSWLD</b><small>cipher text</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="20" cy="32" r="14"/><circle class="p" cx="20" cy="32" r="5"/><path class="" d="M34 32h24M50 32v10M42 32v8"/></svg><b>Shift back 3</b><small>you must know the shift</small></div></div></section><section class="panel" aria-label="Modern encryption"><h2>Modern encryption</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 10c-4-6-16-4-16 6-6 2-8 12-2 16-2 8 8 14 14 8"/><path class="" d="M32 10c4-6 16-4 16 6 6 2 8 12 2 16 2 8-8 14-14 8"/><path class="" d="M32 10v40M22 24c4 0 6 2 6 6M42 24c-4 0-6 2-6 6M24 40c3 0 5-2 5-5M40 40c-3 0-5-2-5-5"/></svg><b>Complex maths</b><small>computers make the algorithms and the keys</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><text class="s" x="32" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="600">0101</text><text class="s" x="32" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="600">1100</text></svg><b>128-bit key</b><small>2 to the power 128 possible keys. The most common type</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="14" y="28" width="24" height="20" rx="4"/><path class="" d="M18 28v-8a8 8 0 0 1 16 0v8"/><circle class="s" cx="26" cy="38" r="2.5"/><rect class="t" x="40" y="40" width="0" height="0" rx="3"/><path class="" d="M10 62h44"/></svg><b>Unbreakable</b><small>even the fastest supercomputers cannot crack it</small></div></div></section><section class="panel" aria-label="Encrypt everything?"><h2>Encrypt everything?</h2><div class="grid"><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M18 33l10 10 20-22"/></svg><b>Needs it</b><small>bank account data, trade secrets (the Coca-Cola recipe)</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M14 14l36 36"/></svg><b>May not need it</b><small>a business address, grandma's recipes</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M24 6h16l-4 10c12 6 18 18 16 30-2 10-12 14-20 14s-18-4-20-14C10 34 16 22 28 16z"/><text class="s" x="32" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600">$</text></svg><b>Cost</b><small>encrypting all data is expensive. First know what state the data is in</small></div></div></section><section class="panel" aria-label="Protect it where it is"><h2>Protect it where it is</h2><div class="vs"><div class="col D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="10" width="48" height="40" rx="7"/><rect class="p" x="14" y="17" width="36" height="16" rx="3"/><text class="s" x="32" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">SSD</text><path class="" d="M16 41h12M44 41h4"/><rect class="s" x="24" y="50" width="16" height="6" rx="1.5"/></svg><h3>Data at rest</h3><div class="sub">stored on a device, server or the cloud</div><ul><li>Taxes in a database, archived photos, old notes</li><li>Encrypt the whole device, a database, or files and folders</li><li>Permissions list, mobile lock screen</li><li>Keys must stay safe a long time</li><li>A session token is short-lived: it disappears when you log out</li></ul></div><div class="col A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="2" y="16" width="36" height="30" rx="3"/><path class="t" d="M38 26h14l10 12v8H38z"/><circle class="p" cx="14" cy="50" r="6"/><circle class="p" cx="48" cy="50" r="6"/></svg><h3>Data in transit</h3><div class="sub">moving over a network (data in motion)</div><ul><li>Email, websites, remote login, moving files</li><li><b>HTTPS</b> encrypts browser to website (shopping, card numbers)</li><li><b>VPN</b> makes a safe tunnel so even ISP equipment cannot peek</li></ul></div></div></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Encrypt: plain text → cipher text. Decrypt needs the key.</li><li>Algorithm = the steps. Key = the secret the steps use.</li><li>Keys for stored data must stay safe a long time. Session tokens vanish at logout.</li><li>128-bit keys are the most common.</li><li>At rest = stored. In transit = moving.</li><li>HTTPS for websites. VPN for a private tunnel.</li></ul></section>
+  <footer>Summary of playlist videos #182–184 and CompTIA Tech+ guide lesson 2.3 (pages 2.3.1–2.3.2, Encryption; the password pages are on 6.3). Practice it in the Tech+ Study Deck: objective 6.4 flashcards and quiz.</footer>
+</main>
+
+</body></html>
