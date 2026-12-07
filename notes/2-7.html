@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Internet service types Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M6 32h52M32 6c-14 14-14 38 0 52M32 6c14 14 14 38 0 52M10 20h44M10 44h44"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 2.7</div>
+    <h1>Internet service types</h1>
+    <p class="lead">Six ways to get online. Pick by how the signal <b>travels to your home</b>.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li>An <b>ISP</b> (cable TV, phone or cell company) runs the equipment that brings the internet to your building and gives tech support. Many offer free email on their domain (you may lose it if you leave) and <b>tiered plans</b> (e.g. $50 basic, $100 for three times the speed).</li><li>Inside: a <b>modem</b> modulates/demodulates the signal for your devices, then a <b>router</b> shares it by cable and Wi-Fi. Fiber uses an <b>optical network terminal (ONT)</b> instead of a modem.</li><li>Compare ISPs by cost, reviews, independent reports, equipment and speed. Your ISP can see unencrypted traffic.</li><li>Speed = <b>bandwidth</b> (Mbps or Gbps, up and down) and <b>latency</b> (ping, in ms): 50 ms or less is fine, 10&ndash;20 ms is very good. Most plans are <b>asymmetric</b> (80&ndash;95% download). <b>Broadband</b> = fast and always on; the FCC says at least <b>100 Mbps down / 20 Mbps up</b>.</li><li><b>Cable</b> is the most popular; <b>fiber</b> is the fastest and <b>symmetric</b>; <b>DSL</b> fades with distance; <b>cellular</b> 5G puts the modem anywhere; <b>satellite</b> reaches almost anywhere but has 100 ms+ latency; <b>fixed wireless</b> needs a clear line of sight to a tower within 10 miles.</li></ul></section>
+  <section class="panel" aria-label="The six connections"><h2>The six connections</h2><div class="rows A"><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M4 50C20 50 24 14 32 14s12 36 28 36"/><path class="" d="M4 56C22 56 26 20 32 20s10 36 28 36"/><circle class="s" cx="32" cy="14" r="3"/><path class="" d="M32 4v4M22 8l3 3M42 8l-3 3"/></svg><span><b>Fiber</b> light in glass strands. Fastest and most reliable, equal up and down</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="10" width="52" height="34" rx="5"/><rect class="p" x="11" y="15" width="42" height="24" rx="2"/><path class="" d="M20 56h24M32 44v12"/><path class="" d="M24 6l8 6 8-6"/></svg><span><b>Cable</b> TV coax line. Fast, but shared with neighbours at busy times</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M10 40c0-10 8-16 22-16s22 6 22 16v6h-12v-6h-20v6H10z"/><rect class="t" x="22" y="44" width="20" height="12" rx="3"/><path class="" d="M32 24v-6"/></svg><span><b>DSL</b> phone line. Slower, and slower the farther you are</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M20 28l14-14 10 10-14 14z"/><path class="" d="M8 14l8 8M46 40l8 8M10 22l8-8M42 44l8-8"/><rect class="t" x="4" y="4" width="12" height="8" rx="1"/><rect class="t" x="48" y="52" width="12" height="8" rx="1"/><path class="" d="M22 46a14 14 0 0 1 14 12M22 38a22 22 0 0 1 22 22"/></svg><span><b>Satellite</b> works almost anywhere, but <b>high latency</b> (delay)</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="20" y="16" width="24" height="44" rx="5"/><rect class="p" x="24" y="22" width="16" height="28" rx="1.5"/><path class="" d="M32 4v8M32 4l-4 4M32 4l4 4"/><path class="" d="M12 12a24 24 0 0 0 0 24M52 12a24 24 0 0 1 0 24"/></svg><span><b>Cellular</b> 4G/5G, phone hotspot, home 5G router</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M32 8v48M24 56h16M32 20L20 52M32 20l12 32M24 36h16M26 44h12"/><circle class="s" cx="32" cy="8" r="3"/><path class="" d="M20 6a16 16 0 0 0 0 18M44 6a16 16 0 0 1 0 18"/></svg><span><b>Fixed wireless</b> tower to an antenna on your roof. Rural areas</span></div></div></section><section class="panel" aria-label="Typical wired speed"><h2>Typical wired speed</h2><div class="ladder"><div class="step B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:51px;height:51px;color:var(--ac)"><path class="t" d="M10 40c0-10 8-16 22-16s22 6 22 16v6h-12v-6h-20v6H10z"/><rect class="t" x="22" y="44" width="20" height="12" rx="3"/><path class="" d="M32 24v-6"/></svg><b>DSL</b><small>slowest</small></div><div class="step B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:62px;height:62px;color:var(--ac)"><rect class="t" x="6" y="10" width="52" height="34" rx="5"/><rect class="p" x="11" y="15" width="42" height="24" rx="2"/><path class="" d="M20 56h24M32 44v12"/><path class="" d="M24 6l8 6 8-6"/></svg><b>Cable</b><small>fast</small></div><div class="step B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:74px;height:74px;color:var(--ac)"><path class="" d="M4 50C20 50 24 14 32 14s12 36 28 36"/><path class="" d="M4 56C22 56 26 20 32 20s10 36 28 36"/><circle class="s" cx="32" cy="14" r="3"/><path class="" d="M32 4v4M22 8l3 3M42 8l-3 3"/></svg><b>Fiber</b><small>fastest</small></div></div></section><section class="panel" aria-label="Side by side: the numbers"><h2>Side by side: the numbers</h2><div class="tw"><table><thead><tr><th>Type</th><th>Carried by</th><th>Equipment</th><th>Speed</th><th>Latency</th></tr></thead><tbody><tr><td><b>Fiber</b></td><td>light in glass or plastic</td><td>fiber cable + router (ONT, no modem)</td><td>100 Mbps &ndash; 25 Gbps, symmetric</td><td>10&ndash;25 ms</td></tr><tr><td><b>Cable</b></td><td>copper coax</td><td>coax + modem + router</td><td>10 Mbps &ndash; 2 Gbps</td><td>10&ndash;50 ms</td></tr><tr><td><b>Cellular</b></td><td>radio from cell towers</td><td>modem + router</td><td>40&ndash;300 Mbps (5G)</td><td>1&ndash;30 ms</td></tr><tr><td><b>DSL</b></td><td>copper phone line</td><td>phone line + modem + router</td><td>5&ndash;30 Mbps (rarely 100)</td><td>20&ndash;50 ms</td></tr><tr><td><b>Fixed wireless</b></td><td>radio from a tower</td><td>outdoor antenna + modem + router</td><td>15&ndash;30 Mbps (up to 100); upload &le; 1 Mbps</td><td>20&ndash;60 ms</td></tr><tr><td><b>Satellite</b></td><td>satellites in orbit</td><td>dish + modem + router</td><td>12&ndash;250 Mbps down, about 3 up</td><td><b>100 ms+</b></td></tr></tbody></table></div><p class="note">Sorted fastest to slowest response. Satellite's delay comes from the long trip: dish &rarr; space &rarr; Earth server &rarr; space &rarr; dish.</p></section><section class="panel" aria-label="Speed words"><h2>Speed words</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M8 44a24 24 0 0 1 48 0z"/><path class="" d="M32 44l12-16"/><circle class="s" cx="32" cy="44" r="3"/></svg><b>Bandwidth</b><small>how much data per second, in Mbps or Gbps. Plans list download and upload</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="34" r="22"/><path class="" d="M32 34V20M26 6h12"/></svg><b>Latency (ping)</b><small>time for a signal to reach the server, in ms. &le; 50 ok, 10&ndash;20 very good. Gamers care</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M20 52V12M12 20l8-8 8 8M44 12v40M36 44l8 8 8-8"/><path class="t" d="M14 52h12M38 12h12"/></svg><b>Asymmetric</b><small>download 80&ndash;95%, upload the rest. YouTube creators need more upload</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M20 52V12M12 20l8-8 8 8M44 52V12M36 20l8-8 8 8"/></svg><b>Symmetric</b><small>same speed both ways: fiber, SDSL</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="18" width="52" height="28" rx="5"/><text class="s" x="32" y="37" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">100/20</text></svg><b>Broadband</b><small>fast, always on. FCC: &ge; 100 Mbps down, 20 Mbps up</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="26" width="24" height="16" rx="3"/><rect class="t" x="34" y="26" width="24" height="16" rx="3"/><path class="" d="M30 34h4M18 26v-8M46 26V14M42 18l4-4 4 4"/></svg><b>Modem &rarr; router</b><small>modem converts the ISP signal, router shares it by cable and Wi-Fi</small></div></div></section><section class="panel" aria-label="Details by type"><h2>Details by type</h2><div class="vs"><div class="col A"><h3>Cable</h3><div class="sub">the most popular</div><ul><li>Started as cable TV for rural areas</li><li>Coax: inner conductor, insulator, metal shield, plastic jacket</li><li>Screw-on <b>F-type</b> connector</li><li>Shared with neighbours, now rarely noticeable</li></ul></div><div class="col C"><h3>DSL</h3><div class="sub">one of the first broadband options</div><ul><li>Uses frequencies above voice on <b>twisted-pair</b> copper (twisting blocks interference)</li><li><b>ADSL</b> = asymmetric (homes). <b>SDSL</b> = symmetric (video and audio pros)</li><li><b>Attenuation</b>: weaker with distance from the exchange; max about 3 miles (5 km)</li><li><b>Microfilters</b> stop data and phone signals interfering</li></ul></div><div class="col D"><h3>Fiber</h3><div class="sub">the fastest</div><ul><li>Light at up to about 70% of light speed; core + reflective cladding (a mirror)</li><li>Connectors: <b>SC</b> (push/pull) and <b>LC</b> (smaller, tabbed); <b>SFP</b> modules in networks</li><li>Very reliable, long distances; not everywhere because it is costly to lay</li><li><b>FTTC</b>: fiber to a street cabinet, then <b>VDSL</b> on phone wire to the house</li></ul></div><div class="col B"><h3>Cellular, satellite, fixed wireless</h3><div class="sub">no cable to the house</div><ul><li><b>Cellular</b>: modem anywhere with power (near a window if weak); 5G now, 6G/6E growing; more ISP choice</li><li><b>Satellite</b>: HughesNet, Viasat, Starlink (2020). Dish on the roof. <b>Data caps</b>; storms, snow and dust interrupt it; bad for gaming</li><li><b>Fixed wireless</b>: weatherproof antenna, within <b>10 miles</b> of the tower, <b>clear line of sight</b>; costs more</li></ul></div></div><p class="note"><b>Setting up a SOHO router:</b> it needs three connections: data to the computer (Ethernet cable, RJ-45), data to the ISP (coax for cable, fiber for fiber, to the wall plate) and power.</p></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Fiber = fastest, cable = shared, DSL = phone line.</li><li>Satellite works anywhere but has high latency.</li><li>Cellular and fixed wireless fill rural gaps.</li><li>Modem converts, router shares. Fiber uses an ONT, not a modem.</li><li>Bandwidth = how much; latency = how long (ms). Broadband = 100/20 Mbps (FCC).</li><li>Fiber is symmetric; most others are asymmetric. ADSL vs SDSL.</li><li>DSL attenuation: about 3 miles max. Fixed wireless: 10 miles, line of sight.</li><li>Satellite: 100 ms+, data caps, weather. HughesNet, Viasat, Starlink.</li></ul></section>
+  <footer>Summary of playlist videos #71 and CompTIA lesson 3.3. Practice it in the Tech+ Study Deck: objective 2.7 flashcards and quiz.</footer>
+</main>
+
+</body></html>
