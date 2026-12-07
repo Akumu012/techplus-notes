@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech+ Study Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --bg:#eef1f4; --surface:#fff; --surface-2:#e4e9ee; --fg:#14202b; --muted:#566879; --line:#cbd5de; --a:#0b6e8a;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f161c; --surface:#17212a; --surface-2:#1f2c37; --fg:#e6edf2; --muted:#93a4b3; --line:#2c3b48; --a:#5cc0dc; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0f161c; --surface:#17212a; --surface-2:#1f2c37; --fg:#e6edf2; --muted:#93a4b3; --line:#2c3b48; --a:#5cc0dc; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 var(--font-body); padding:28px 16px 64px; }
+.wrap { max-width:48rem; margin:0 auto; }
+nav { font:500 .85rem var(--font-mono); display:flex; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+a { color:var(--a); }
+#doc { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:8px 24px 24px; overflow-wrap:anywhere; }
+h1 { font-size:clamp(1.7rem,6vw,2.3rem); line-height:1.15; margin:20px 0 10px; }
+h2 { margin-top:2.2em; padding-top:.6em; border-top:1px solid var(--line); font-size:1.4rem; }
+h3 { margin-top:1.8em; font-size:1.1rem; color:var(--a); }
+table { border-collapse:collapse; width:100%; font-size:.92rem; display:block; overflow-x:auto; }
+th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; }
+th { background:var(--surface-2); font-family:var(--font-mono); font-size:.8rem; }
+ul, ol { padding-left:1.3rem; }
+li { margin:3px 0; }
+li:has(> input[type=checkbox]) { list-style:none; margin-left:-1.3rem; }
+input[type=checkbox] { accent-color:var(--a); margin-right:6px; }
+code { font-family:var(--font-mono); background:var(--surface-2); padding:1px 5px; border-radius:4px; }
+footer { color:var(--muted); font-size:.85rem; margin-top:18px; }
+#fallback { white-space:pre-wrap; font-family:var(--font-mono); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">&larr; All notes</a><a href="deck/index.html">Study Deck</a></nav>
+  <article id="doc"><p class="muted">Loading the plan…</p></article>
+  <footer>Tick boxes are saved in this browser only. Unofficial study notes, not affiliated with or endorsed by CompTIA.</footer>
+</div>
+<script type="text/plain" id="src"># Tech+ 3-Week Study Plan
+
+This plan covers every numbered objective in all six CompTIA Tech+ (FC0-U71) domains in 17 study days, then spends Days 18–21 on review, two practice exams and weak spots, so you can sit the exam on Fri Nov 27, 2026. Day 1 is Fri Nov 6.
+
+Every objective and every Cement it line links to the [Tech+ Study Deck](deck/index.html): flashcards and a quiz for each objective, a review quiz for each domain, the written exercises with answers hidden until you check, and four timed checkpoints.
+
+## Exam facts and where to spend time
+
+The exam is up to 70 multiple-choice questions in 60 minutes, and you need 650 out of 900 to pass. Infrastructure and Security carry the most weight, so they get the most study time.
+
+| Domain | Weight | Objectives | Playlist videos | Study days |
+| --- | --- | --- | --- | --- |
+| 1.0 IT Concepts and Terminology | 13% | 1.1–1.4 | #2–21 (20) | Days 1–2 |
+| 2.0 Infrastructure | 24% | 2.1–2.9 | #22–92 (71) | Days 3–8, review Day 9 |
+| 3.0 Applications and Software | 18% | 3.1–3.5 | #93–125 (33) | Days 10–12 |
+| 4.0 Software Development Concepts | 13% | 4.1–4.4 | #126–151 (26) | Days 13–14 |
+| 5.0 Data and Database Fundamentals | 13% | 5.1–5.4 | #152–165 (14) | Day 15 |
+| 6.0 Security | 19% | 6.1–6.5 | #166–186 (21) | Days 16–17, review Day 18 |
+
+Objective numbers and the order of videos below come from the Certification Cynergy playlist itself (185 lessons, plus an intro video and a closing practice-exam pointer). Objective names follow CompTIA's version 2.0 objectives document.
+
+## The daily loop
+
+Every study day follows the same four steps, about 2 hours in total, so the material is tested three times before you move on. Days 9 and 18 have no new videos, so they are your buffer if a heavy day runs over.
+
+1. **Watch and note (60–75 min).** Watch that day's playlist videos and write notes in your own words, not a transcript.
+2. **Blank-page recall (10 min).** Close the video and write everything you remember from memory, then check it against your notes.
+3. **Cards and quiz (20 min).** Use the flashcards and quiz links under each objective, and write down why each wrong answer was wrong.
+4. **Next-morning flashcards (10 min).** Review yesterday's terms before starting new videos.
+
+## Week 1: Nov 6 – Nov 12 (domains 1–3 start)
+
+Each line is a playlist video: its number in the playlist, then its title. Videos are grouped under the objective number the playlist tags them with.
+
+- [ ] Day 1 done
+
+### Day 1 · Fri Nov 6 · Domain 1.0 IT Concepts and Terminology, part 1 (videos #2–9)
+
+- [ ] **1.1** **[Basics of computing](notes/1-1.html)** · *CompTIA lesson 1.2*
+
+* \#2 Basics of Computing
+* \#3 Input and Output
+* \#4 Processing
+* \#5 Storage
+
+Practice 1.1: [Flashcards](deck/index.html#o1-1) · [Quiz](deck/index.html#q1-1)
+
+**From the CompTIA guide** (lesson 1.2):
+
+- The computing cycle is **input → processing → storage → output**. The CPU works with the OS and apps, and repeats the cycle billions of times a second.
+- Input history: 1970s keyboard and typed commands; early 1980s graphical screens made the **mouse** the main input; then talk-to-text, touchpads, trackballs, stylus, touchscreens (which use your finger's electrical conductivity).
+- **GIGO** (garbage in, garbage out, since 1957): bad input gives bad output.
+- One processing step takes about a **nanosecond**. **RAM** holds what is in use now (volatile); **storage** keeps it with the power off.
+- Output devices: monitors, projectors, GPS, printers (ink or toner), 3D printers (plastic or resin). A **peripheral** sits outside the computer and connects by cable or wirelessly.
+
+* [ ] **1.2** **[Notational systems](notes/1-2.html)** · *CompTIA lesson 5.1*
+
+- \#6 Decimal
+- \#7 Binary
+- \#8 Hexadecimal
+- \#9 Octal
+
+Practice 1.2: [Flashcards](deck/index.html#o1-2) · [Quiz](deck/index.html#q1-2)
+
+**From the CompTIA guide** (lesson 5.1):
+
+- **Binary** (base-2) = 0 and 1, like a light switch. 1940s computers used **vacuum tubes**, one per on/off state.
+- A **bit** (small **b**) is the smallest unit; network speeds are in bits (300 **Mbps**). A **byte** (capital **B**) = **8 bits** = 256 values (0–255); storage is in bytes. 1,024 bytes = 1 KB (about 180 words), 1,024 KB = 1 MB, 1,024 MB = 1 GB.
+- **ASCII** turns characters into bytes (A = 65, a = 97) but has only **128 characters**, English only. **Unicode** gives every character in every language a number, emojis too (U+1F600).
+- **Hexadecimal** (base-16) = 0–9 then A–F (10–15); hex 10 = decimal 16, decimal 30 = 1E, 500 = 1F4. One hex digit = **4 bits** (1111 = F). Used for web colours, memory addresses, **MAC addresses** and IPv6.
+- **Octal** (base-8) = 0–7; used in low-level code and for **Linux/UNIX file permissions** (read, write, execute).
+
+**Cement it:** convert 10 numbers between binary, decimal and hex by hand (1.2). [Open the conversions](deck/index.html#c1)
+
+- [ ] Day 2 done
+
+### Day 2 · Sat Nov 7 · Domain 1.0 IT Concepts and Terminology, part 2 (videos #10–21)
+
+- [ ] **1.3** **[Units of measure](notes/1-3.html)** · *CompTIA lesson 8.1*
+
+* \#10 Common Units of Measure
+* \#11 Storage Units
+* \#12 Throughput Units
+* \#13 Processing Speeds
+
+Practice 1.3: [Flashcards](deck/index.html#o1-3) · [Quiz](deck/index.html#q1-3)
+
+**From the CompTIA guide** (lesson 8.1):
+
+- **Storage** is measured in **bytes**, counted in 1,024s because computers count in binary (2¹⁰ = 1024): KB → MB → GB → TB → PB → EB → ZB → YB. Text files are KB, music and photos MB, videos GB. IT writing leaves commas out of big numbers.
+- **Throughput** = how much data actually moves in a set time; **bandwidth** = the most a link can carry at once (bus analogy: seats vs passengers carried all day).
+- Speed is in **bits per second**: **Kbps** (slow links), **Mbps** (home internet, Wi-Fi), **Gbps** (PC buses, fast networks), **Tbps** (links between data centres, cities, countries).
+- Throughput is cut by latency, **retransmissions**, protocol overhead and **congestion**; a network is only as fast as its **weakest link** (e.g. old CAT 3 cable).
+- **Processing speed** is in **Hertz** (cycles per second); the master clock sends a **square wave**. Early CPUs were MHz; today's run **2–4 GHz** (fastest about 6 GHz). Heat limits speed; servers use the same CPUs but several of them.
+
+* [ ] **1.4** **[Troubleshooting methodology](notes/1-4.html)** · *CompTIA lesson 6.4*
+
+- \#14 Troubleshooting Methodology
+- \#15 Identify the Problem
+- \#16 Research Knowledge Base
+- \#17 Establish and Test Theories
+- \#18 Establish a Plan of Action
+- \#19 Implement the Solution
+- \#20 Verify Full System Functionality
+- \#21 Document Findings
+
+Practice 1.4: [Flashcards](deck/index.html#o1-4) · [Quiz](deck/index.html#q1-4)
+
+**From the CompTIA guide** (lesson 6.4):
+
+- Use a standard operating procedure (**SOP**) such as the CompTIA methodology, in order: identify the problem → theory of probable cause → test it → plan and implement (or **escalate**) → verify, add **preventive measures** → **document**.
+- **Identify**: interview users, **duplicate** the problem, note symptoms and error messages one at a time, check **recent changes** (Windows Update History, new apps) and the **knowledge base**; judge how many people are affected.
+- **Theory**: **question the obvious** (cable unplugged? reboot?), consider several approaches (e.g. boot a Linux flash drive to rule out the OS), and work from **one end of the system** to the other. Not confirmed → new theory or ask for help.
+- **Plan and fix**: check tools, admin rights, approvals and downtime (temporary fix now, permanent after hours); think about side effects; **back up data first**; change **one thing at a time**; escalate what you can't fix.
+- **Verify**: have the user run their normal tasks, watch for new problems the fix caused, prevent a repeat (e.g. replace the cable with a broken clip). **Document** as you go, including what didn't work.
+
+**Cement it:** write the troubleshooting steps in order from memory (1.4), then take the [Domain 1 review quiz](deck/index.html#d1). [Open the troubleshooting exercise](deck/index.html#c1)
+
+- [ ] Day 3 done
+
+### Day 3 · Sun Nov 8 · Domain 2.0 Infrastructure, part 1 (videos #22–30)
+
+- [ ] **2.1** **[Common computing devices](notes/2-1.html)** · *CompTIA lessons 1.2, 1.3, 11.1*
+
+* \#22 Computing Devices
+* \#23 IoT
+
+Practice 2.1: [Flashcards](deck/index.html#o2-1) · [Quiz](deck/index.html#q2-1)
+
+**From the CompTIA guide** (lessons 1.2, 1.3, 11.1):
+
+- Every device has a motherboard, a processor and storage; **computers** differ from mobile devices mainly by their **ports** for peripherals.
+- **Desktop**: easy to upgrade and cool, room for drives, but heavy and no battery. **Laptop**: portable with battery, screen and webcam, but harder to repair, pricier and usually less powerful. **2-in-1 hybrid**: the screen flips back into a tablet, costs more.
+- **Server**: serves many users (websites, email, databases) with **redundant** drives and power supplies. **Tablet**: special OS you cannot change or upgrade. **eReader**: e-ink, days of battery. **Wearables** work best paired with a phone.
+- **Game console**: a GPU-powered computer, usually only storage is upgradable. **VR** replaces your world, **AR** adds to it, **mixed reality** (Apple Vision Pro, Meta Quest) does both.
+- **IoT** = sensors + a network (bulbs, cameras, doorbells, locks, speakers, TVs, fridges, cars, medical monitors); took off with home Wi-Fi in the early 2000s; must be secured.
+- Emerging: **quantum** computers use qubits (1 and 0 at once) and could break today's encryption; robots and automation usually do one job (an arm, a cart, a lift).
+
+* [ ] **2.2** **[Internal components](notes/2-2.html)** · *CompTIA lessons 1.2, 5.2, 8.2, 8.3, 11.1*
+
+- \#24 Motherboard
+- \#25 BIOS
+- \#26 RAM
+- \#27 CPU
+- \#28 GPU
+- \#29 Internal Storage
+- \#30 NIC
+
+Practice 2.2: [Flashcards](deck/index.html#o2-2) · [Quiz](deck/index.html#q2-2)
+
+**From the CompTIA guide** (lessons 5.2, 8.2, 11.1):
+
+- **Motherboard** = the computer's spine. **ATX** about 12 x 9 in, **micro-ATX** about 9 x 9 in, both with a 24-pin power connector. Proprietary (laptops, Dell, HP) vs standardized boards. **ZIF** socket holds the CPU. **Buses** carry power, data and clock timing; **PCIe** slots x1 to x16, each version twice as fast.
+- **BIOS/UEFI** firmware runs **POST** first; UEFI is the modern one (big drives, mouse, secure boot). Update it by **flashing** the ROM chip.
+- **CPU**: GHz (most 2–4 GHz), 64-bit; Intel **LGA** pads, AMD **PGA** pins; Apple silicon has unified memory; **ARM** in phones. Speed-ups: cores, hyperthreading, cache. Cooled by heatsink, thermal paste, fan.
+- **RAM** volatile, fast, removable **DIMM** sticks, **DDR**1–5 each twice as fast; 8 GB for one program, 16 GB for multitasking; Apple solders it. **ROM** non-volatile and permanent. Crashes? Run **Windows Memory Diagnostic**.
+- **GPU**: integrated graphics share RAM; a dedicated card (PCIe x16, own GDDR6 memory) for gaming, video, 3D and AI. 1080p = 1920 x 1080, 4K = 3840 x 2160.
+- **NIC**: built in or a PCIe x1 / USB adapter; wired RJ-45 or wireless; has a **MAC address**; 1 Gbps typical. Wireless drivers may need downloading on a second computer.
+
+**Cement it:** draw a motherboard from memory and label each part (2.2). [Open the exercises](deck/index.html#c2)
+
+- [ ] Day 4 done
+
+### Day 4 · Mon Nov 9 · Domain 2.0 Infrastructure, part 2 (videos #31–41)
+
+- [ ] **2.3** **[Storage types](notes/2-3.html)** · *CompTIA lessons 1.2, 5.5, 8.1, 8.2, 8.3*
+
+* \#31 Volatility
+* \#32 Storage Types
+* \#33 Hard Disk Drive
+* \#34 Solid State Drive
+* \#35 NVMe
+* \#36 Optical Drive
+* \#37 Flash Drive
+* \#38 Local Network Storage
+* \#39 Cloud Storage
+* \#40 Read and Write
+* \#41 ROM
+
+Practice 2.3: [Flashcards](deck/index.html#o2-3) · [Quiz](deck/index.html#q2-3)
+
+**From the CompTIA guide** (lessons 1.2, 8.3, 11.1):
+
+- **SATA** connects drives to the motherboard and supports **hot-swapping**. SSDs connect by **M.2** (the shape) or SATA; **NVMe** is the fast SSD protocol; M.2 + NVMe over **PCIe** is fastest.
+- **HDD**: magnetic platters, cheap and big (20 TB+) but moving parts; 3.5 in at 7200 RPM (desktop), 2.5 in at 5400 RPM (laptop). **SSD**: flash, faster and longer lasting, costs more per GB.
+- **Optical** uses light: CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB; backwards-compatible; -R/-RW discs can be written. **Flash drives** and **external drives** (500 GB to 10 TB+) use USB-A or USB-C.
+- **Network storage**: **SAN** = fast, central, block-level, often fiber; **NAS** = a box on the LAN with **RAID**, back it up off-site; **file server** up 24/7.
+- **Cloud storage** = renting space on another company's computer (iCloud, Google Drive, OneDrive, Dropbox, Box): elasticity, scalability, version history, sharing; drawbacks are cost and data centres' electricity, water and land use.
+- New storage: **HAMR** (a laser heats the platter; Seagate, 2024, 16 TB) and **3D flash** (stacked layers).
+
+**Cement it:** make a table of volatile vs non-volatile storage covering RAM, ROM, HDD, SSD, NVMe, optical and flash (2.3). [Open the exercises](deck/index.html#c2)
+
+- [ ] Day 5 done
+
+### Day 5 · Tue Nov 10 · Domain 2.0 Infrastructure, part 3 (videos #42–51)
+
+- [ ] **2.4** **[Peripheral installation](notes/2-4.html)** · *CompTIA lessons 8.3, 8.4, 8.5*
+
+* \#42 Device Setup
+* \#43 Printer and Scanner
+* \#44 Keyboard
+* \#45 Mouse
+* \#46 Camera
+* \#47 External Hard Drive
+* \#48 Speakers and Headsets
+* \#49 Displays
+* \#50 Installation Types
+* \#51 Power Redundancy
+
+Practice 2.4: [Flashcards](deck/index.html#o2-4) · [Quiz](deck/index.html#q2-4)
+
+**From the CompTIA guide** (lessons 8.4, 8.5):
+
+- Keyboards and mice: touchpad or **trackpoint**, mechanical and ergonomic keyboards; layouts **QWERTY**, **AZERTY**, **Dvorak**; wireless by one USB **RF** adapter or Bluetooth; wired cables give power.
+- Video: **HDMI** and **DisplayPort** carry audio + video, VGA does not. **Casting**: Google Cast, AirPlay, Miracast. Projectors **mirror** or **span**. 3.5 mm jacks: **pink = mic in, green = speakers out**. **SPDIF** = high-end digital audio.
+- Printers: **laser** (toner, drum, fuser; offices) vs **inkjet** (ink droplets; homes); colours cyan, magenta, yellow; duplex saves paper. **OCR** turns scans into text; an **ADF** feeds a stack. One IP address, so not wired + wireless network at once.
+- **UPS**: battery backup that also filters surges; rated in **VA** and **run time**; tells the PC over USB to shut down safely.
+- **Plug-and-Play**: Windows reads the hardware ID and loads a driver. Problems show in **Device Manager** (yellow warning). Get missing drivers from the maker with the exact make, model and Windows version (32/64-bit); drivers must be **digitally signed**. USB is **hot-swappable**.
+
+**Cement it:** list each peripheral in 2.4 and how it connects. [Open the exercises](deck/index.html#c3)
+
+- [ ] Day 6 done
+
+### Day 6 · Wed Nov 11 · Domain 2.0 Infrastructure, part 4 (videos #52–67)
+
+- [ ] **2.5** **[Input/output interfaces](notes/2-5.html)** · *CompTIA lessons 3.3, 5.2, 5.3, 5.4, 8.4*
+
+* \#52 Device Interfaces
+* \#53 Electrical Signals
+* \#54 RJ-45
+* \#55 SPF
+* \#56 Networking Tools
+* \#57 Bluetooth
+* \#58 NFC
+* \#59 802.11X
+* \#60 USB
+* \#61 Thunderbolt
+* \#62 Lightning
+* \#63 VGA
+* \#64 DVI
+* \#65 HDMI
+* \#66 DisplayPort
+* \#67 Mirroring and Casting
+
+Practice 2.5: [Flashcards](deck/index.html#o2-5) · [Quiz](deck/index.html#q2-5)
+
+**From the CompTIA guide** (lessons 3.3, 5.2, 5.3, 5.4, 8.4):
+
+- A network needs **media** (cable or Wi-Fi), an **interface** (NIC) and shared **protocols**. Wired = Ethernet with **RJ-45** plugs; a desktop without Wi-Fi can use a USB wireless adapter. Bluetooth earbuds or a car = a **PAN**.
+- Ethernet = 8 wires in 4 twisted pairs, wired **T568A** (green on pins 1–2) or **T568B** (orange on 1–2, more common); never mix them. Tools: **crimper**, **punch-down**, **cable tester**, **toner probe**.
+- Connectors: coax uses the screw-on **F-type**; fiber uses **SC** (push/pull) and **LC** (smaller, tabbed); **SFP** modules are hot-swappable, copper or fiber.
+- An **access point** lets wireless devices join; several APs = a **mesh**. **NFC** works under 2 inches. Wi-Fi = **IEEE 802.11**: n = Wi-Fi 4, ac = 5, ax = 6/6E, be = 7.
+- Video and audio: VGA and DVI video only; HDMI and DisplayPort carry both. **Thunderbolt** uses USB-C (fast data, charging, several monitors); **Lightning** is being replaced by USB-C (EU rule, 2021).
+
+**Cement it:** make a table of every interface in 2.5 with what it connects and whether it is wired or wireless. [Open the exercises](deck/index.html#c3)
+
+- [ ] Day 7 done
+
+### Day 7 · Thu Nov 12 · Domain 2.0 Infrastructure, part 5 (videos #68–80)
+
+- [ ] **2.6** **[Virtualization and cloud](notes/2-6.html)** · *CompTIA lessons 5.5, 6.1*
+
+* \#68 Virtualization
+* \#69 Deployment Models
+* \#70 Cloud Service Types
+
+Practice 2.6: [Flashcards](deck/index.html#o2-6) · [Quiz](deck/index.html#q2-6)
+
+**From the CompTIA guide** (lesson 5.5):
+
+- One real computer (**host**) runs separate **virtual machines** (**guests**); each guest OS thinks it has its own CPU, RAM, storage and network, and a problem in one does not reach the others.
+- **Type 1** hypervisor = bare metal, on the hardware directly: faster and more secure (servers). **Type 2** = an app inside Windows or macOS, uses more resources. Examples: **Hyper-V**, VMware, VirtualBox. macOS cannot be a guest.
+- Uses: several servers on one box, malware **virtual labs**, **legacy** software, **sandbox** testing, resettable training labs. **Containers** are lighter: one shared OS, only what each app needs.
+- **On-premises** = you own and run it (lower long-term cost, full control) vs **cloud**. **SaaS** = Gmail; **PaaS** = a ready platform for developers; **IaaS** = rented servers, routers, storage (**AWS**, **Azure**). **Public**, **private** or **hybrid** cloud.
+
+* [ ] **2.7** **[Internet service types](notes/2-7.html)** · *CompTIA lesson 3.3*
+
+- \#71 Internet Service
+
+Practice 2.7: [Flashcards](deck/index.html#o2-7) · [Quiz](deck/index.html#q2-7)
+
+**From the CompTIA guide** (lesson 3.3):
+
+- An **ISP** gives internet access (often free email on its domain, tiered speed plans). A **modem** converts the signal, a **router** shares it by cable and Wi-Fi.
+- Speed = **bandwidth** (Mbps/Gbps, usually **asymmetric**: 80–90% download) and **latency** (ping, in ms: under 50 is fine, 10–20 very good). **Broadband** (FCC) = at least 100 Mbps down / 20 up.
+- **Cable** (coax, F-type): 10 Mbps–2 Gbps, 10–50 ms, shared with neighbours, most popular. **DSL** (phone lines, twisted pair): 5–30 Mbps, 20–50 ms, ADSL vs SDSL, **attenuation** limits it to about 3 miles.
+- **Fiber** (light; SC/LC; an ONT instead of a modem): 100 Mbps–25 Gbps, 10–25 ms, **symmetric**, fastest; FTTC + VDSL where fiber stops at the street.
+- **Cellular** 5G: 40–300 Mbps, modem anywhere with power. **Satellite** (HughesNet, Viasat, Starlink): rural option, 100 ms+ latency, data caps, weather. **Fixed wireless**: antenna within 10 miles with clear line of sight, 15–30 Mbps, costs more.
+
+* [ ] **2.8** **[Basic networking concepts](notes/2-8.html), part 1** · *CompTIA lessons 2.2, 3.1, 3.3, 4.3, 5.2, 5.3, 5.4*
+
+- \#72 Basics of Network Communication
+- \#73 LAN and WAN
+- \#74 Basics of Packet Transmission
+- \#75 Networking Devices
+- \#76 Modem
+- \#77 Switch
+- \#78 Access Point
+- \#79 Router
+- \#80 SOHO Network
+
+**Cement it:** write a one-line definition and example for each cloud service type (2.6), and draw a home network showing modem, router, switch and access point (2.8). [Open the exercises](deck/index.html#c4)
+
+## Week 2: Nov 13 – Nov 19 (domains 2–4)
+
+- [ ] Day 8 done
+
+### Day 8 · Fri Nov 13 · Domain 2.0 Infrastructure, part 6 (videos #81–92)
+
+- [ ] **2.8** **[Basic networking concepts](notes/2-8.html), part 2** · *CompTIA lessons 2.2, 3.1, 3.3, 4.3, 5.2, 5.3, 5.4*
+
+* \#81 Network Firewall
+* \#82 MAC Address
+* \#83 IP Address
+* \#84 HTTP and HTTPS
+* \#85 POP3, IMAP, and SMTP
+* \#86 FTP, FTPS, and SFTP
+* \#87 Logical Ports
+* \#88 Networking Models
+
+Practice 2.8: [Flashcards](deck/index.html#o2-8) · [Quiz](deck/index.html#q2-8)
+
+**From the CompTIA guide** (lessons 2.2, 3.1, 4.3, 5.2, 5.3):
+
+- A computer needs network **media**, an **interface** (NIC) and shared **protocols**. The internet runs on **TCP/IP** (early 1980s), which keeps **data integrity**. Internet = the roads, the **Web** = the shops (Tim Berners-Lee, 1990); pages are **HTML**, fetched with **HTTP**.
+- **Client-server** (clients ask, an always-on server answers) vs **peer-to-peer** (equals share). Sizes: **PAN** < **LAN** (one building, switch) < **MAN** (city/campus) < **WAN** (joins LANs; the internet is the biggest). **Intranet** = private LAN; **SOHO** = small office/home office; **VPN** = encrypted tunnel to a WAN.
+- Devices: **modem** (ISP ↔ LAN), **router** (between networks by IP; consumer = wired + wireless, commercial = wired only), **switch** (one device by **MAC**; hubs sent to all; **PoE**; managed switches do **VLANs**), **access point**, **firewall**.
+- **Firewalls** filter by source, destination and protocol. Hardware = whole network at the edge; software = one PC (Windows Defender Firewall); web application firewall for web apps. Private vs public profiles.
+- **MAC** = permanent, 48-bit hex, from the maker. **IP** = logical, static or **DHCP**; **IPv4** 32-bit dotted decimal (running out), **IPv6** 128-bit hex.
+- Ports: 21 FTP, 22 SSH, 23 Telnet, 25/587 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS; **port forwarding** (3389 RDP). SMTP sends, POP3 downloads, IMAP syncs. **FTP** sends files and passwords in plain text, so use **FTPS/SFTP**.
+
+* [ ] **2.9** **[Small wireless networks](notes/2-9.html)** · *CompTIA lesson 5.4*
+
+- \#89 Wireless Networks
+- \#90 Wireless Speed Limitations
+- \#91 Wireless Frequency Bands
+- \#92 Interference and Attenuation
+
+Practice 2.9: [Flashcards](deck/index.html#o2-9) · [Quiz](deck/index.html#q2-9)
+
+**From the CompTIA guide** (lesson 5.4):
+
+- A small **WLAN** spreads one internet connection in a circle around the router: shared files, printing and remote access. A weak spot (e.g. a flaky printer far away) is fixed with a cable or an extra **access point**.
+- Radio waves have **amplitude**, **frequency** and **phase**; **modulation** changes them to carry data. Wi-Fi = **IEEE 802.11**: **n** = Wi-Fi 4 (2009, 600 Mbps, first dual-band 2.4 + 5 GHz), **ac** = Wi-Fi 5 (5 GHz only), **ax** = Wi-Fi 6/6E (adds 6 GHz, 9.6 Gbps), **be** = Wi-Fi 7. Box speeds are theoretical maximums.
+- **2.4 GHz** = longest range but crowded (cordless phones, microwaves, Bluetooth). **5 GHz** = more channels, less interference, faster, shorter range. **6 GHz** = even more channels, lower latency, needs a 6E router **and** device.
+- **Latency** (lag, tested with **ping**, in ms): single digits excellent, under 50 good, over 150 noticeable; gamers care most.
+- **Attenuation** = weaker signal with distance, walls, ceilings, trees. **Interference** = microwaves, baby monitors, neighbours' Wi-Fi. Both lower bars and speed.
+
+**Cement it:** make a table of protocols and what each is for: HTTP/HTTPS, POP3, IMAP, SMTP, FTP, FTPS, SFTP (2.8), and note the Wi-Fi frequency bands with their trade-offs (2.9). [Open the exercises](deck/index.html#c4)
+
+- [ ] Day 9 done
+
+### Day 9 · Sat Nov 14 · Consolidation: Infrastructure review
+
+Infrastructure (domain 2.0) is 24% of the exam and 71 of the 185 videos, so it gets its own review day. Re-read your notes for 2.1–2.9, then work through these in order:
+
+1. Recite the protocol list from 2.8 and the interface list from 2.5 from memory: [Infrastructure recital exercises](deck/index.html#c10).
+2. Take the [Domain 2 review quiz](deck/index.html#d2).
+3. Take the [40-question Infrastructure checkpoint](deck/index.html#k3) with no notes, then redo every miss from a blank page. The results list the objective numbers you missed.
+
+- [ ] Day 10 done
+
+### Day 10 · Sun Nov 15 · Domain 3.0 Applications and Software, part 1 (videos #93–101)
+
+- [ ] **3.1** **[Operating system components](notes/3-1.html)** · *CompTIA lessons 7.1, 7.2, 7.3*
+
+* \#93 Operating Systems
+* \#94 Filesystem Characteristics
+* \#95 File Management
+* \#96 File Types and Extensions
+* \#97 Services
+* \#98 Processes
+* \#99 Drivers
+* \#100 Utilities
+* \#101 Interfaces
+
+Practice 3.1: [Flashcards](deck/index.html#o3-1) · [Quiz](deck/index.html#q3-1)
+
+**From the CompTIA guide** (lessons 7.1, 7.2, 7.3):
+
+- The **OS** manages hardware and software and is the go-between for apps and hardware. You reach it through a **CLI** (typed commands: more control, scripts, remote management, few resources, but easy to mistype and harder to learn) or a **GUI** (icons, mouse, touch, even eyes + pinch on Apple Vision Pro).
+- **Drivers:** software that lets the OS use one specific device. **Plug and Play** devices (keyboard, mouse) get drivers automatically, and Windows Update installs most updates. Otherwise download the driver from the maker's site. **Device Manager** flags problems with a yellow **!**, a red **×** or blue **?**, or a black **↓**.
+- **Apps:** Settings → Apps lists installed software (modify or uninstall) and **Default apps** (by app, or by file type). Windows can limit installs to the Microsoft Store for safety. Turn off startup apps in **Task Manager → Startup** so the PC boots faster.
+- **Task Manager** (Ctrl+Alt+Delete, search, or right-click the taskbar): **Processes** (sort by CPU or memory, **End Task**), **Performance** (CPU, memory, disk, network, GPU), **Users** (Logoff vs Disconnect), **Run new task**. A **process** is a program loaded into memory.
+- **Services** run in the background with no UI (sign-in, printing, updates, Bluetooth). You can start, stop, pause or set them to start automatically. **Task Scheduler** runs a program or script, sends an email or shows a message when a **trigger** fires (time, day, login, event), for example backups, scans and updates.
+- **File system:** File Explorer (Windows) or Finder (macOS, which also launches apps). **NTFS** organises files and can **partition** a drive into C:, D:, E: (A: and B: were floppies). The **root** is `C:\` and the **path** + filename make a file unique. HDDs **fragment**, so run **Defragment and Optimize Drives**.
+- **Metadata / attributes:** compression (won't shrink already-compressed files like JPEG), encryption, permissions via an **ACL** (Full Control, Modify, Read & Execute, List Folder Contents, Read, Write, inherited from the folder), **journaling** (recovery after power loss), size limits, hidden files. Names can be up to 255 characters and can't use `? * / \ < > : " |`.
+- **File types:** multimedia, document, data, executable, archive (.zip, .tar.gz, .dmg) and internet (.html, cache, cookies). Executables are **.exe** (Windows), **.app** (macOS) and **.elf** (Linux). The last period starts the extension, and extensions are hidden by default.
+- **Managing files:** Windows, Program Files (x86) and Users (your **profile**) folders. Copy/paste with Ctrl+C/V, rename with **F2**, Delete sends files to the **Recycle Bin** (Mac: Trash) until you empty it. macOS has no Cut.
+
+**Cement it:** explain the difference between a service and a process (3.1). [Open the exercises](deck/index.html#c5)
+
+- [ ] Day 11 done
+
+### Day 11 · Mon Nov 16 · Domain 3.0 Applications and Software, part 2 (videos #102–113)
+
+- [ ] **3.2** **[Operating system purpose](notes/3-2.html)** · *CompTIA lessons 7.1, 7.2, 7.3*
+
+* \#102 Operating System Functions
+* \#103 Disk Management
+* \#104 Task and Process Management
+* \#105 Application Management
+* \#106 Device Management
+* \#107 Access Control
+* \#108 OS Types
+
+Practice 3.2: [Flashcards](deck/index.html#o3-2) · [Quiz](deck/index.html#q3-2)
+
+**From the CompTIA guide** (lessons 7.1, 7.2, 7.3):
+
+- An **OS** manages hardware and software resources and provides common services to programs. It's in PCs, phones, smart TVs, consoles and cars. Without software, hardware is just metal, plastic and silicon. The OS lets the user interact through a **CLI** or **GUI**.
+- It's the **go-between** for apps and hardware: developers rely on the OS to reach the disk or printer. That's why only a few OSs exist, and OS changes must be careful or old software breaks.
+- The OS identifies hardware and loads **drivers**. A driver is made for one device model on one OS (a printer has separate Windows, macOS and Linux drivers).
+- **32-bit vs 64-bit:** 32-bit can use at most **4 GB** of RAM. 64-bit can use **16 exabytes** (about 1 billion GB) and is today's standard. Highway analogy: 64 lanes carry twice the cargo, so a 64-bit 3 GHz CPU beats a 32-bit 3 GHz one.
+- **Types:** **embedded** (low cost, one purpose, real-time: cars, medical devices, consoles), **open source** (public code, not always free, changes shared back: Linux, Android), **commercial** (paid licence for one device, secret code: Windows).
+- **Desktop:** Windows, macOS, Linux, ChromeOS. **Mobile:** Android, iOS, iPadOS. Newer versions add features and security but may need more resources.
+- **Windows:** the most popular desktop OS, with no fixed schedule (XP, Vista, 7, 8, 10, 11). **macOS:** a new version every autumn (big cats, then California places), **Apple hardware only**, UNIX-based, stable and secure, with a Dock and Apple menu.
+- **Linux:** Linus Torvalds, early 1990s, from UNIX, multi-user and multitasking. Distros include **Ubuntu** (2004, servers and cloud), Debian, Red Hat and Mint. A text-based CLI suits servers (fast, stable, low resources).
+- **ChromeOS:** only on **Chromebooks** (schools, 2011). Needs a Google account + internet, and guest mode resets on logout. Built on the Chrome browser, boots fast, apps from the Chrome Web Store.
+
+* [ ] **3.3** **[Software types](notes/3-3.html)** · *CompTIA lessons 3.1, 6.1, 6.2*
+
+- \#109 Productivity Software
+- \#110 Collaboration Software
+- \#111 Instant Messaging Software
+- \#112 Web-Browsing Software
+- \#113 Remote Support Software
+
+Practice 3.3: [Flashcards](deck/index.html#o3-3) · [Quiz](deck/index.html#q3-3)
+
+**From the CompTIA guide** (lessons 3.1, 6.1, 6.2):
+
+- **Software** = instructions the OS follows, and apps are made for a specific OS. **Browsers** come bundled: Edge (Windows), Safari (Apple only), Firefox (most Linux), Chrome (Android, and the most popular). Keep more than one browser. Browser features: address bar (URL or search), back/forward, refresh (F5), home, tabs, bookmarks.
+- **Email:** **Outlook** is an email **client** (Office suite) with folders, scheduled send, a junk filter, contacts, a shared calendar, notes and to-dos. Webmail in a browser (Gmail) is **SaaS**: mail lives on the provider's servers.
+- **Instant messaging:** real time, with groups, files and saved history. **WhatsApp** (Meta) has no international fees. **iMessage** is end-to-end encrypted. Slack and Teams bring IM to desktops.
+- **Productivity suites:** Microsoft Office (paid: Word, Excel, PowerPoint, Outlook), Apple **iWork** (free on Macs: Pages, Numbers, Keynote), Google (free, real-time co-editing: Docs, Sheets, Slides) and open-source **LibreOffice** (Writer, Calc, Impress) and OpenOffice.
+- **Strengths:** Excel handles big data, analysis and **macros**. Google Docs autosaves and can work offline then sync. Sheets and Slides need internet. Keynote and Pages can be tricky to share with non-Mac users. Prezi and Canva add animation.
+- **Collaboration:** IM + video (Slack, Teams, Zoom). The challenge is **time zones**. **File sharing** (Dropbox, OneDrive, which was SkyDrive, and iCloud) beats email's \~**25 MB** attachment limit, keeps everyone on the latest version, and stores **older versions**.
+- **Work management:** Monday.com, **Trello**, **Jira**, Basecamp for timelines, task assignment, progress reports, time tracking and dashboards.
+- **Remote assistance:** Quick Assist (built into Windows), TeamViewer, AnyDesk give full control so the user can watch and learn. It needs internet. Windows has had it since XP (2001). iPhones can't be remoted into from a distance (same Wi-Fi only). **Scam:** fake support callers get you to install it.
+- **Other:** diagramming (**Lucidchart**), digital whiteboards (**Miro**), imaging (crop, resize, brightness), video editing (Premiere, Final Cut, DaVinci Resolve, iMovie, Clipchamp), and industry software (hospitals, mechanics, banks). Skills transfer between programs.
+
+**Cement it:** match 10 everyday tasks to the OS function that does them (3.2). [Open the exercises](deck/index.html#c5)
+
+- [ ] Day 12 done
+
+### Day 12 · Tue Nov 17 · Domain 3.0 Applications and Software, part 3 (videos #114–125)
+
+- [ ] **3.4** **[Web browser features](notes/3-4.html)** · *CompTIA lessons 3.1, 3.2, 4.1*
+
+* \#114 Private Browsing
+* \#115 Browser Extensions
+* \#116 Web Browser Caching
+* \#117 Popup Blocker
+* \#118 Browser Compatibility
+* \#119 Browser Profile Synchronization
+* \#120 Browser Organization
+* \#121 Default Search Engine
+* \#122 Browser Password Management
+* \#123 Browser Accessibility
+* \#124 Browser Appearance
+
+Practice 3.4: [Flashcards](deck/index.html#o3-4) · [Quiz](deck/index.html#q3-4)
+
+**From the CompTIA guide** (lessons 3.1, 3.2, 4.1):
+
+- **Certificates** are a website's ID. A trusted **Certificate Authority (CA)** checks the site and issues one, which allows an encrypted connection. **Self-signed** or **expired** certificates are warning signs. Click the padlock to check the issuer, the dates, and that the site name is spelled right.
+- **HTTPS** = HTTP + security. It scrambles data such as payment details in transit. The padlock left of the address means the connection is secure.
+- Tim Berners-Lee made the first browser. Most browsers are free and earn money from ads.
+- **Cookies** are small notes a site leaves to remember you. **Third-party cookies** come from other sites and can be blocked. Private mode keeps only the site's own cookies and deletes them on close.
+- A **VPN** or proxy hides your IP address like a secret tunnel. Private mode does not.
+- Browsers track **history** and **location** (handy for "near me" searches, and you can turn it off). Logging in from a new country can get an account **flagged**.
+- Organizations log user activity such as sites visited. This is called **accounting**.
+- **Clear history in Chrome:** menu (⋮) → Clear browsing data → tick Browsing history → time range (e.g. All time) → Clear data. Cookies and cache can be ticked too.
+- Already covered by the videos: default browser, profiles and sync, bookmarks and import, search engine, appearance and accessibility, extensions, autofill, private mode, cache, maintenance, compatibility (IE mode), mobile browsers.
+
+* [ ] **3.5** **[Artificial intelligence uses](notes/3-5.html)** · *CompTIA lessons 2.2, 11.1*
+
+- \#125 Artificial Intelligence
+
+Practice 3.5: [Flashcards](deck/index.html#o3-5) · [Quiz](deck/index.html#q3-5)
+
+**From the CompTIA guide** (lessons 2.2, 11.1):
+
+- **AI** = specialized computers with lots of **video cards (GPUs)**. Regular computers lean mainly on the CPU. Better hardware is why AI took off recently.
+- AI uses **machine learning and algorithms**. It takes in lots of data and decides without constant reprogramming. Regular programs only do what they are programmed to do. Conscious computers are science fiction.
+- **Uses:** healthcare (scans, more accurate diagnosis, new uses for existing drugs, personalized medicine), social media (content checks, suggestions), chatbots (help desk, events).
+- **Generative AI** runs in a browser or app and makes writing, translations, game worlds, **code** (suggest, write, debug), images and music. It can hurt artists.
+- **Prompt tips:** rephrase if needed. Be clear and detailed, add context and limits, and state the tone, length, style and structure. For art, iterate with small changes.
+- **Machine learning:** feed it data, it learns patterns, it generates new content. AI predates ChatGPT (predictive text, email sentence completion).
+- **Training data:** licensed (social media content) vs unlicensed (news, books, education sites, used without consent, now in lawsuits). Artists protect their work with **Glaze** and **Nightshade** (University of Chicago).
+- **Privacy:** avoid AI health apps, AI experiments, facial recognition uploads and oversharing with chatbots (risk of targeted ads or scams). Read the privacy rules first.
+- Alan Turing's 1950 paper "Computing Machinery and Intelligence" asked "Can machines think?"
+
+**Cement it:** take the [Domain 3 review quiz](deck/index.html#d3) and redo every miss from a blank page.
+
+- [ ] Day 13 done
+
+### Day 13 · Wed Nov 18 · Domain 4.0 Software Development Concepts, part 1 (videos #126–137)
+
+Start with a 20-minute warm-up: the [40-question checkpoint on domains 1–3](deck/index.html#k1), no notes. Redo every miss from a blank page and write down the objective numbers you missed for Day 19.
+
+- [ ] **4.1** **[Programming language categories](notes/4-1.html)** · *CompTIA lesson 10.1*
+
+* \#126 Programming Levels
+* \#127 Compiled Languages
+* \#128 Interpreted Languages
+* \#129 Scripting Languages
+* \#130 Markup Languages
+* \#131 Query Languages
+
+Practice 4.1: [Flashcards](deck/index.html#o4-1) · [Quiz](deck/index.html#q4-1)
+
+**From the CompTIA guide** (lesson 10.1):
+
+- **Ada Lovelace** wrote the first computer program in **1843**, for Charles Babbage's **Analytical Engine** (designed, never built).
+- CPUs understand only **machine code** (1s and 0s). A **program** is step-by-step instructions, and the computer does only what it is told.
+- **Syntax** is a language's rules: statements, symbols, capitalization, punctuation, comments. Java and Python are **case-sensitive** (`MyShoes` ≠ `myshoes`).
+- Choose a language by **platform/OS**, **performance**, and preference. "Hello World" is one line in Python but about 20 lines in assembly.
+- **Compiled** (C, C++, Java): a compiler makes a **binary executable (.exe)**. Fastest, with full hardware access (good for games). It must be **ported** to each platform (an Xbox .exe won't run on a PlayStation).
+- **Runtime / bytecode** (Java, C#): compiled to **bytecode**, then a **runtime engine** translates it at run time. Runs anywhere, and is between compiled and interpreted in speed.
+- **Interpreted / scripting** (Python, JavaScript, Ruby, Perl): an interpreter runs the source each time. **Portable** (platform-independent) and easier to debug, but slower with limited system access.
+- **OS scripting:** PowerShell (+ ISE) for Windows admin tasks, Command Prompt **batch files**, **Bash** on Linux.
+- **Markup** (HTML, XML) is not a programming language because it makes no decisions. HTML tags: `<!DOCTYPE html>`, `<head>` (title, stylesheets, metadata), `<body>` (what's shown), `<p>`, `<a href>`. A closing tag adds a slash. XML nests tags like boxes.
+- **Assembly:** simplest human-readable language. Low-level (no compiler or interpreter), fast, tied to specific hardware, direct memory access, hard to write.
+- **Query (SQL):** gets data from databases. An IMDb search is translated into SQL, the database is searched, and a report is shown.
+
+* [ ] **4.2** **[Fundamental data types](notes/4-2.html)** · *CompTIA lesson 10.3*
+
+- \#132 Fundamental Data Types
+- \#133 Char
+- \#134 String
+- \#135 Integers
+- \#136 Floats
+- \#137 Boolean
+
+Practice 4.2: [Flashcards](deck/index.html#o4-2) · [Quiz](deck/index.html#q4-2)
+
+**From the CompTIA guide** (lesson 10.3):
+
+- Hardware sees only 1s and 0s. The **data type** decides which operations work. **ASCII/Unicode** map characters to binary.
+- "51" stored as a **string** (like a house number) must be **converted** before math. A digit stored as a **char** can't be used in math.
+- **Integer (int):** whole numbers, ±, no decimal, **1–8 bytes**.
+- **Float:** decimals (and whole numbers like 4.0), **4–8 bytes**. **Double** = bigger and more precise. **Fixed-point** = a set number of decimal digits, used for **money** ($9.95).
+- **Char:** one letter, digit or symbol, **1 byte**. **String:** a sequence of characters with no real limit (length usually set when defined). The quotes aren't part of the string.
+- **Escape character** `\` puts a quote inside a string: `"John said \"Hello\""`.
+- **Boolean:** TRUE/FALSE (1/0), **1 bit**, used in if-then decisions.
+- **Boolean operators:** AND `&&` (both true), OR `||` (either true), XOR `^` (true only if the two sides differ), NOT `!` (flips it).
+- **Unicode:** strings are compared character by character, so "Hello" ≠ "hello". Look-alike characters ("false friends") are not equal.
+
+**Cement it:** sort 10 languages into compiled, interpreted, scripting, markup and query (4.1), and write 3 lines of pseudocode using each data type (4.2). [Open the exercises](deck/index.html#c7)
+
+- [ ] Day 14 done
+
+### Day 14 · Thu Nov 19 · Domain 4.0 Software Development Concepts, part 2 (videos #138–151)
+
+The playlist mixes objectives 4.3 and 4.4 here, so the videos are in playlist order with each video's objective in brackets.
+
+- [ ] **4.3** **[Programming concepts](notes/4-3.html)** · *CompTIA lessons 10.3, 10.4*
+- [ ] **4.4** **[Organization and logic](notes/4-4.html)** · *CompTIA lessons 10.2, 10.4*
+
+* \#138 Flow-Chart Concepts \[4.4\]
+* \#139 Pseudocode Concepts \[4.4\]
+* \#140 Let's Get Coding \[4.3\]
+* \#141 Identifiers \[4.3\]
+* \#142 Containers \[4.3\]
+* \#143 Branching \[4.4\]
+* \#144 Branching Continued \[4.4\]
+* \#145 Branching Practice \[4.4\]
+* \#146 Looping \[4.4\]
+* \#147 While Loops \[4.4\]
+* \#148 While Loop Practice \[4.4\]
+* \#149 For Loops \[4.4\]
+* \#150 Functions \[4.3\]
+* \#151 Objects \[4.3\]
+
+Practice 4.3: [Flashcards](deck/index.html#o4-3) · [Quiz](deck/index.html#q4-3)
+
+**From the CompTIA guide** (lessons 10.3, 10.4):
+
+- **Identifiers** = unique names for **variables** (the value can change: `Shoes = 7`, a signed-in true/false) and **constants** (never change: pi to 15 places).
+- **Declare** variables with a type and starting value at the start of the routine. Skipping this means harder-to-read, error-prone code.
+- **Containers** = **arrays** and **vectors**. Array: same-type values in one variable, **index starts at 0** (`[23,7,451]` puts 23 at index 0), looped with a for loop. **Multidimensional**: table = 2D, cube = 3D. Vector: same-type group whose **size can change at runtime**.
+- **Function:** one job, input → process → output. Called by name + parentheses with **arguments**, and it **returns** a value. Reusable, keeps code **DRY** (Don't Repeat Yourself), can be **nested**.
+- **OOP** models real things. **Class** = blueprint. **Object** = a specific thing built from it (Cup → paper cup, mug, trophy).
+- **Properties** = attributes (material, weight). **Methods** = actions (accelerate, brake). **Encapsulation** = keeping them as private fields other code can't easily change.
+- OOP is supported by C++, C#, Python.
+
+Practice 4.4: [Flashcards](deck/index.html#o4-4) · [Quiz](deck/index.html#q4-4)
+
+**From the CompTIA guide** (lessons 10.2, 10.4):
+
+- **Plan first:** define what the program does (variables, inputs, outputs, screens, outcomes), then flowchart, then pseudocode, then code.
+- **Script vs program:** a script is interpreted by a scripting engine and automates tasks. A program is compiled to machine code and runs on the OS.
+- **Flowchart shapes:** oval = start/end, parallelogram = input/output, diamond = yes/no decision, rectangle = process, arrow = flow.
+- **Pseudocode** is plain language that another programmer can follow. An **algorithm** is step-by-step problem-solving logic.
+- **6 constructs (UPPERCASE):** SEQUENCE, WHILE (condition at the start), REPEAT-UNTIL (condition at the end), FOR, IF-THEN-ELSE, CASE (a general IF-THEN-ELSE).
+- **SEQUENCE keywords:** input READ/OBTAIN/GET, output PRINT/DISPLAY/SHOW, compute CALCULATE/COMPUTE/DETERMINE, initialize SET/INIT, INCREMENT/DECREMENT.
+- **Relational operators:** = or ==, !=, >, <, >=, <=.
+- **Program flow:** sequential by default. Also conditional (if-then-else), loops (FOR = set count, e.g. deal 5 cards; WHILE = while a condition holds, e.g. health > 0; infinite loop), function call (jump, run, return), exception (error handling).
+- **Branching:** Rock-Paper-Scissors IF-ELSE (both chose → show picks, ELSE remind).
+- **Comments:** `#`, `'`, `//`. Ignored by the computer, they explain why and how. Windows 11 has about 50M lines of code.
+- **Debugging:** reproduce, understand, gather logs, use tools, divide and conquer. Grace Hopper named it after a 1940s moth.
+
+**Cement it:** draw a flowchart for a login check with one branch and one loop (4.4), then take the [30-question domain 4 quiz](deck/index.html#k4). [Open the exercises](deck/index.html#c7)
+
+## Week 3: Nov 20 – Nov 26 (domains 5–6, review, practice exams)
+
+- [ ] Day 15 done
+
+### Day 15 · Fri Nov 20 · Domain 5.0 Data and Database Fundamentals (videos #152–165)
+
+- [ ] **5.1** **[Value of data](notes/5-1.html)** · *CompTIA lessons 2.1, 7.4, 9.1*
+
+* \#152 Data, Information, and Insights
+* \#153 Value of Data and Information
+* \#154 Data-Driven Business Decisions
+* \#155 Data Monetization
+* \#156 Data Analytics
+* \#157 Big Data
+
+Practice 5.1: [Flashcards](deck/index.html#o5-1) · [Quiz](deck/index.html#q5-1)
+
+**From the CompTIA guide** (lessons 2.1, 7.4, 9.1):
+
+- **PII** = anything that identifies you (SSN, passport). Small pieces like name + age + city combine to identify you too. The internet makes stealing it easier.
+- Accepting a company's terms gives it some permission to use your PII, and you expect it to keep the data safe and not share it without consent.
+- **Identity fraud** can hurt your **credit score** (home loans, credit cards). Contact your bank yourself, and never click fishy links.
+- Companies **collect** clicks and purchases, run **data analytics** to find patterns (Kai's dog searches → dog ads), use **big data** for products, marketing and pricing, and serve **targeted ads**.
+- Data is an **asset**: intangible but valuable. **Data brokers** collect, sort and sell bundles (Kai + other dog lovers → a local groomer) and must follow privacy laws.
+- Data must be **licensed** to use. Ownership depends on the licensing agreement in the **Terms of Service**.
+- You can earn from your own data: surveys for points, app discounts for sharing fitness data. Private search engines: DuckDuckGo, Brave Search, Swisscows.
+- Databases make data usable for **decisions**. Reports reveal patterns (December sales rise → plan ahead).
+- The files **you create** are the most valuable: the OS and apps can be reinstalled, but projects and photos can't. Back them up. Businesses see backup as **insurance**.
+
+* [ ] **5.2** **[Database concepts](notes/5-2.html)** · *CompTIA lessons 9.1, 9.3*
+
+- \#158 Using a Database
+- \#159 Flat File vs Database
+- \#160 Records and Storage
+- \#161 Data Availability
+
+Practice 5.2: [Flashcards](deck/index.html#o5-2) · [Quiz](deck/index.html#q5-2)
+
+**From the CompTIA guide** (lessons 9.1, 9.3):
+
+- **Database** = organized multi-table digital storage. Features: **centralized access**, **security** (permission levels), **recovery** (DBAs restore backups), **scalability** (billions of records).
+- **DBMS** = software between the data and users. **CRUD** (create, read, update, delete) in real time, and everyone sees changes. **Access** (consumer), **MySQL / Oracle / SQL Server** (enterprise).
+- **Flat file** (spreadsheet, CSV) suits small or medium data and few users. A **database** wins on speed, backup/recovery, **forced data types** (a phone field takes numbers only), **concurrent use** (spreadsheets lock the file, online sheets allow about 100 users), security and scalability.
+- **Import** (fast, accurate) beats **manual input** (slow, error-prone). **Query** (SQL) asks questions and can add, update or delete across tables. A **report** is a readable summary (graphs/charts) that shows patterns.
+- **Record** = row, **field** = column. **Forms** reduce entry errors. **Constraints** are rules, e.g. **NOT NULL** (can't be blank) or a format.
+- **Offline** = no internet, lower attack risk. **Online** = access from anywhere. **Local** = own network, faster, IT controls. **Cloud** = provider-managed, about **99.9%** availability, scalable, costs more.
+
+* [ ] **5.3** **[Database structures](notes/5-3.html)** · *CompTIA lessons 9.1, 9.2, 9.3*
+
+- \#162 Database Structure Types
+- \#163 Relational Databases
+- \#164 Non-Relational Databases
+
+Practice 5.3: [Flashcards](deck/index.html#o5-3) · [Quiz](deck/index.html#q5-3)
+
+**From the CompTIA guide** (lessons 9.2, 9.3):
+
+- **Building blocks:** an entity is a real thing (customer, product), an attribute is a detail of it (name, price), and a relationship links two entities (a sale). A field is a column; a record is a row about one entity and is always unique.
+- **Data shape decides the database:** structured data (library catalog) → relational; semi-structured (animals that share some keys but not all) → key-value; non-structured (journals, photos, telegrams) → XML tags give it structure.
+- **Relational vs NoSQL:** an RDBMS manages relational tables. NoSQL means "not only SQL": no rows and columns, with query languages suited to the data. Compare systems on capacity, scalability, speed and support.
+- **Key-value database:** each unique key maps to a value of any type. Fast, simple and easy to grow; used as an app cache and for game scores. There's no search, so you must know the key.
+- **Document database:** stores flexible JSON or XML documents (inventory, blog posts). One field can hold several items, and documents in the same collection can have different fields.
+- **Schema:** the blueprint of a database. It is designed with three models: conceptual (what: entities, attributes, relationships), logical (how: adds keys, not tied to a product), and physical (exact build in one DBMS on real hardware).
+- **Keys:** a primary key is unique, never blank and never changes (it tells apart four Michael Smiths). A foreign key is another table's primary key, used to link the tables.
+- **Relationships:** one-to-one (one student ↔ one gifted-program entry); one-to-many (one student → five yearly enrollment records).
+
+* [ ] **5.4** **[Data backup concepts](notes/5-4.html)** · *CompTIA lessons 2.1, 7.4*
+
+- \#165 Data Backups
+
+Practice 5.4: [Flashcards](deck/index.html#o5-4) · [Quiz](deck/index.html#q5-4)
+
+**From the CompTIA guide** (lesson 7.4; lesson 2.1 covers privacy, which belongs to domain 6):
+
+- **What a backup is:** a copy stored in another place. Moving files to a USB stick is not a backup.
+- **What to back up first:** your own files. The OS and apps can be reinstalled; back up app customizations separately. Keep files in standard folders (Documents, Pictures, Desktop), not a "My Stuff" folder at the root of C:.
+- **Full + incremental:** start with a bootable disk image, then incremental backups of only what was added or changed. To restore, you need the last full backup plus every incremental after it.
+- **Local options:** a flash drive or SD card is fine for files. An external hard drive is best for a full system image (Acronis, Clonezilla). Built-in tools are Apple Time Machine and Windows Backup.
+- **Cloud options:** offsite, flexible and easy to grow, but they need bandwidth and reliable internet, and restoring is slower. Examples are OneDrive (built into File Explorer), Dropbox, Google, Apple and Amazon. Carbonite backs up chosen folders automatically. In companies, a new laptop syncs back from OneDrive in about 30 minutes.
+- **Deleted files:** they go to the Recycle Bin (Windows) or Trash (macOS) first. Shift+Delete (Windows) or Option+Command+Delete (Mac) deletes them for good. Mac apps dragged to the Trash can be restored; Windows apps uninstalled in Settings can't.
+- **Testing:** check the log files for errors, run backups outside working hours, confirm all the data is included, and do a test restore to a different folder.
+
+**Cement it:** sketch two tables linked by a primary and foreign key (5.3), and explain where you would keep backups and why (5.4). [Open the exercises](deck/index.html#c8), then take the [Domain 5 review quiz](deck/index.html#d5).
+
+- [ ] Day 16 done
+
+### Day 16 · Sat Nov 21 · Domain 6.0 Security, part 1 (videos #166–174)
+
+- [ ] **6.1** **[Security concepts and frameworks](notes/6-1.html)** · *CompTIA lessons 2.1, 2.2, 4.1*
+
+* \#166 CIA
+* \#167 Expectation of Privacy
+* \#168 Personal Privacy Considerations
+* \#169 AAA
+* \#170 Authentication
+* \#171 Single Factor vs Multifactor
+* \#172 Single Sign-On
+* \#173 Authorization
+* \#174 Accounting
+
+Practice 6.1: [Flashcards](deck/index.html#o6-1) · [Quiz](deck/index.html#q6-1)
+
+**From the CompTIA guide** (lessons 2.1, 2.2, 4.1):
+
+- **Core ideas:** CIA (also written AIC) plus non-repudiation. The NIST framework has five functions: Identify, Protect, Detect, Respond, Recover.
+- **Something you know:** a password, passphrase (several words), PIN or 3×3 pattern, plus security questions based on PII.
+- **Something you have:** a SecurID token (the code changes about every 60 seconds) or, today, an authenticator app.
+- **Something you are:** fingerprint, iris, face or voice, compared against a saved template. Windows Hello uses these. A false negative locks out the right user; a false positive lets in the wrong one.
+- **2FA, MFA and SSO:** 2FA adds a second step to the password. MFA uses several different factor types. SSO means one sign-in for many services.
+- **Authorization:** permissions are read, write, execute and delete, ideally set per group. Least privilege gives only what the job needs; implicit deny means no rule = no access. Admin/root accounts can change anything; standard users can't install software. In Windows, File Explorer → Give access to → Specific people (Read or Read/Write).
+- **Accounting and location:** Windows logs are in Event Viewer. Location tracking uses GPS, cell, Bluetooth or Wi-Fi; geofencing is a virtual boundary.
+- **PII:** direct PII identifies you alone (name, SSN, passport, IP address, browser history). Indirect PII (ZIP code, gender, job) identifies you when combined, which can lead to identity fraud. Data brokers collect and sell it.
+- **Phone settings:** limit Location Services per app (never, while using, always) and turn off app tracking.
+- **AI privacy:** models train on licensed and unlicensed data; artists protect work with Glaze and Nightshade. Be careful with AI health apps, AI experiments, face-recognition uploads and chatbots.
+- **CCPA scope:** applies to companies selling to Californians that earn over $25M a year, handle data on 50,000+ people, or make half their revenue from selling data.
+
+**Cement it:** sort 10 scenarios into confidentiality, integrity or availability (6.1). [Open the exercises](deck/index.html#c8)
+
+- [ ] Day 17 done
+
+### Day 17 · Sun Nov 22 · Domain 6.0 Security, part 2 (videos #175–186)
+
+- [ ] **6.2** **[Device security and best practices](notes/6-2.html)** · *CompTIA lessons 2.2, 3.1, 4.1, 4.2, 4.3, 6.3*
+
+* \#175 Security Awareness
+* \#176 Securing Devices
+* \#177 Physical Device Security
+* \#178 Software Licensing
+* \#179 Software Sources
+* \#180 Website Security Certificates
+
+Practice 6.2: [Flashcards](deck/index.html#o6-2) · [Quiz](deck/index.html#q6-2)
+
+**From the CompTIA guide** (lessons 4.1, 4.2, 4.3, 6.3; plus 2.2 and 3.1, already covered):
+
+- **Physical security:** computers have physical value and data value. Use Kensington cable locks, USB port locks and locked server rooms; challenge people without a badge.
+- **Defense in depth:** layered controls, separation of duties (against insider threats) and network segmentation (e.g. Finance in its own zone). Tools need trained people and good policies.
+- **Firewalls:** filter by source, destination and protocol. Hardware firewalls protect the network edge; software firewalls (Windows Defender Firewall, macOS Firewall) protect one PC; web application firewalls protect web apps. Mark networks private or public. Run only one firewall.
+- **Antivirus:** uses signatures and heuristics, real-time plus scheduled scans. On infection, disconnect from the network first, then clean or quarantine; quarantine allows for false positives. As a last resort, format and reinstall. Run only one antivirus.
+- **Patching:** check → test → deploy → verify → document. Windows support runs mainstream (about 10 years) → extended (security fixes only) → end of life. Patch Tuesday ran 2003–2015. A zero-day is a flaw with no patch yet.
+- **Social engineering:** social-media snooping for security answers; lunchtime attacks (lock with Win+L); shoulder surfing (privacy screen); tailgating (stopped by a vestibule).
+- **Phishing:** mass email, with clues like "Dear Customer", typos, urgency and a mismatched address on hover. Spear phishing is targeted. Smishing comes by SMS: account verification, prizes, tech support, bank fraud alerts, tax scams.
+- **Malware:** a virus needs a user to start it (Stuxnet spread via USB to air-gapped computers); a worm spreads by itself; spyware and keyloggers watch you; ransomware locks your data.
+- **Software sources:** use the publisher's site or the Apple App Store, Google Play, Microsoft Store or Amazon. Beware misspelled fake sites.
+- **Licensing:** EULA, site license, subscription, product key; open source (Linux) vs proprietary (closed source). Piracy is illegal and gets no updates.
+- **Install and remove:** .pkg or .dmg on Mac; .exe to Program Files or Program Files (x86) on Windows. Remove unused software and bloatware (Mac: drag to Trash; Windows: Settings → Apps → Uninstall; Revo Uninstaller for stubborn apps). Repair or reinstall broken apps.
+
+* [ ] **6.3** **[Password best practices](notes/6-3.html)** · *CompTIA lesson 2.3*
+
+- \#181 Password Best Practices
+
+Practice 6.3: [Flashcards](deck/index.html#o6-3) · [Quiz](deck/index.html#q6-3)
+
+**From the CompTIA guide** (lesson 2.3, password pages; the encryption pages are for 6.4):
+
+- **Strong password:** uppercase, lowercase, numbers, symbols and length; every extra character adds complexity. The best is long, mixed and memorable.
+- **When to change:** default logins (admin/password) on routers, modems and IoT devices; when it expires; when the system remembers your last 5 passwords and blocks them; after a data breach. Turn on a password for any device on a network or holding sensitive data.
+- **Avoid:** sharing, reusing, incrementing (password1 → password2), birthdates and pet names, dictionary words only, patterns like 1234 or abc123.
+- **Storing passwords:** password managers can be free (Chrome) or paid (Keeper, Dashlane), as an extension or app; switch to their random passwords and remember one master password. A paper notebook goes in a locked cabinet or safe. A digital file needs a password and a name that isn't "My Passwords", because hacker scripts search for the word.
+- **2FA:** a phone app prompt or text, with a time limit.
+- **Should I change it?** Ask whether it's short, letters-only, reused, guarding sensitive data, or on a breached site. Breaches can go unnoticed for months (Target, 2013: 40 million+ cards), so watch your credit score.
+- **Windows 11:** Settings → Accounts → Sign-in options → Password → Change; enter the old password, then the new one twice, with an optional (not obvious) hint.
+
+* [ ] **6.4** **[Encryption use cases](notes/6-4.html)** · *CompTIA lesson 2.3*
+
+- \#182 Plain Text vs Cipher Text
+- \#183 Data at Rest
+- \#184 Data in Transit
+
+Practice 6.4: [Flashcards](deck/index.html#o6-4) · [Quiz](deck/index.html#q6-4)
+
+**From the CompTIA guide** (lesson 2.3, pages 2.3.1–2.3.2):
+
+- Encryption turns **plaintext** into unreadable **ciphertext**. The **algorithm** is the steps; the **key** is the secret those steps use. Only people with the key can decrypt.
+- **Caesar cipher:** shift each letter 3 to the right, so COMPTIA becomes FRPSWLD. To decrypt, you must know the shift.
+- Modern keys are made by computers with complex maths. **128-bit** (2^128 possible keys) is the most common and even supercomputers cannot crack it.
+- Not all data needs encrypting: bank data and trade secrets do, a business address does not. Encrypting everything is costly, so first know the data's state.
+- **Data at rest** (stored on disk, cloud or database): encrypt the whole device, a database, or files/folders; use permissions and a lock screen. Keys must stay safe for a long time, which is harder. A **session token** is non-persistent and disappears at logout.
+- **Data in transit** (moving over a network: email, websites, remote login, cloud transfers): **HTTPS** from browser to website; a **VPN** tunnel hides traffic even from the ISP.
+
+* [ ] **6.5** **[Small wireless network security](notes/6-5.html)** · *CompTIA lesson 5.4*
+
+- \#185 Wireless Networks Best Practices
+- \#186 Encrypted vs Unencrypted
+
+Practice 6.5: [Flashcards](deck/index.html#o6-5) · [Quiz](deck/index.html#q6-5)
+
+**From the CompTIA guide** (lesson 5.4, page 5.4.5 and the 5.4.6 video):
+
+- Secure both the **data** (encryption) and the **equipment** (locked doors and closets, cable locks). Each new Wi-Fi generation supports the same or better security.
+- **Open network:** easy to join, usually just a modem and router on it, but data crossing it can still be stolen. **Encrypted network:** only invited people can join and computers are safe from tampering.
+- **WEP** (1997, 64/128-bit, password exactly 10 hex characters, often a phone number) is easily hacked and **deprecated**. **WPA** (2003) brought 256-bit; **WPA2** added **AES**; **WPA3** has personal and business versions. Most routers support WPA2 and WPA3.
+- Change the default **SSID** and passwords from a phone app or browser. The SSID is **case-sensitive**. After a Wi-Fi password change, every device must reconnect.
+- **Pre-shared key (PSK):** one Wi-Fi password IT gives to users; risk is that it gets shared with the wrong people. **Guest network:** turn it on for visitors, but with a password so strangers don't use your bandwidth.
+- Every computer needs a login password (strong but not frustrating); biometrics help. The router's built-in firewall is fine for basic networks; offices with sensitive data (tax returns) should add a **standalone firewall**.
+- Video steps: from a wired PC, browse to the router address (on its sticker) → log in (default admin/password: change it) → Wireless tab: set SSID, Apply → Wireless Security: WPA2 Personal + shared key, Apply → on the laptop pick the network, Connect, enter the key.
+
+**Cement it:** write a good password policy from memory (6.3), and explain when data is at rest vs in transit with one example each (6.4). [Open the exercises](deck/index.html#c9)
+
+- [ ] Day 18 done
+
+### Day 18 · Mon Nov 23 · Consolidation: domains 4–6 review
+
+No new videos. Re-read your notes for domains 4, 5 and 6, then:
+
+1. Take the review quizzes: [Domain 4](deck/index.html#d4), [Domain 5](deck/index.html#d5) and [Domain 6](deck/index.html#d6).
+2. Take the [40-question checkpoint on domains 4–6](deck/index.html#k2) with no notes, then redo every miss from a blank page.
+3. Add the objective numbers you missed to your Day 19 list.
+
+- [ ] Day 19 done
+
+### Day 19 · Tue Nov 24 · Practice exam 1
+
+Take the free [Certification Cynergy simulated exam](https://certificationcynergy.com/courses/comptia-tech-fc0-u71-simulated-exam/) (it needs a free login) in one sitting, no notes, timed at 60 minutes. The playlist's last video, #187 Next Step - Practice Exam, points to it. Score it, then list every miss by objective number and by cause: didn't know, misread, or guessed. The simulated exam is the closest thing in this plan to the real question style, so trust its score more than the score on the Study Deck quizzes.
+
+- [ ] Day 20 done
+
+### Day 20 · Wed Nov 25 · Weak-spot review
+
+Re-watch the playlist videos for the objective numbers you missed most on Days 13, 18 and 19, at 1.5x speed. Then use the [Study Deck](deck/index.html) flashcards and quiz for those objectives only. Write a one-page cheat sheet of every term you missed.
+
+- [ ] Day 21 done
+
+### Day 21 · Thu Nov 26 · Practice exam 2 and light review
+
+Morning: take a second timed exam of 70 questions. If you have a second source, use it. If not, take the two Study Deck checkpoints back to back ([domains 1–3](deck/index.html#k1), [domains 4–6](deck/index.html#k2)) with no notes. Review only the misses by objective number. Afternoon: read your cheat sheet for 45 minutes, then stop and sleep early. Confirm your exam time, ID and testing location.
+
+If practice exam 1 on Day 19 is below about 75%, push the real exam back a few days and repeat Days 19–20 on the weak objectives rather than sitting it unprepared.
+
+## Sources
+
+- [Global Knowledge: CompTIA Tech+ FC0-U71 exam details](https://www.globalknowledge.com/en-sa/products/comptia/fc0-u71ra), the exam format and passing score
+- [CompTIA Tech+ FC0-U71 Exam Objectives, version 2.0](<https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-tech-fc0-u71-exam-objectives-(2-0).pdf?sfvrsn=8bf4d474_4>), the objective numbers and names
+- [Certification Cynergy: CompTIA Tech+ (FC0-U71) playlist](https://www.youtube.com/playlist?list=PLT8yTjyUGL2x0pcN7AQQMbNjUoD_kF4K5), 187 videos; all video titles and their order were read from the playlist on Oct 30, 2026
+- [Certification Cynergy: CompTIA Tech+ (FC0-U71) Simulated Exam](https://certificationcynergy.com/courses/comptia-tech-fc0-u71-simulated-exam/), the free practice exam used on Day 19
+
+The 75% and 80% practice-score targets are my rule of thumb for a 650/900 pass mark, not an official figure. The Study Deck questions are written by me from the lesson topics, not official exam questions.
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+(function () {
+  var md = document.getElementById("src").textContent;
+  var doc = document.getElementById("doc");
+  if (!window.marked) { doc.innerHTML = '<pre id="fallback"></pre>'; doc.firstChild.textContent = md; return; }
+  doc.innerHTML = marked.parse(md, { gfm: true });
+  // Make the checkboxes usable and remember them per viewer.
+  var KEY = "techplus.plan.checks";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  doc.querySelectorAll('input[type=checkbox]').forEach(function (box, i) {
+    box.disabled = false;
+    if (saved[i]) box.checked = true;
+    box.addEventListener("change", function () {
+      saved[i] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
