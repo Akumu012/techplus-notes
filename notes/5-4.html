@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Data backup concepts Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><circle class="p" cx="32" cy="32" r="10"/><path class="" d="M14 14l12 12M50 14L38 26M14 50l12-12M50 50L38 38"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 5.4</div>
+    <h1>Data backup concepts</h1>
+    <p class="lead">A backup is a <b>spare key</b>: boring until the day you lose the real one.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>In short</h2><ul>
+    <li>A backup is a <b>copy</b> kept somewhere else. <b>Moving</b> files to a USB stick is not a backup, because there is still only one copy.</li>
+    <li>Back up <b>your own files</b> first. The OS and apps can be downloaded and reinstalled, but app settings need their own backup.</li>
+    <li>A full system backup starts with a bootable <b>disk image</b>, followed by <b>incremental</b> backups of only what changed. To restore, you need the last full backup plus every incremental after it.</li>
+    <li><b>Local</b> backups (flash drive, external drive) are quick. <b>Cloud</b> backups are offsite and grow easily, but they need a fast, reliable internet connection.</li>
+    <li>Deleted files go to the <b>Recycle Bin</b> (Windows) or <b>Trash</b> (macOS) first. Check that a backup works with logs, a settings check and a <b>test restore</b>.</li>
+  </ul></section>
+
+  <section class="panel" aria-label="The 3-2-1 rule"><h2>The 3-2-1 rule</h2><div class="flow"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="10"/><text class="s" x="32" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="600">3</text></svg><b>3 copies</b><small>original plus two backups</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="10"/><text class="s" x="32" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="600">2</text></svg><b>2 media</b><small>e.g. internal drive + external drive</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="10"/><text class="s" x="32" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="600">1</text></svg><b>1 offsite</b><small>cloud or another building</small></div></div><p class="note">The offsite copy survives a <b>fire, flood or theft</b> that destroys the rest.</p></section><section class="panel" aria-label="What to copy"><h2>What to copy</h2><div class="vs"><div class="col B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M4 14h20l6 6h30v34H4z"/><path class="" d="M4 24h56"/></svg><h3>File backup</h3><div class="sub">only chosen files</div><ul><li>Documents, photos, email, databases</li></ul></div><div class="col C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="10" width="48" height="40" rx="6"/><circle class="p" cx="32" cy="30" r="12"/><circle class="s" cx="32" cy="30" r="3"/><path class="" d="M14 56h36"/></svg><h3>System image</h3><div class="sub">the whole drive</div><ul><li>Includes OS and settings</li><li>Restores everything</li></ul></div></div><p class="note"><b>Priority:</b> user-created files first (documents, photos). Windows, macOS and apps can be reinstalled, so the guide puts them last. Back up app <b>customizations</b> separately. Keep files in standard folders (Documents, Pictures, Desktop) so backup tools find them. A "My Stuff" folder at the root of C:\ is easy to miss.</p></section><section class="panel" aria-label="Full plus incremental"><h2>Full + incremental</h2><div class="flow"><div class="tile A"><span class="num">1</span><span class="e" style="font-size:2rem">💿</span><b>Full image</b><small>bootable snapshot of the whole drive</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">2</span><span class="e" style="font-size:2rem">➕</span><b>Incremental</b><small>only files added or changed since the last backup</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">3</span><span class="e" style="font-size:2rem">➕</span><b>Incremental</b><small>small and quick each time</small></div><span class="arr" aria-hidden="true">→</span><div class="tile D"><span class="num">4</span><span class="e" style="font-size:2rem">♻️</span><b>Restore</b><small>last full + <b>all</b> incrementals, in order</small></div></div></section><section class="panel" aria-label="Local or cloud"><h2>Local or cloud backup</h2><div class="tw"><table class="B"><tr><th>Option</th><th>Good for</th><th>Watch out</th></tr><tr><td><b>Flash drive / SD card</b></td><td>copying files</td><td>too small for a full system image</td></tr><tr><td><b>External hard drive</b></td><td>the best local choice for a full system image (Acronis, Clonezilla)</td><td>it sits in the same building, so it isn't offsite</td></tr><tr><td><b>Built-in tools</b></td><td>Apple <b>Time Machine</b>, <b>Windows Backup</b></td><td>you still need somewhere to put the copy</td></tr><tr><td><b>Cloud storage</b></td><td>offsite, flexible, grows easily; OneDrive (built into File Explorer), Dropbox, Google, Apple, Amazon</td><td>needs bandwidth and reliable internet; backup and restore are slower</td></tr><tr><td><b>Backup service</b></td><td><b>Carbonite</b> backs up chosen folders automatically; a form of insurance</td><td>costs money</td></tr></table></div><p class="note">In companies, user files live in the cloud. A new laptop can be ready in about 30 minutes: IT installs the standard setup, the user signs in to OneDrive, and their bookmarks, email signatures and wallpaper sync back.</p></section><section class="panel" aria-label="Deleted files"><h2>Getting deleted files back</h2><div class="vs"><div class="col B"><h3>Windows</h3><div class="sub">Recycle Bin</div><ul><li>Deleted files wait here and can be restored</li><li>Apps uninstalled in Settings are gone; reinstall them</li><li><b>Shift + Delete</b> skips the bin and deletes for good</li></ul></div><div class="col B"><h3>macOS</h3><div class="sub">Trash</div><ul><li>Deleted files wait here and can be restored</li><li>Apps dragged to the Trash can be put back</li><li><b>Option + Command + Delete</b> deletes for good</li></ul></div></div></section><section class="panel" aria-label="Good habits"><h2>Good habits</h2><div class="grid"><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="22"/><path class="" d="M32 18v14l8 8"/><path class="" d="M32 4v4M32 56v4M4 32h4M56 32h4"/></svg><b>Automate</b></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M18 33l10 10 20-22"/></svg><b>Test restores</b><small>an untested backup is a guess</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="8" width="52" height="48" rx="5"/><rect class="p" x="12" y="14" width="40" height="12" rx="2"/><rect class="p" x="12" y="30" width="40" height="12" rx="2"/><circle class="s" cx="46" cy="20" r="2"/><circle class="s" cx="46" cy="36" r="2"/><path class="" d="M18 20h14M18 36h14"/><path class="" d="M20 56v4M44 56v4"/></svg><b>Local</b><small>external drive or NAS</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M16 46a12 12 0 0 1 1-24 16 16 0 0 1 30 4 10 10 0 0 1 1 20z"/><path class="" d="M32 40V28M26 34l6-6 6 6"/></svg><b>Cloud</b><small>offsite</small></div></div></section><section class="panel" aria-label="Not a backup"><h2>Not a backup</h2><div class="grid"><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M52 28A20 20 0 0 0 16 20M12 36a20 20 0 0 0 36 8"/><path class="" d="M52 12v16H36M12 52V36h16"/></svg><b>File syncing</b><small>a deletion or ransomware change is copied everywhere</small></div><div class="tile D"><span class="e" style="font-size:2.4rem">🔀</span><b>Moving files</b><small>to a USB stick still leaves only one copy</small></div></div></section><section class="panel" aria-label="Testing a backup"><h2>Testing a backup</h2><div class="rows"><div class="row C"><span class="e" style="font-size:1.8rem;justify-self:center">📜</span><span><b>Error detection</b> · read the backup log files for errors. Run backups outside working hours.</span></div><div class="row C"><span class="e" style="font-size:1.8rem;justify-self:center">⚙️</span><span><b>Configuration</b> · check the backup includes all the data it should.</span></div><div class="row C"><span class="e" style="font-size:1.8rem;justify-self:center">♻️</span><span><b>Test restore</b> · restore into a <b>different folder</b> so you don't overwrite live files, then check the files open.</span></div></div></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Backup = copy in another place. Moving or syncing is not a backup.</li><li>3-2-1: 3 copies, 2 media, 1 offsite.</li><li>User files first; the OS and apps can be reinstalled.</li><li>Full image + incrementals; restore = last full + all incrementals.</li><li>External drive = best local option for a system image. Cloud = offsite, but needs internet.</li><li>Time Machine (Mac), Windows Backup, OneDrive, Carbonite, Acronis, Clonezilla.</li><li>Recycle Bin / Trash; Shift+Delete or Option+Command+Delete delete for good.</li><li>Test: logs, configuration, test restore to a different folder.</li></ul></section>
+  <footer>Summary of playlist video #165, updated with CompTIA CertMaster Learn Tech+ lesson 7.4 (Backups). Lesson 2.1 was checked, but its content is on privacy, so it's covered with domain 6. Practice it in the Tech+ Study Deck: objective 5.4 flashcards and quiz.</footer>
+</main>
+
+</body></html>
