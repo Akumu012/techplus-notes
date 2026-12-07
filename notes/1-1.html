@@ -1,0 +1,412 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Computing Cycle Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --in: #0b6e8a; --in-bg: #dcf0f6;
+  --proc: #8a5a00; --proc-bg: #f8ecd0;
+  --out: #1e7a4c; --out-bg: #dff1e7;
+  --store: #6a3fa0; --store-bg: #ece3f7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --in: #5cc0dc; --in-bg: #12333d; --proc: #f0bd5a; --proc-bg: #3a2e12; --out: #5bc58a; --out-bg: #17352a; --store: #b794e6; --store-bg: #2d2140; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --in: #5cc0dc; --in-bg: #12333d; --proc: #f0bd5a; --proc-bg: #3a2e12; --out: #5bc58a; --out-bg: #17352a; --store: #b794e6; --store-bg: #2d2140; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 4px 0 8px; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+
+/* icons */
+.ic { width: 100%; height: auto; display: block; overflow: visible; }
+.ic * { vector-effect: non-scaling-stroke; }
+.t { fill: currentColor; fill-opacity: 0.16; }
+.s { fill: currentColor; stroke: none; }
+.p { fill: var(--surface); }
+.thing { display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 0; }
+.thing .pic { width: 100%; max-width: 76px; }
+.thing.big .pic { max-width: 112px; }
+.thing b { font-size: 0.88rem; font-weight: 600; color: var(--fg); }
+.thing small { font-size: 0.78rem; color: var(--muted); line-height: 1.25; }
+
+/* cycle */
+.flow { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; gap: 6px; align-items: stretch; }
+.arrow { align-self: center; color: var(--muted); }
+.stage { border-radius: 14px; padding: 14px 12px; border: 2px solid; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.stage header { display: grid; gap: 2px; }
+.stage .n { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; }
+.stage h3 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
+.stage .what { margin: 0; font-size: 0.88rem; }
+.icons { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; margin-top: auto; }
+.s-in { background: var(--in-bg); border-color: var(--in); color: var(--in); }
+.s-proc { background: var(--proc-bg); border-color: var(--proc); color: var(--proc); }
+.s-out { background: var(--out-bg); border-color: var(--out); color: var(--out); }
+.s-store { background: var(--store-bg); border-color: var(--store); color: var(--store); }
+.stage .what, .stage .thing b, .stage .thing small { color: var(--fg); }
+.stage .thing small { color: var(--muted); }
+.link { display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--muted); font-size: 0.85rem; padding: 6px 0; }
+.link svg { width: 22px; height: 28px; }
+.note { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* sort */
+.dev { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.col { border-radius: 14px; padding: 14px 10px; border: 1px solid var(--line); display: grid; gap: 12px; align-content: start; }
+.col h3 { margin: 0; font-size: 1rem; text-align: center; }
+.col.i { background: var(--in-bg); color: var(--in); } .col.o { background: var(--out-bg); color: var(--out); } .col.b { background: var(--surface-2); color: var(--fg); }
+.col h3 { color: inherit; }
+.col .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.col .thing b, .col .thing small { color: var(--fg); }
+.col .thing small { color: var(--muted); }
+
+/* memory scenes */
+.grid2 { display: grid; grid-template-columns: 5.5rem repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.hd { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: center; align-self: end; }
+.rowlab { align-self: center; display: grid; gap: 2px; }
+.rowlab b { font-size: 1rem; }
+.rowlab small { color: var(--muted); font-size: 0.78rem; line-height: 1.25; }
+.scene { border-radius: 14px; border: 1px solid var(--line); padding: 10px; display: grid; gap: 6px; justify-items: center; text-align: center; }
+.scene .pic { width: 100%; max-width: 150px; }
+.scene p { margin: 0; font-size: 0.85rem; }
+.scene.on { background: var(--out-bg); color: var(--out); }
+.scene.off-lost { background: var(--surface-2); color: var(--proc); }
+.scene.off-kept { background: var(--store-bg); color: var(--store); }
+.scene.ram-on { background: var(--proc-bg); color: var(--proc); }
+.scene p { color: var(--fg); }
+.ghost { stroke-dasharray: 4 4; fill: none; opacity: 0.6; }
+.bad { color: var(--bad); }
+
+/* trace */
+.trace { display: flex; align-items: stretch; justify-content: space-between; gap: 4px; }
+.tstep { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 10px 6px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; border: 2px solid; }
+.tstep .num { font-family: var(--font-mono); font-size: 0.75rem; }
+.tstep .pic { width: 100%; max-width: 70px; }
+.tstep b { font-size: 0.9rem; color: var(--fg); }
+.tstep small { font-size: 0.78rem; color: var(--muted); line-height: 1.25; }
+.tstep.a { background: var(--in-bg); color: var(--in); border-color: var(--in); }
+.tstep.b { background: var(--proc-bg); color: var(--proc); border-color: var(--proc); }
+.tstep.c { background: var(--out-bg); color: var(--out); border-color: var(--out); }
+.tstep.d { background: var(--store-bg); color: var(--store); border-color: var(--store); }
+.tarrow { align-self: center; width: 22px; flex: none; color: var(--muted); }
+
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember p { margin: 4px 0 0; }
+footer { color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 640px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow .arrow { transform: rotate(90deg); justify-self: center; width: 34px; }
+  .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dev { grid-template-columns: 1fr; }
+  .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid2 .hd.sp, .grid2 .rowlab.sp { display: none; }
+  .rowlab { grid-column: 1 / -1; grid-template-columns: auto 1fr; gap: 8px; align-items: baseline; }
+  .trace { flex-direction: column; }
+  .tarrow { transform: rotate(90deg); width: 26px; align-self: center; }
+  .tstep { grid-template-columns: 64px 1fr; text-align: left; justify-items: start; align-items: center; column-gap: 12px; }
+  .tstep .num { display: none; }
+  .tstep .pic { grid-row: 1 / span 2; max-width: 64px; }
+}
+
+.col.pr { background: var(--proc-bg); color: var(--proc); } .col.st { background: var(--store-bg); color: var(--store); }
+.col ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--fg); display: grid; gap: 3px; }
+.col .thing .pic { max-width: 84px; }
+.gigo { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); color: var(--bad); }
+.gigo p { margin: 0; color: var(--fg); font-size: 0.92rem; }
+.gigo .pic { width: 100%; }
+.perirow { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.perirow .thing { border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; background: var(--surface-2); color: var(--out); }
+.perirow .tag { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.many { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; align-items: end; }
+.many .thing { color: var(--proc); }
+.many .thing.cent { grid-column: 1 / -1; }
+@media (max-width: 640px) { .many .thing.cent { grid-column: auto; } }
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="arrowshape"><path d="M4 12h24M20 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <symbol id="i-keyboard" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="4" y="16" width="56" height="32" rx="5"/>
+    <g class="s"><rect x="9" y="22" width="7" height="5" rx="1"/><rect x="19" y="22" width="7" height="5" rx="1"/><rect x="29" y="22" width="7" height="5" rx="1"/><rect x="39" y="22" width="7" height="5" rx="1"/><rect x="49" y="22" width="6" height="5" rx="1"/>
+    <rect x="12" y="30" width="7" height="5" rx="1"/><rect x="22" y="30" width="7" height="5" rx="1"/><rect x="32" y="30" width="7" height="5" rx="1"/><rect x="42" y="30" width="7" height="5" rx="1"/>
+    <rect x="18" y="38" width="28" height="5" rx="1"/></g>
+  </symbol>
+  <symbol id="i-mouse" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="19" y="6" width="26" height="50" rx="13"/><path d="M19 28h26M32 6v22"/><rect class="s" x="30" y="12" width="4" height="9" rx="2"/>
+    <path d="M32 56c0 4 6 4 6 8" />
+  </symbol>
+  <symbol id="i-mic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="24" y="4" width="16" height="30" rx="8"/><path d="M28 12h8M28 18h8M28 24h8"/><path d="M16 26a16 16 0 0 0 32 0M32 42v12M22 56h20"/>
+  </symbol>
+  <symbol id="i-scanner" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="4" y="36" width="56" height="16" rx="3"/><path class="p" d="M12 36l6-18h28l6 18z"/><path d="M20 26h24M18 31h28"/><path d="M10 44h38" stroke-dasharray="3 3"/><circle class="s" cx="53" cy="44" r="2.2"/>
+  </symbol>
+  <symbol id="i-webcam" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle class="t" cx="32" cy="24" r="18"/><circle cx="32" cy="24" r="10"/><circle class="s" cx="32" cy="24" r="4"/><path d="M32 42v10M20 56h24"/>
+  </symbol>
+  <symbol id="i-monitor" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="4" y="8" width="56" height="38" rx="4"/><rect class="p" x="9" y="13" width="46" height="28" rx="2"/><path d="M15 21h22M15 27h30M15 33h14"/><path d="M32 46v8M20 56h24"/>
+  </symbol>
+  <symbol id="i-speaker" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="14" y="4" width="36" height="56" rx="6"/><circle cx="32" cy="18" r="5"/><circle cx="32" cy="42" r="12"/><circle class="s" cx="32" cy="42" r="4"/>
+    <path d="M56 22q4 6 0 12M60 18q7 10 0 20" />
+  </symbol>
+  <symbol id="i-headphones" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 40V32a22 22 0 0 1 44 0v8"/><rect class="t" x="6" y="38" width="12" height="20" rx="5"/><rect class="t" x="46" y="38" width="12" height="20" rx="5"/>
+  </symbol>
+  <symbol id="i-printer" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="p" x="18" y="4" width="28" height="20"/><rect class="t" x="4" y="22" width="56" height="24" rx="5"/><rect class="p" x="16" y="38" width="32" height="20"/><path d="M22 45h20M22 51h14"/><circle class="s" cx="51" cy="30" r="2.2"/>
+  </symbol>
+  <symbol id="i-mfp" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="p" d="M10 24l5-14h34l5 14z"/><rect class="t" x="4" y="24" width="56" height="24" rx="5"/><rect class="p" x="16" y="40" width="32" height="18"/><path d="M22 47h20M22 52h12"/><circle class="s" cx="51" cy="32" r="2.2"/><path d="M20 16h24"/>
+  </symbol>
+  <symbol id="i-touch" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="14" y="2" width="36" height="60" rx="7"/><rect class="p" x="19" y="9" width="26" height="40" rx="2"/><path d="M24 17h16M24 23h10"/><circle cx="32" cy="56" r="2.2"/>
+    <circle class="s" cx="34" cy="36" r="4"/><circle cx="34" cy="36" r="9" stroke-dasharray="3 3"/>
+  </symbol>
+  <symbol id="i-cpu" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 4v10M32 4v10M42 4v10M22 50v10M32 50v10M42 50v10M4 22h10M4 32h10M4 42h10M50 22h10M50 32h10M50 42h10"/>
+    <rect class="t" x="12" y="12" width="40" height="40" rx="5"/><rect class="p" x="21" y="21" width="22" height="22" rx="3"/><text x="32" y="36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" class="s">CPU</text>
+  </symbol>
+  <symbol id="i-gpu" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="4" y="14" width="56" height="32" rx="4"/><circle class="p" cx="22" cy="30" r="11"/><path d="M22 21v18M13 30h18M16 24l12 12M28 24L16 36"/><rect class="p" x="40" y="22" width="14" height="16" rx="2"/><path d="M8 46v6M16 46v6M24 46v6M32 46v6"/>
+  </symbol>
+  <symbol id="i-ram" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="3" y="16" width="58" height="28" rx="3"/><g class="s"><rect x="8" y="21" width="9" height="12" rx="1.5"/><rect x="20" y="21" width="9" height="12" rx="1.5"/><rect x="35" y="21" width="9" height="12" rx="1.5"/><rect x="47" y="21" width="9" height="12" rx="1.5"/></g>
+    <path d="M8 44v7M13 44v7M18 44v7M23 44v7M28 44v7M36 44v7M41 44v7M46 44v7M51 44v7M56 44v7"/><text x="32" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="600" class="s">RAM</text>
+  </symbol>
+  <symbol id="i-ssd" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="8" y="10" width="48" height="40" rx="7"/><rect class="p" x="14" y="17" width="36" height="16" rx="3"/><text x="32" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" class="s">SSD</text><path d="M16 41h12M44 41h4"/><rect class="s" x="24" y="50" width="16" height="6" rx="1.5"/>
+  </symbol>
+  <symbol id="i-usb" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="19" y="24" width="26" height="36" rx="6"/><rect class="p" x="24" y="4" width="16" height="20" rx="2"/><rect class="s" x="28" y="9" width="3" height="5"/><rect class="s" x="34" y="9" width="3" height="5"/><circle cx="32" cy="48" r="4"/>
+  </symbol>
+  <symbol id="i-cloud" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="t" d="M16 46a12 12 0 0 1 1-24 16 16 0 0 1 30 4 10 10 0 0 1 1 20z"/><path d="M32 40V28M26 34l6-6 6 6"/>
+  </symbol>
+  <symbol id="i-desk" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="2" y="38" width="60" height="7" rx="2"/><path d="M8 45v14M56 45v14"/>
+    <g transform="rotate(-8 20 30)"><rect class="p" x="10" y="14" width="22" height="24"/><path d="M14 21h14M14 27h14"/></g>
+    <g transform="rotate(7 44 30)"><rect class="p" x="34" y="16" width="20" height="22"/><path d="M38 23h12M38 29h12"/></g>
+  </symbol>
+  <symbol id="i-desk-empty" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="2" y="38" width="60" height="7" rx="2"/><path d="M8 45v14M56 45v14"/>
+    <g transform="rotate(-8 20 30)"><rect class="ghost" x="10" y="14" width="22" height="24"/></g>
+    <g transform="rotate(7 44 30)"><rect class="ghost" x="34" y="16" width="20" height="22"/></g>
+  </symbol>
+  <symbol id="i-cabinet" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="14" y="3" width="36" height="58" rx="3"/><path d="M14 22h36M14 41h36"/><rect class="p" x="22" y="9" width="20" height="8" rx="1.5"/><rect class="p" x="22" y="28" width="20" height="8" rx="1.5"/><rect class="p" x="22" y="47" width="20" height="8" rx="1.5"/><path d="M28 13h8M28 32h8M28 51h8"/>
+  </symbol>
+  <symbol id="i-plug-on" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="7" y="14" width="18" height="14" rx="4"/><path d="M12 4v10M20 4v10M16 28v8"/>
+  </symbol>
+  <symbol id="i-plug-off" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="7" y="14" width="18" height="14" rx="4"/><path d="M12 4v10M20 4v10M16 28v8"/><path d="M3 3l26 34" stroke="var(--bad)"/>
+  </symbol>
+  <symbol id="i-arrowdown" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4v24M5 11l7-7 7 7M5 21l7 7 7-7"/>
+  </symbol>
+  <symbol id="i-gps" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="10" y="6" width="44" height="52" rx="6"/><path class="p" d="M32 14a10 10 0 0 1 10 10c0 9-10 19-10 19s-10-10-10-19a10 10 0 0 1 10-10z"/><circle class="s" cx="32" cy="24" r="3.5"/><path d="M18 51h28" stroke-dasharray="3 3"/>
+  </symbol>
+  <symbol id="i-3dp" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 58V8h48v50"/><path d="M8 16h48"/><rect class="p" x="24" y="16" width="16" height="9" rx="2"/><path d="M32 25v6"/><path class="t" d="M20 46l12-6 12 6v9l-12 6-12-6z"/><path d="M20 46l12 6 12-6M32 52v9"/>
+  </symbol>
+  <symbol id="i-projector" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="4" y="22" width="38" height="20" rx="4"/><circle class="p" cx="32" cy="32" r="6"/><path d="M42 26l16-12M42 38l16 12M58 10v44"/><path d="M12 42v5M34 42v5"/>
+  </symbol>
+  <symbol id="i-hdd" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="6" y="10" width="52" height="44" rx="5"/><circle class="p" cx="26" cy="32" r="14"/><circle class="s" cx="26" cy="32" r="3.5"/><path d="M26 32l12-9"/><rect class="s" x="46" y="24" width="8" height="16" rx="2"/>
+  </symbol>
+  <symbol id="i-optical" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle class="t" cx="32" cy="32" r="26"/><circle class="p" cx="32" cy="32" r="9"/><circle cx="32" cy="32" r="3"/><path d="M13 21a22 22 0 0 1 14-11M51 43a22 22 0 0 1-14 11"/>
+  </symbol>
+  <symbol id="i-mail" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="4" y="12" width="56" height="40" rx="5"/><path d="M4 16l28 20 28-20"/>
+  </symbol>
+  <symbol id="i-cal" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="t" x="6" y="10" width="52" height="46" rx="5"/><path d="M6 24h52M20 4v10M44 4v10"/><g class="s"><rect x="14" y="30" width="7" height="6" rx="1"/><rect x="28" y="30" width="7" height="6" rx="1"/><rect x="42" y="30" width="7" height="6" rx="1"/><rect x="14" y="42" width="7" height="6" rx="1"/></g>
+  </symbol>
+  <symbol id="i-call" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="t" d="M16 8l10-2 6 14-8 5c4 8 10 14 18 18l5-8 14 6-2 10c-2 4-6 6-10 6C26 58 6 38 6 20c0-4 4-10 10-12z"/><path d="M44 8a14 14 0 0 1 12 12M44 16a6 6 0 0 1 4 4"/>
+  </symbol>
+  <symbol id="i-bin" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="t" d="M16 18h32l-3 40H19z"/><path d="M10 18h44M26 18v-7h12v7"/><path d="M26 28v22M32 28v22M38 28v22"/>
+  </symbol>
+</svg>
+
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header>
+    <div class="eyebrow">CompTIA Tech+ · objective 1.1</div>
+    <h1>Basics of computing</h1>
+    <p class="lead">Every computer does the same four jobs: take data in, work on it, show you the result, and keep what matters. Look at the objects. Each one belongs to exactly one job.</p>
+  </header>
+
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li>A computer works in a cycle: <b>input</b> (you tell it something), <b>processing</b> (the CPU works on it), <b>output</b> (it shows a result) and <b>storage</b> (it keeps data).</li><li>Input devices: keyboard, mouse, touchscreen, microphone, camera, scanner. Output devices: monitor, speakers, printer.</li><li>Bad data in means bad results out (<b>GIGO</b>: garbage in, garbage out).</li><li>Peripherals are helpers outside the computer, such as a printer or webcam. Some send data in, some out, some both.</li><li>The CPU switches between many jobs so fast that they seem to run at once.</li><li><b>RAM</b> is short-term memory: fast, and forgets when the power is off. <b>Storage</b> is long-term: it keeps data without power (HDD, SSD, optical).</li></ul></section>
+  <section class="panel" aria-labelledby="h-cycle">
+    <h2 id="h-cycle">The computing cycle</h2>
+    <div class="flow">
+      <div class="stage s-in">
+        <header><span class="n">1 · INPUT</span><h3>You put data in</h3><p class="what">Typing, clicking, talking.</p></header>
+        <div class="icons">
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-keyboard"/></svg><b>Keyboard</b></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-mouse"/></svg><b>Mouse</b></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-mic"/></svg><b>Microphone</b></div>
+        </div>
+      </div>
+      <svg class="arrow" viewBox="0 0 32 24" aria-hidden="true"><use href="#arrowshape"/></svg>
+      <div class="stage s-proc">
+        <header><span class="n">2 · PROCESSING</span><h3>The brain works on it</h3><p class="what">Runs instructions and does the maths.</p></header>
+        <div class="icons">
+          <div class="thing big"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-cpu"/></svg><b>CPU</b><small>the brain</small></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-gpu"/></svg><b>GPU</b><small>helps with graphics</small></div>
+        </div>
+      </div>
+      <svg class="arrow" viewBox="0 0 32 24" aria-hidden="true"><use href="#arrowshape"/></svg>
+      <div class="stage s-out">
+        <header><span class="n">3 · OUTPUT</span><h3>The result comes out</h3><p class="what">Seen, heard or printed.</p></header>
+        <div class="icons">
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-monitor"/></svg><b>Monitor</b></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-speaker"/></svg><b>Speaker</b></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-printer"/></svg><b>Printer</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="link"><svg viewBox="0 0 24 32" aria-hidden="true"><use href="#i-arrowdown"/></svg><span>save files here, open them again later</span><svg viewBox="0 0 24 32" aria-hidden="true"><use href="#i-arrowdown"/></svg></div>
+    <div class="stage s-store">
+      <header><span class="n">4 · STORAGE</span><h3>Kept for later, even with the power off</h3></header>
+      <div class="icons" style="grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); max-width: 28rem; width: 100%; margin-inline: auto;">
+        <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-ssd"/></svg><b>SSD</b><small>inside the computer</small></div>
+        <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-usb"/></svg><b>USB stick</b><small>carry it</small></div>
+        <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-cloud"/></svg><b>Cloud</b><small>over the internet</small></div>
+      </div>
+    </div>
+    <p class="note">Short name: <strong>IPO</strong> (input, processing, output), or <strong>IPOS</strong> when storage is included. The thing between the brain and your files is RAM, covered below.</p>
+  </section>
+
+
+  <section class="panel" aria-labelledby="h-yt">
+    <h2 id="h-yt">One YouTube link, all four jobs</h2>
+    <div class="trace"><div class="tstep a"><span class="num">1 · IN</span><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-touch"/></svg><b>Tap the link</b><small>your finger on the touchscreen</small></div><svg class="tarrow" viewBox="0 0 32 24" aria-hidden="true"><use href="#arrowshape"/></svg><div class="tstep b"><span class="num">2 · PROCESS</span><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-cpu"/></svg><b>CPU gets to work</b><small>asks YouTube’s servers, in about a nanosecond</small></div><svg class="tarrow" viewBox="0 0 32 24" aria-hidden="true"><use href="#arrowshape"/></svg><div class="tstep b"><span class="num">2 · MEMORY</span><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-ram"/></svg><b>RAM holds the video</b><small>temporary, only while you watch</small></div><svg class="tarrow" viewBox="0 0 32 24" aria-hidden="true"><use href="#arrowshape"/></svg><div class="tstep c"><span class="num">3 · OUT</span><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-monitor"/></svg><b>Screen + speaker</b><small>picture and sound</small></div><svg class="tarrow" viewBox="0 0 32 24" aria-hidden="true"><use href="#arrowshape"/></svg><div class="tstep d"><span class="num">4 · STORE</span><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-ssd"/></svg><b>Download it</b><small>kept with power off, plays offline</small></div></div>
+    <p class="note">Same job as typing a letter: something goes in, the CPU works, a result comes out, and you decide what to keep.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-inp">
+    <h2 id="h-inp">Input: how people tell computers what to do</h2>
+    <div class="trace"><div class="tstep a"><span class="num">1970s</span><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-keyboard"/></svg><b>Keyboard only</b><small>you had to type exact text commands</small></div><svg class="tarrow" viewBox="0 0 32 24" aria-hidden="true"><use href="#arrowshape"/></svg><div class="tstep a"><span class="num">EARLY 1980s</span><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-mouse"/></svg><b>The mouse</b><small>graphical screens: click and drag. Computers opened up to everyone</small></div><svg class="tarrow" viewBox="0 0 32 24" aria-hidden="true"><use href="#arrowshape"/></svg><div class="tstep a"><span class="num">TODAY</span><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-touch"/></svg><b>Touch, voice, pen</b><small>touchscreen, microphone, stylus, touchpad, gestures</small></div></div>
+    <p class="note">A touchscreen works from the <strong>electrical conductivity of your finger</strong>. Other input devices connect to the computer by <strong>wire or wirelessly</strong>.</p>
+    <div class="gigo"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-bin"/></svg><p><strong>GIGO: garbage in, garbage out.</strong> A computer can only work with what it is given. Right instructions give right results. Wrong input gives wrong output.</p></div>
+  </section>
+  <section class="panel" aria-labelledby="h-dev">
+    <h2 id="h-dev">Which way does the data go?</h2>
+    <div class="dev">
+      <div class="col i"><h3>IN only</h3>
+        <div class="pair">
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-scanner"/></svg><b>Scanner</b></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-webcam"/></svg><b>Webcam</b></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-mic"/></svg><b>Microphone</b></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-mouse"/></svg><b>Mouse</b></div>
+        </div>
+      </div>
+      <div class="col o"><h3>OUT only</h3>
+        <div class="pair">
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-headphones"/></svg><b>Headphones</b></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-printer"/></svg><b>Printer</b><small>ink or toner on paper</small></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-gps"/></svg><b>GPS</b><small>directions, step by step</small></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-3dp"/></svg><b>3D printer</b><small>builds a model from plastic or resin</small></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-projector"/></svg><b>Projector</b><small>big screen</small></div>
+        </div>
+      </div>
+      <div class="col b"><h3>BOTH ways</h3>
+        <div class="pair">
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64" style="color: var(--in)"><use href="#i-touch"/></svg><b>Touchscreen</b><small>shows and feels touch</small></div>
+          <div class="thing"><svg class="ic pic" viewBox="0 0 64 64" style="color: var(--out)"><use href="#i-mfp"/></svg><b>All-in-one printer</b><small>prints and scans</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-per">
+    <h2 id="h-per">Peripherals: helpers outside the computer</h2>
+    <p class="note" style="margin:0 0 12px">A <strong>peripheral</strong> is a device outside the main computer that connects by <strong>cable or wirelessly</strong>. It adds abilities but is not part of the computer. The computer does not need a screen, <em>you</em> do, to understand what it is doing.</p>
+    <div class="perirow">
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-monitor"/></svg><b>Monitor</b><span class="tag">OUT</span></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-printer"/></svg><b>Printer</b><span class="tag">OUT</span></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-speaker"/></svg><b>Speakers</b><span class="tag">OUT</span></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-keyboard"/></svg><b>Keyboard</b><span class="tag">IN</span></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-mouse"/></svg><b>Mouse</b><span class="tag">IN</span></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-usb"/></svg><b>USB stick</b><span class="tag">STORAGE</span></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-many">
+    <h2 id="h-many">Processing: one CPU, many jobs at once</h2>
+    <div class="many">
+      <div class="thing big cent"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-cpu"/></svg><b>CPU</b><small>each step takes about a nanosecond, one billionth of a second</small></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-mail"/></svg><b>New email</b></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-cal"/></svg><b>Calendar alert</b></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-call"/></svg><b>Phone call</b></div>
+      <div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-cloud"/></svg><b>App update</b></div>
+    </div>
+    <p class="note">While you open a text, the CPU also handles all of these, and moves data across the internet (phone, cell tower, YouTube’s servers, and back).</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-mem">
+    <h2 id="h-mem">RAM vs storage: pull the plug and see</h2>
+    <div class="grid2">
+      <div class="hd sp"></div><div class="hd">Power on</div><div class="hd">Power off</div>
+
+      <div class="rowlab"><b>RAM</b><small>a desk you are working at</small></div>
+      <div class="scene ram-on"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-desk"/></svg><p>Open work spread out, <strong>fast</strong> to reach.</p></div>
+      <div class="scene off-lost"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-desk-empty"/></svg><p><strong>Desk wiped clean.</strong> Volatile: it forgets.</p></div>
+
+      <div class="rowlab"><b>Storage</b><small>a filing cabinet</small></div>
+      <div class="scene on" style="background: var(--store-bg); color: var(--store);"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-cabinet"/></svg><p>Everything filed, a bit <strong>slower</strong> to fetch.</p></div>
+      <div class="scene off-kept"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-cabinet"/></svg><p><strong>Still full.</strong> Non-volatile: it remembers.</p></div>
+    </div>
+    <p class="note">This is why unsaved work disappears in a power cut: it was only on the desk, never in the cabinet. When a computer starts, the OS and your apps are copied from the cabinet onto the desk, and the CPU works on them there. <strong>Without RAM the computer will not even start.</strong></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-sto">
+    <h2 id="h-sto">Storage types: which one?</h2>
+    <div class="dev">
+      <div class="col pr"><h3>HDD</h3><div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-hdd"/></svg><small>spinning magnetic disks</small></div>
+        <ul><li>Holds a lot, costs little (100 GB up to 18 TB)</li><li>Has moving parts, so bumps can break it</li><li>3.5-inch in desktops and servers, 2.5-inch in laptops</li></ul></div>
+      <div class="col st"><h3>SSD</h3><div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-ssd"/></svg><small>flash memory</small></div>
+        <ul><li>Much faster than an HDD</li><li>No moving parts</li><li>Keeps data with no power, rewrites quickly</li></ul></div>
+      <div class="col o"><h3>Optical</h3><div class="thing"><svg class="ic pic" viewBox="0 0 64 64"><use href="#i-optical"/></svg><small>CD, DVD, Blu-ray</small></div>
+        <ul><li>Good for videos, photos, documents and backups, not for programs</li><li>Made to be read-only (ROM)</li><li>-R and -RW discs can be written, e.g. CD-RW, DVD-R</li><li>Fading: flash drives and the cloud are easier</li></ul></div>
+    </div>
+    <p class="note">To carry files, use a <strong>flash drive</strong> or an <strong>external hard disk</strong> on a USB cable. <strong>Memory</strong> (RAM) is temporary, <strong>storage</strong> is permanent.</p>
+  </section>
+
+  <section class="remember" aria-label="Remember">
+    <b>REMEMBER</b>
+    <p>Keyboard in, monitor out. CPU is the brain. RAM is the desk (forgets), storage is the cabinet (remembers). A touchscreen goes both ways. GIGO: bad input gives bad output. A peripheral sits outside the computer. SSD is fast flash, HDD is cheap with moving parts, optical is mostly read-only.</p>
+  </section>
+
+  <footer>Summary of playlist videos #2–5 and CompTIA lesson 1.2. Practice it in the Tech+ Study Deck: objective 1.1 flashcards and quiz.</footer>
+</main>
+
+</body></html>
