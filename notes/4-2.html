@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fundamental data types Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="8"/><text class="s" x="32" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">'A'</text></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 4.2</div>
+    <h1>Fundamental data types</h1>
+    <p class="lead">A data type says <b>what kind of value</b> a variable holds. Five to know.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li>The CPU and storage only see <b>1s and 0s</b> and do not know what they mean. The <b>data type</b> decides what you can do with a value. Characters map to binary through <b>ASCII</b> and <b>Unicode</b>.</li><li>"51" can be a <b>number</b> (you can add with it) or a <b>string</b> (like a house number). A number stored as a string must be <b>converted</b> before you do math with it.</li><li><b>Integer (int):</b> whole numbers, positive or negative, with no decimal (23, -7, 65536). Uses <b>1 to 8 bytes</b>.</li><li><b>Float:</b> can have a decimal (8.02, -1.01) and can also hold whole numbers like 4.0. Uses <b>4 to 8 bytes</b>. Use it for more precision.</li><li><b>Double:</b> like a float but larger and more precise. <b>Fixed-point:</b> a set number of digits after the decimal, used for money ($9.95).</li><li><b>Char:</b> one letter, digit or symbol ('7', 'X', '#'). Uses <b>1 byte</b>. You cannot do math with a digit stored as a char.</li><li><b>String:</b> a sequence of characters ("Hello World", "3.14", "555-1212"). No real size limit, but the length is usually set when you define it. The quotes are not part of the string.</li><li>To put a quote inside a string, use the <b>escape character</b> <code>\</code>: <code>"John said \"Hello\" then left."</code></li><li><b>Boolean:</b> only TRUE or FALSE (1 or 0). Uses just <b>1 bit</b>. Used in logic and if-then decisions with <b>AND, OR, XOR, NOT</b>.</li><li>Unicode matters: "Hello" ≠ "hello", and two letters that look alike can be different Unicode characters ("<b>false friends</b>").</li></ul></section>
+  
+  <section class="panel" aria-label="The five types"><h2>The five types</h2><div class="grid"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="8"/><text class="s" x="32" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">'A'</text></svg><b>Char</b><small>one character: 'A' '7' '#'</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="14" width="56" height="36" rx="8"/><text class="s" x="32" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">"Hello"</text></svg><b>String</b><small>text: "Hello", "123 Main St"</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="14" width="56" height="36" rx="8"/><text class="s" x="32" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">42</text></svg><b>Integer</b><small>whole number: 42, -7</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="14" width="56" height="36" rx="8"/><text class="s" x="32" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="600">3.14</text></svg><b>Float</b><small>decimal number: 3.14, -0.5</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="18" width="56" height="28" rx="14"/><circle class="s" cx="44" cy="32" r="10"/><text class="s" x="20" y="37" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">T/F</text></svg><b>Boolean</b><small>true or false only</small></div></div></section><section class="panel" aria-label="Same digits, three types"><h2>Same digits, three types</h2><div class="tbls B"><figure><figcaption>Value → type</figcaption><div class="tw"><table><tr><th>Value</th><th>Type</th></tr><tr><td>42</td><td>integer</td></tr><tr><td>"42"</td><td>string (quotes make it text)</td></tr><tr><td>42.0</td><td>float</td></tr><tr><td>true</td><td>boolean</td></tr></table></div></figure></div><p class="note">"51" as a string can be a house number. To add with it, <b>convert</b> it to a number first. A digit stored as a <b>char</b> ('7') cannot be used in math.</p></section><section class="panel" aria-label="Number types"><h2>Number types</h2><div class="tw"><table class="C"><tr><th>Type</th><th>Holds</th><th>Storage</th><th>Example</th></tr><tr><td><b>Integer (int)</b></td><td>whole numbers, + or −, no decimal</td><td>1–8 bytes</td><td>23, -7, 65536</td></tr><tr><td><b>Float</b></td><td>decimals (and whole numbers like 4.0), more precision</td><td>4–8 bytes</td><td>4.1, 26.4, 5.62</td></tr><tr><td><b>Double</b></td><td>bigger, more precise floats</td><td>larger float</td><td>3.141592653589793</td></tr><tr><td><b>Fixed-point</b></td><td>set number of digits after the decimal. Used for <b>money</b></td><td>–</td><td>$9.95</td></tr></table></div><p class="note">The program's needs decide which number type you pick.</p></section><section class="panel" aria-label="Storage size"><h2>How much space each one takes</h2><div class="ladder"><div class="step D"><b>Boolean</b><small>1 bit</small></div><div class="step D"><b>Char</b><small>1 byte</small></div><div class="step D"><b>Integer</b><small>1–8 bytes</small></div><div class="step D"><b>Float</b><small>4–8 bytes</small></div><div class="step D"><b>String</b><small>no real limit. Length usually set when defined</small></div></div></section><section class="panel" aria-label="Characters and strings"><h2>Characters and strings</h2><div class="vs"><div class="col A"><h3>Char</h3><div class="sub">one keyboard character</div><ul><li>A letter, digit or symbol: a, D, 7, $, @, #</li><li>Even the symbols in the corners of the keys</li><li>1 byte</li></ul></div><div class="col B"><h3>String</h3><div class="sub">a collection of characters</div><ul><li>XYZ, Hello world, Apartment #101</li><li>Quotes mark the start and end. They are <b>not</b> part of the string</li><li>Quote inside? Put the <b>escape character</b> <code>\</code> in front</li></ul></div></div><div class="flow" style="margin-top:12px"><div class="tile B"><b>You write</b><small><code>"John said \"Hello World\" then left."</code></small></div><div class="arr">→</div><div class="tile B"><b>The output</b><small>John said "Hello World" then left.</small></div></div></section><section class="panel" aria-label="Encoding: ASCII and Unicode"><h2>Encoding: ASCII and Unicode</h2><div class="grid"><div class="tile C"><b>Binary map</b><small>ASCII and Unicode set which 1s and 0s mean which character</small></div><div class="tile C"><b>Compared one by one</b><small>two strings are equal only if every position has the same Unicode character</small></div><div class="tile C"><b>Case counts</b><small>"Hello" ≠ "hello": capital H and small h are different characters</small></div><div class="tile C"><b>False friends</b><small>look the same but are different Unicode characters, so they are not equal</small></div></div></section><section class="panel" aria-label="Boolean logic"><h2>Boolean logic</h2><div class="tw"><table class="D"><tr><th>Operator</th><th>Pseudocode</th><th>TRUE when…</th></tr><tr><td><b>AND</b></td><td><code>&amp;&amp;</code></td><td>both conditions are true</td></tr><tr><td><b>OR</b></td><td><code>||</code></td><td>either condition is true</td></tr><tr><td><b>XOR</b></td><td><code>^</code></td><td>the conditions are <b>different</b> (one true, one false). Both true = false</td></tr><tr><td><b>NOT</b></td><td><code>!</code></td><td>flips it: the statement is not true</td></tr></table></div><p class="note">A Boolean is 1 (TRUE) or 0 (FALSE) and uses <b>1 bit</b>. It is used in <b>if-then</b> statements to decide which code runs next. Example: a "signed in" variable is true after you log in and false after you log out.</p></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Quotes = string. Decimal point = float. Money = fixed-point. Double = a bigger, more precise float.</li><li>Boolean = true/false, 1 bit. Char = 1 byte. Int = 1–8 bytes. Float = 4–8 bytes.</li><li>Char is one single character. You cannot do math with '7' as a char.</li><li>Escape character <code>\</code> puts a quote inside a string.</li><li>XOR = true only when the two sides differ.</li></ul></section>
+  <footer>Summary of playlist videos #132–137 and CompTIA Tech+ CertMaster lesson 10.3 (Variables and Data Types: 10.3.2–10.3.6). Practice it in the Tech+ Study Deck: objective 4.2 flashcards and quiz.</footer>
+</main>
+
+</body></html>
