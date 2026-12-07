@@ -1,0 +1,265 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Operating system components Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+.row.t2 { grid-template-columns: 9rem 1fr; }
+.row.t2 > b { font-family: var(--font-mono); font-size: 0.88rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.sum { border-left: 5px solid var(--a); }
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+.remember code { background: transparent; color: inherit; padding: 0; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+  .row.t2 { grid-template-columns: 1fr; gap: 2px; }
+}
+</style></head>
+<body>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 12l22-4v22H6zM32 7l26-4v27H32zM6 34h22v22L6 52zM32 34h26v27l-26-4z"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 3.1</div>
+    <h1>Operating system components</h1>
+    <p class="lead">The operating system is the <b>building manager</b>: it looks after files, runs background jobs, talks to hardware and gives you a way in.</p>
+  </header>
+
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary · CompTIA guide 7.1–7.3</h2>
+    <ul>
+      <li><b>The OS manages hardware and software</b> and sits between apps and hardware, so app makers don't have to write code for every disk or printer.</li>
+      <li><b>Two ways in:</b> CLI (typed commands) or GUI (icons, mouse, touch).</li>
+      <li><b>Windows tools to know:</b> Device Manager (drivers), Settings → Apps (install, default apps), Task Manager (processes, startup), Services and Task Scheduler (background jobs), File Explorer (files).</li>
+      <li><b>The file system</b> (NTFS on Windows) organises folders in a tree from the root <code>C:\</code>. It also stores metadata: compression, encryption, permissions (ACL), journaling, size limits, hidden files and naming rules.</li>
+      <li><b>File extensions</b> tell the OS which app opens a file. Programs are <code>.exe</code> on Windows, <code>.app</code> on macOS and <code>.elf</code> on Linux.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-label="File systems: who uses what"><h2>File systems: who uses what</h2><div class="rows A"><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 12l22-4v22H6zM32 7l26-4v27H32zM6 34h22v22L6 52zM32 34h26v27l-26-4z"/></svg><span><b>NTFS</b> Windows. Permissions, large files</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="16" width="56" height="32" rx="8"/><text class="s" x="32" y="36.32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">FAT32</text></svg><span><b>FAT32</b> old, very compatible, <b>4 GB file limit</b></span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="19" y="24" width="26" height="36" rx="6"/><rect class="p" x="24" y="4" width="16" height="20" rx="2"/><text class="s" x="32" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">ex</text></svg><span><b>exFAT</b> large files, good for flash drives</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 18c-8-6-22-2-22 14 0 14 8 26 14 26 4 0 4-2 8-2s4 2 8 2c6 0 14-12 14-26 0-16-14-20-22-14z"/><path d="M32 18c0-8 4-12 10-14"/></svg><span><b>APFS</b> Apple</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 4c-10 0-14 10-14 22 0 8-8 12-8 24 0 8 10 12 22 12s22-4 22-12c0-12-8-16-8-24C54 14 42 4 32 4z"/><path class="p" d="M32 30c-8 0-10 10-10 18 0 6 6 8 10 8s10-2 10-8c0-8-2-18-10-18z"/><circle class="s" cx="26" cy="20" r="2.5"/><circle class="s" cx="38" cy="20" r="2.5"/><path class="s" d="M28 26h8l-4 5z"/></svg><span><b>ext4</b> Linux</span></div></div>
+  <p class="note"><b>From the guide:</b> NTFS = <b>New Technology File System</b>. It also <b>partitions</b> a drive into more letters (C:, D:, E:…), for example to keep tax files apart from projects. Windows starts at <b>C:</b> because A: and B: were once floppy drives.</p></section>
+
+  <section class="panel" aria-label="Folders, root and paths"><h2>Folders, root and paths</h2>
+    <div class="flow A">
+      <div class="tile"><span class="num">1</span><b><code>C:\</code></b><small>root folder, made when the drive is set up</small></div>
+      <div class="arr">→</div>
+      <div class="tile"><span class="num">2</span><b><code>Users\User1</code></b><small>subfolders, split by backslashes</small></div>
+      <div class="arr">→</div>
+      <div class="tile"><span class="num">3</span><b><code>Documents\Project paper.docx</code></b><small>filename + extension</small></div>
+    </div>
+    <p class="note"><b>Directory</b> = the file system catalog, a virtual filing cabinet arranged as a hierarchy (tree). <b>Path + filename</b> make a file unique, so two files can share a name but not the same folder.</p>
+    <div class="grid" style="margin-top:12px">
+      <div class="tile C"><b>Windows</b><small>OS files. Only open it to fix problems</small></div>
+      <div class="tile C"><b>Program Files (x86)</b><small>installed apps put their files here</small></div>
+      <div class="tile C"><b>Users</b><small>your profile: Documents, Pictures, Music… You work here most</small></div>
+    </div>
+    <p class="note"><b>User profile</b> = your own environment, created the first time you sign in. Downloads go to <b>Downloads</b> and pictures to <b>Pictures</b> by default.</p>
+  </section>
+
+  <section class="panel" aria-label="File system attributes and metadata"><h2>Metadata: what the file system tracks</h2>
+    <p class="note" style="margin:0 0 12px"><b>Metadata</b> = facts about a file, like the labels on a parcel (sender, address, "Fragile").</p>
+    <div class="rows B">
+      <div class="row t2"><b>Compression</b><span>Shrinks files without losing data. It <b>won't shrink a file that is already compressed</b> (like JPEG). A legacy "compress this drive" box is still in C: properties.</span></div>
+      <div class="row t2"><b>Encryption</b><span>Encrypts on save. You need the key to open it, so data stays safe if the disk is stolen.</span></div>
+      <div class="row t2"><b>Permissions (ACL)</b><span>An Access Control List says who can read, write or control each file or folder.</span></div>
+      <div class="row t2"><b>Journaling</b><span>Logs changes, so after a power cut the file system can recover to a good state.</span></div>
+      <div class="row t2"><b>Limitations</b><span>Caps on total capacity and file size, for example storage quotas for staff.</span></div>
+      <div class="row t2"><b>Hidden files</b><span>Not shown unless "show hidden items" is on.</span></div>
+      <div class="row t2"><b>Naming rules</b><span>Old: 8 characters + 3-character extension. Now up to <b>255 characters</b>, Unicode, upper/lower case. Not allowed: <code>? * / \ &lt; &gt; : " |</code></span></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="NTFS permissions"><h2>NTFS permissions (most → least)</h2>
+    <div class="tw A"><table>
+      <tr><th>Permission</th><th>User can…</th></tr>
+      <tr><td><b>Full Control</b></td><td>do everything: read, write, change, delete</td></tr>
+      <tr><td><b>Modify</b></td><td>read, write and delete</td></tr>
+      <tr><td><b>Read &amp; Execute</b></td><td>view files and run programs</td></tr>
+      <tr><td><b>List Folder Contents</b></td><td>see which files are in a folder</td></tr>
+      <tr><td><b>Read</b></td><td>only view</td></tr>
+      <tr><td><b>Write</b></td><td>add files or subfolders</td></tr>
+    </table></div>
+    <p class="note">IT sets permissions on the <b>folder</b>, and the files inside <b>inherit</b> them. OS files can be locked so normal users can't change them.</p>
+  </section>
+
+  <section class="panel" aria-label="File extensions"><h2>File extensions</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path d="M40 4v12h12"/><text class="s" x="33" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">DOC</text></svg><b>.docx</b><small>document</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path d="M40 4v12h12"/><rect class="p" x="22" y="28" width="22" height="20" rx="1"/><path d="M22 36h22M22 42h22M33 28v20"/></svg><b>.xlsx</b><small>spreadsheet</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path d="M40 4v12h12"/><text class="s" x="33" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">PDF</text></svg><b>.pdf</b><small>portable document</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path d="M40 4v12h12"/><circle class="s" cx="26" cy="34" r="3"/><path d="M20 52l8-10 6 6 4-4 8 8"/></svg><b>.jpg .png</b><small>images</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path d="M40 4v12h12"/><path d="M30 30v16"/><circle class="s" cx="26" cy="46" r="4"/><path d="M30 30l10-3v16"/><circle class="s" cx="36" cy="43" r="4"/></svg><b>.mp3</b><small>audio</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path d="M40 4v12h12"/><path d="M32 6v50M28 10h8M28 18h8M28 26h8"/><rect class="p" x="27" y="34" width="10" height="12" rx="2"/></svg><b>.zip</b><small>archive</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path d="M40 4v12h12"/><path d="M24 34h8M24 44h8M36 34l8 5-8 5"/></svg><b>.exe</b><small>program</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path d="M40 4v12h12"/><path d="M22 28h22M22 36h22M22 44h22M22 52h12"/></svg><b>.txt</b><small>plain text</small></div></div>
+  <p class="note"><b>From the guide:</b> the <b>last period</b> starts the extension. Extensions can be 3–5 characters (<code>.docx</code>) and can include numbers (<code>.mp3</code>). They're <b>hidden by default</b>. Folders have no extension.</p></section>
+
+  <section class="panel" aria-label="File types"><h2>File types (guide's groups)</h2>
+    <div class="tw D"><table>
+      <tr><th>Group</th><th>Examples</th></tr>
+      <tr><td><b>Multimedia</b></td><td>pictures, video, audio</td></tr>
+      <tr><td><b>Document / text</b></td><td>plain text, PDF, Google Docs</td></tr>
+      <tr><td><b>Data</b></td><td>spreadsheets, databases</td></tr>
+      <tr><td><b>Executable</b></td><td>programs: Windows <code>.exe</code> · macOS <code>.app</code> · Linux <code>.elf</code> (Executable and Linkable Format)</td></tr>
+      <tr><td><b>Archive</b></td><td><code>.zip</code>, <code>.tar.gz</code> (macOS/Linux). macOS ships software as <code>.dmg</code> disk images</td></tr>
+      <tr><td><b>Internet</b></td><td><code>.html</code> web pages, cache, cookies</td></tr>
+    </table></div>
+    <p class="note">If a file opens in the wrong app, go to <b>Settings → Apps → Default apps</b> (by app, or "choose defaults by file type").</p>
+  </section>
+
+  <section class="panel" aria-label="Managing files"><h2>Managing files</h2>
+    <div class="vs">
+      <div class="col A"><h3>File Explorer</h3><div class="sub">Windows</div><ul><li>Create, open, rename, delete files and folders</li><li>"This PC" shows local, external (flash) and network drives</li><li>Home tab: copy, paste, cut/move, rename</li></ul></div>
+      <div class="col B"><h3>Finder</h3><div class="sub">macOS</div><ul><li>Works like File Explorer</li><li>Also a main place to <b>launch apps</b></li><li><b>No Cut:</b> copy, then delete the original</li></ul></div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="tile D"><b>New folder</b><small>right-click → New → Folder, or the New Folder button</small></div>
+      <div class="tile D"><b>Copy / paste</b><small><code>Ctrl+C</code> / <code>Ctrl+V</code></small></div>
+      <div class="tile D"><b>Rename</b><small>right-click → Rename, or <code>F2</code></small></div>
+      <div class="tile D"><b>Delete</b><small><code>Delete</code> key → Recycle Bin (Mac: Trash)</small></div>
+      <div class="tile D"><b>Restore / Empty</b><small>Recycle Bin → Restore, or Empty Recycle Bin. Deleted files still use space until emptied</small></div>
+    </div>
+    <p class="note"><b>Cut/move</b> = copy to the new place, then delete the original. A File Explorer option can make <b>single-click</b> open items.</p>
+  </section>
+
+  <section class="panel" aria-label="Disk fragmentation"><h2>HDD fragmentation → defrag</h2>
+    <div class="flow C">
+      <div class="tile"><span class="num">1</span><b>Delete files</b><small>leaves gaps on the HDD</small></div>
+      <div class="arr">→</div>
+      <div class="tile"><span class="num">2</span><b>Save new file</b><small>split into pieces to fill the gaps</small></div>
+      <div class="arr">→</div>
+      <div class="tile"><span class="num">3</span><b>Fragmented</b><small>slow, because the OS must gather the pieces</small></div>
+      <div class="arr">→</div>
+      <div class="tile"><span class="num">4</span><b>Defragment and Optimize Drives</b><small>puts pieces back together, so it's faster</small></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Service or process?"><h2>Service or process?</h2><div class="vs"><div class="col C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M44 8a24 24 0 1 0 12 36A20 20 0 0 1 44 8z"/><path d="M10 12h4M12 10v4M54 54h4"/></svg><h3>Service</h3><div class="sub">runs in the background</div><ul><li>No user interface</li><li>Example: print spooler, web server</li><li><b>Guide:</b> sign-in, Internet, search, printing, Windows Update, Bluetooth</li><li>Open with "services" in Start. You can start, stop, pause, resume, restart, or set it to start automatically</li></ul></div><div class="col D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="s" d="M26 20l18 12-18 12z"/></svg><h3>Process</h3><div class="sub">a running program</div><ul><li>Each open app makes one or more</li><li>Seen in Task Manager</li><li><b>Guide:</b> a program loaded into memory. It can run several tasks and uses its own memory</li></ul></div></div></section>
+
+  <section class="panel" aria-label="Task Manager"><h2>Task Manager</h2>
+    <p class="note" style="margin:0 0 12px"><b>Open it:</b> <code>Ctrl+Alt+Delete</code> → Task Manager, search "task manager", or right-click the taskbar. Click "More details" for everything.</p>
+    <div class="rows D">
+      <div class="row t2"><b>Processes</b><span>What's running. Sort by CPU or memory, then <b>End Task</b> on a frozen or resource-hungry app. Antivirus is a common heavy user.</span></div>
+      <div class="row t2"><b>Performance</b><span>CPU, memory, disk, network and GPU use.</span></div>
+      <div class="row t2"><b>Startup</b><span><b>Disable</b> apps that launch at boot, so the PC starts faster. Check it regularly as "spring cleaning".</span></div>
+      <div class="row t2"><b>Users</b><span>Who is signed in. <b>Logoff</b> ends their session. <b>Disconnect</b> keeps it to resume later.</span></div>
+      <div class="row t2"><b>Run new task</b><span>Launch a program, like the Start menu's Run command.</span></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Task Scheduler"><h2>Task Scheduler</h2>
+    <div class="flow B">
+      <div class="tile"><b>Trigger</b><small>a time, a day, a login or another system event</small></div>
+      <div class="arr">→</div>
+      <div class="tile"><b>Action</b><small>run a program or script (batch file), send an email, or show a message</small></div>
+    </div>
+    <p class="note">Common jobs: <b>backups, malware scans, updates</b>, once or daily/weekly. Open it on its own or in <b>Computer Management</b>. Tip: schedule scans for a free antivirus that can't schedule them itself.</p>
+  </section>
+
+  <section class="panel" aria-label="Helpers"><h2>Helpers</h2><div class="grid"><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M46 6a14 14 0 0 0-12 20L8 52l6 6 26-26A14 14 0 0 0 58 18l-8 8-8-2-2-8z"/></svg><b>Driver</b><small>translator between OS and hardware</small></div><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="22" width="56" height="34" rx="4"/><path d="M22 22v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8M4 36h56"/><rect class="p" x="26" y="32" width="12" height="10" rx="2"/></svg><b>Utilities</b><small>Task Manager, backup, antivirus, cleanup</small></div><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="8" width="56" height="44" rx="4"/><path d="M4 20h56"/><rect class="p" x="10" y="26" width="14" height="10" rx="1.5"/><path d="M36 28h18M36 36h12"/><path class="s" d="M32 56l8-6 6 12-4 2-6-10-4 4z"/></svg><b>GUI</b><small>windows, icons, pointer</small></div><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="8" width="56" height="48" rx="4"/><path d="M14 24l10 8-10 8M30 42h14"/></svg><b>CLI</b><small>typed commands</small></div><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M24 36V14a5 5 0 0 1 10 0v14l12 3c4 1 6 4 6 8l-2 14H28L16 40l4-4z"/><path d="M14 8a12 12 0 0 1 28 0"/></svg><b>Touch</b><small>mobile OS</small></div></div></section>
+
+  <section class="panel" aria-label="Drivers and Device Manager"><h2>Drivers and Device Manager</h2>
+    <div class="vs">
+      <div class="col A"><h3>Plug and Play</h3><div class="sub">automatic</div><ul><li>Basic devices (keyboard, mouse) get drivers from Windows' built-in library</li><li>Windows Update installs most driver updates</li></ul></div>
+      <div class="col C"><h3>Manual</h3><div class="sub">when Windows can't find it</div><ul><li>Download from the maker's website (video, sound, Bluetooth cards)</li><li>Update driver → "Search automatically" or "Browse my computer"</li></ul></div>
+    </div>
+    <div class="tw C" style="margin-top:12px"><table>
+      <tr><th>Device Manager symbol</th><th>Meaning</th></tr>
+      <tr><td>Yellow <b>!</b></td><td rowspan="3">driver problem: missing, corrupt or disabled. Fix with update, disable, uninstall, or scan for hardware changes</td></tr>
+      <tr><td>Red <b>×</b> or blue <b>?</b></td></tr>
+      <tr><td>Black <b>↓</b> arrow</td></tr>
+    </table></div>
+    <p class="note"><b>Guide's warning:</b> updating drivers is often suggested as a fix, but it works less often than you'd think.</p>
+  </section>
+
+  <section class="panel" aria-label="Interfaces and apps"><h2>Interfaces and apps</h2>
+    <div class="vs">
+      <div class="col D"><h3>CLI</h3><div class="sub">command line interface</div><ul><li><b>+</b> More control, fast navigation, scripts, remote management</li><li><b>+</b> Few resources, so good for old PCs and servers</li><li><b>−</b> Easy to mistype, little feedback, many commands to learn</li></ul></div>
+      <div class="col B"><h3>GUI</h3><div class="sub">graphical user interface</div><ul><li><b>+</b> Easy for all ages: windows, icons, mouse, touch</li><li>Newer input: eyes + pinch (Apple Vision Pro)</li><li><b>−</b> Uses more CPU and memory</li></ul></div>
+    </div>
+    <div class="rows A" style="margin-top:12px">
+      <div class="row t2"><b>Settings → Apps</b><span>List of installed software: modify, uninstall, advanced options.</span></div>
+      <div class="row t2"><b>Store-only installs</b><span>Windows can allow apps only from the Microsoft Store (Apple has long done this). It's safer because Store apps are checked.</span></div>
+      <div class="row t2"><b>Settings</b><span>Video demo: Display → resolution. Personalization → Lock screen → Screen saver (wait time, ask for sign-in on resume).</span></div>
+    </div>
+  </section>
+
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul>
+    <li>FAT32 has a 4 GB file limit. NTFS is Windows.</li>
+    <li>Service = background, no UI. Process = running program.</li>
+    <li>Driver = hardware translator. Problems show as symbols in <b>Device Manager</b>.</li>
+    <li>Root = <code>C:\</code>. Path + filename = unique. Reserved characters: <code>? * / \ &lt; &gt; : " |</code></li>
+    <li>ACL = permissions. Journaling = recovery after power loss. Already-compressed files (JPEG) won't shrink.</li>
+    <li><code>.exe</code> Windows · <code>.app</code> macOS · <code>.elf</code> Linux.</li>
+    <li>Startup apps → Task Manager. Scheduled jobs → Task Scheduler. Background jobs → Services.</li>
+    <li>Fragmented HDD → Defragment and Optimize Drives.</li>
+  </ul></section>
+  <footer>Summary of playlist videos #93–101, plus the CompTIA guide lessons 7.1, 7.2 and 7.3. (Lesson 7.1's OS types and 32/64-bit go with objective 3.2.) Practice it in the Tech+ Study Deck: objective 3.1 flashcards and quiz.</footer>
+</main>
+</body></html>
+
+</body></html>
