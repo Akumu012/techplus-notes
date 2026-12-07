@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Operating system purpose Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+.row.t2 { grid-template-columns: 9rem 1fr; }
+.row.t2 > b { font-family: var(--font-mono); font-size: 0.88rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.sum { border-left: 5px solid var(--a); }
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+.remember code { background: transparent; color: inherit; padding: 0; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+  .row.t2 { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12v40M32 12v40M54 12v40"/><rect class="s" x="4" y="22" width="12" height="8" rx="2"/><rect class="s" x="26" y="38" width="12" height="8" rx="2"/><rect class="s" x="48" y="16" width="12" height="8" rx="2"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 3.2</div>
+    <h1>Operating system purpose</h1>
+    <p class="lead">The OS sits <b>in the middle</b>. Apps never touch the hardware directly: they ask the OS.</p>
+  </header>
+
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary · CompTIA guide 7.1–7.3</h2>
+    <ul>
+      <li><b>An OS manages hardware and software</b> and provides common services to programs. Without one, the hardware is "just metal, plastic and silicon". OSs run in PCs, phones, smart TVs, game consoles and cars.</li>
+      <li><b>It's the go-between:</b> developers rely on the OS to reach the disk or printer, so they can focus on their app. Because of this, only a few OSs exist, and OS changes must be careful or old software stops working.</li>
+      <li><b>32-bit vs 64-bit:</b> 64-bit is today's standard. It moves twice the data at once and can use far more memory.</li>
+      <li><b>Types:</b> embedded (single purpose), open source (Linux, Android), commercial (licensed, like Windows). Desktop: Windows, macOS, Linux, ChromeOS. Mobile: Android, iOS, iPadOS.</li>
+      <li>Newer OS versions add features and security but <b>may need more resources</b> than old hardware has.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-label="Where the OS sits"><h2>Where the OS sits</h2><div class="flow"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="6" width="16" height="16" rx="4"/><rect class="t" x="6" y="26" width="16" height="16" rx="4"/><rect class="t" x="6" y="46" width="16" height="16" rx="4"/><rect class="t" x="26" y="6" width="16" height="16" rx="4"/><rect class="t" x="26" y="26" width="16" height="16" rx="4"/><rect class="t" x="26" y="46" width="16" height="16" rx="4"/><rect class="t" x="46" y="6" width="16" height="16" rx="4"/><rect class="t" x="46" y="26" width="16" height="16" rx="4"/><rect class="t" x="46" y="46" width="16" height="16" rx="4"/></svg><b>Applications</b></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12v40M32 12v40M54 12v40"/><rect class="s" x="4" y="22" width="12" height="8" rx="2"/><rect class="s" x="26" y="38" width="12" height="8" rx="2"/><rect class="s" x="48" y="16" width="12" height="8" rx="2"/></svg><b>Operating system</b><small>the manager</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4v10M32 4v10M42 4v10M22 50v10M32 50v10M42 50v10M4 22h10M4 32h10M4 42h10M50 22h10M50 32h10M50 42h10"/><rect class="t" x="12" y="12" width="40" height="40" rx="5"/><rect class="p" x="21" y="21" width="22" height="22" rx="3"/><text class="s" x="32" y="36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">CPU</text></svg><b>Hardware</b><small>CPU, RAM, drives</small></div></div>
+  <p class="note"><b>From the guide:</b> a computer needs both. No hardware means you can't type or see anything. No software means the hardware does nothing. The OS lets the <b>user interact</b> with the computer through a CLI or a GUI.</p></section>
+
+  <section class="panel" aria-label="Five jobs"><h2>Five jobs</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><circle class="p" cx="32" cy="32" r="8"/><path d="M50 14l4-4"/></svg><b>Disk management</b><small>partition, format, drive letters</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="8" width="56" height="48" rx="4"/><path d="M4 20h56"/><rect class="s" x="10" y="26" width="8" height="24" rx="1"/><rect class="s" x="22" y="34" width="8" height="16" rx="1"/><rect class="s" x="34" y="30" width="8" height="20" rx="1"/><rect class="t" x="46" y="40" width="8" height="10" rx="1"/></svg><b>Task and process management</b><small>shares CPU time. Task Manager can end a process</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="6"/><path d="M32 20v18M24 30l8 8 8-8M20 46h24"/></svg><b>Application management</b><small>install, update, remove apps, give them memory</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="18" y="24" width="28" height="18" rx="5"/><path d="M24 8v16M40 8v16M32 42v14"/></svg><b>Device management</b><small>finds hardware, loads drivers</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="10" y="6" width="44" height="52" rx="6"/><circle class="p" cx="32" cy="24" r="8"/><path d="M18 48a14 14 0 0 1 28 0"/><rect class="s" x="26" y="3" width="12" height="6" rx="2"/></svg><b>Access control</b><small>accounts, passwords, permissions. Standard users have fewer rights than admins</small></div></div>
+  <p class="note"><b>From the guide:</b> the OS identifies the hardware and loads its <b>drivers</b>. If it can't, you download the right driver from the maker's site. A driver is made for <b>one device model on one OS</b>, so a printer has separate Windows, macOS and Linux drivers. More detail on each job is on the 3.1 infographic.</p></section>
+
+  <section class="panel" aria-label="32-bit vs 64-bit"><h2>32-bit vs 64-bit</h2>
+    <div class="vs">
+      <div class="col C"><h3>32-bit</h3><div class="sub">older</div><ul><li>Handles 32 bits at a time</li><li>Max memory: <b>4 GB</b></li></ul></div>
+      <div class="col D"><h3>64-bit</h3><div class="sub">today's standard</div><ul><li>Handles 64 bits at a time</li><li>Max memory: <b>16 exabytes</b> (≈ 1 billion GB)</li><li>Faster at the same clock speed</li></ul></div>
+    </div>
+    <p class="note"><b>Highway analogy:</b> 32 lanes vs 64 lanes, with every truck at the same speed. The 64-lane road delivers twice the cargo. So a <b>64-bit 3 GHz CPU beats a 32-bit 3 GHz CPU</b>. The CPU and the OS must both be 64-bit.</p>
+  </section>
+
+  <section class="panel" aria-label="Types of OS"><h2>Types of OS</h2><div class="grid"><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="6" width="40" height="30" rx="3"/><rect class="p" x="8" y="10" width="32" height="22" rx="1.5"/><path d="M24 36v8M14 46h20"/><rect class="t" x="46" y="10" width="14" height="46" rx="3"/><path d="M50 18h6M50 24h6"/><circle class="s" cx="53" cy="46" r="2"/></svg><b>Desktop</b><small>Windows, macOS, Linux, ChromeOS</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="16" y="3" width="32" height="58" rx="7"/><rect class="p" x="20" y="10" width="24" height="38" rx="2"/><circle class="s" cx="32" cy="55" r="2"/></svg><b>Mobile</b><small>iOS on iPhone, iPadOS on iPad, Android on most others</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="14" y="4" width="36" height="56" rx="4"/><rect class="p" x="20" y="10" width="24" height="10" rx="2"/><rect class="p" x="20" y="24" width="24" height="10" rx="2"/><rect class="p" x="20" y="38" width="24" height="10" rx="2"/><circle class="s" cx="26" cy="53" r="2"/><circle class="s" cx="34" cy="53" r="2"/></svg><b>Server</b><small>built to serve others. Often a text-based Linux</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="10" width="56" height="36" rx="4"/><rect class="p" x="10" y="16" width="44" height="24" rx="2"/><path d="M18 56h28M32 46v10"/><rect class="s" x="26" y="22" width="12" height="12" rx="2"/></svg><b>Embedded</b><small>low cost, few resources, <b>one purpose</b>, often real-time: cars, medical devices, game consoles</small></div></div></section>
+
+  <section class="panel" aria-label="Open source vs commercial"><h2>Open source vs commercial</h2>
+    <div class="vs">
+      <div class="col D"><h3>Open source</h3><div class="sub">Linux, Android</div><ul><li>Code is <b>public</b> for anyone to view and change</li><li><b>Not always free</b>, but changes must be shared back</li><li>Many contributors means faster, well-managed development</li><li><b>Linux</b>: Linus Torvalds, early 1990s, built on UNIX. Multi-user and multitasking</li></ul></div>
+      <div class="col B"><h3>Commercial</h3><div class="sub">Windows</div><ul><li>You <b>buy a licence</b>, usually for <b>one device</b></li><li>Code is <b>kept secret</b></li><li>A Windows licence can't be shared</li></ul></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Desktop OS details"><h2>The desktop OSs</h2>
+    <div class="tw A"><table>
+      <tr><th>OS</th><th>Key facts from the guide</th></tr>
+      <tr><td><b>Windows</b></td><td>Most popular desktop OS. No fixed release schedule: XP → Vista (≈6 years) → 7 (2 years, Vista was disliked) → 8 → 10 → 11. Each version adds features and security.</td></tr>
+      <tr><td><b>macOS</b></td><td>New version <b>every autumn</b>, named after big cats, then California places (Sonoma, Ventura, Catalina). <b>Only on Apple computers</b>. UNIX-based. Apple makes both hardware and software, so it's very stable and secure (viruses are rare, not impossible). Dock at the bottom, Apple menu ≈ Start menu.</td></tr>
+      <tr><td><b>Linux</b></td><td>Open source, with hundreds of <b>distros</b>: <b>Ubuntu</b> (2004, free, servers and cloud), Debian, Red Hat, Mint. Text-based (CLI) versions suit servers: fast, stable, reliable, low resources.</td></tr>
+      <tr><td><b>ChromeOS</b></td><td>Only on <b>Chromebooks</b> (first sold to schools in 2011). Needs a <b>Google account + internet</b>. Guest mode resets on logout. Cloud-based, built on the Chrome browser, boots fast. Apps come from the Chrome Web Store. Also on convertibles, tablets, desktops and all-in-ones.</td></tr>
+    </table></div>
+    <p class="note">Windows, Linux and ChromeOS run on many PC brands. <b>macOS runs only on Macs.</b> Most settings (wallpaper, pointer size) can be changed on both Windows and Mac.</p>
+  </section>
+
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul>
+    <li>OS sits between apps and hardware.</li>
+    <li>Five jobs: disk, tasks, apps, devices, access.</li>
+    <li>iOS = iPhone, iPadOS = iPad, Android = other phones.</li>
+    <li>32-bit = 4 GB RAM max. 64-bit = 16 EB and the standard today.</li>
+    <li>Embedded = one purpose. Open source = public code (Linux, Android). Commercial = paid licence, secret code (Windows).</li>
+    <li>macOS = Apple only, yearly. ChromeOS = Chromebook, Google account + internet.</li>
+  </ul></section>
+  <footer>Summary of playlist videos #102–108, plus the CompTIA guide lessons 7.1, 7.2 and 7.3. Practice it in the Tech+ Study Deck: objective 3.2 flashcards and quiz.</footer>
+</main>
+</body></html>
+
+</body></html>
