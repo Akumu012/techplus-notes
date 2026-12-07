@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Programming language categories Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="8" width="56" height="48" rx="4"/><path class="" d="M14 24l10 8-10 8M30 42h14"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 4.1</div>
+    <h1>Programming language categories</h1>
+    <p class="lead">Languages differ in <b>how close to the hardware</b> they are and <b>what job</b> they do.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li><b>Ada Lovelace</b> wrote the first computer program in <b>1843</b>, for Charles Babbage's <b>Analytical Engine</b>. That machine was designed but never built.</li><li>Processors only understand <b>machine code</b>: patterns of 1s and 0s (electric charges). People write in <b>programming languages</b> instead. A <b>program</b> is step-by-step instructions, and the computer does only what you tell it.</li><li>A <b>programming language</b> is a system of notation for writing code a device can run. <b>Syntax</b> is its rules: statements, symbols, capitalization, punctuation and comments. Java and Python are <b>case-sensitive</b>, so <code>MyShoes</code> and <code>myshoes</code> are different.</li><li>Choose a language by the <b>platform and OS</b>, the <b>performance</b> you need, and personal or company preference.</li><li><b>Compiled</b> (C, C++, Java): a <b>compiler</b> turns the code into a <b>binary executable (.exe)</b> before it runs. Fast, with full hardware access (camera, GPS, USB), so it suits high-end games. Each platform needs its own version (<b>porting</b>).</li><li><b>Runtime / bytecode</b> (Java, C#): compiled to <b>bytecode</b>, then a <b>runtime engine</b> translates it when it runs. Runs anywhere, faster than interpreted, slower than fully compiled.</li><li><b>Interpreted</b> (Python, JavaScript, Ruby, Perl): an <b>interpreter</b> runs the source each time. <b>Platform-independent (portable)</b> and easier to debug, but slower with limited system access. Also called <b>scripting languages</b>.</li><li><b>OS scripting:</b> Windows has PowerShell (with the ISE scripting environment) and Command Prompt <b>batch files</b>. Linux has <b>Bash</b>.</li><li><b>Markup</b> (HTML, XML) is usually <b>not</b> a programming language. It makes no decisions. HTML tells the browser how a page looks, and XML nests tags like boxes in boxes.</li><li><b>Assembly</b> is the simplest human-readable language. It is <b>low-level</b> (no compiler or interpreter), very fast, tied to specific hardware, and allows direct memory access. Hard to write.</li><li><b>Query</b> languages such as <b>SQL</b> get information from databases. A search on IMDb is turned into a SQL query behind the scenes.</li></ul></section>
+  
+  <section class="panel" aria-label="Level: close to the chip → close to you"><h2>Level: close to the chip → close to you</h2><div class="ladder"><div class="step A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:51px;height:51px;color:var(--ac)"><text class="s" x="32" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="600">0101</text><text class="s" x="32" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="600">1100</text></svg><b>Machine code</b><small>1s and 0s</small></div><div class="step A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:62px;height:62px;color:var(--ac)"><rect class="t" x="6" y="10" width="52" height="44" rx="4"/><text class="s" x="32" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">MOV AX</text><text class="s" x="32" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">ADD 1</text></svg><b>Assembly</b><small>readable CPU steps, one chip type</small></div><div class="step A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:74px;height:74px;color:var(--ac)"><rect class="t" x="4" y="8" width="56" height="48" rx="5"/><path class="" d="M4 20h56"/><text class="s" x="32" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">print()</text></svg><b>High-level</b><small>Python, Java, C#. Reads like English</small></div></div></section><section class="panel" aria-label="Compiled or interpreted?"><h2>Compiled or interpreted?</h2><div class="vs"><div class="col B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M8 10h20a4 4 0 0 1 4 4v42a4 4 0 0 0-4-4H8z"/><path class="t" d="M56 10H36a4 4 0 0 0-4 4v42a4 4 0 0 1 4-4h20z"/><path class="" d="M40 28h12M40 36h8"/></svg><h3>Compiled</h3><div class="sub">translate the whole book first</div><ul><li>A <b>compiler</b> turns the whole program into machine code before it runs</li><li>Saved as a <b>binary executable (.exe)</b> that goes straight to the processor</li><li><b>Fastest</b>, with full access to the camera, sensors, USB and GPS. Used for high-end games</li><li>An Xbox .exe will not run on a PlayStation. Rewriting for each platform is called <b>porting</b></li><li>C, C++, Java (guide), also Go and Rust</li></ul></div><div class="col D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="18" width="52" height="38" rx="4"/><path class="" d="M6 30h52M22 18V8h20v10"/><path class="" d="M20 42h8M36 42h8"/></svg><h3>Runtime (bytecode)</h3><div class="sub">a model kit: factory work done, you assemble</div><ul><li>Step 1: compiled into <b>bytecode</b></li><li>Step 2: a <b>runtime engine</b> translates it when it runs</li><li>Runs on any computer. Faster than interpreted, slower than fully compiled</li><li>Java, C#</li></ul></div><div class="col C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M4 8h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-8 8v-8H4z"/><path class="p" d="M26 34h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H48v8l-8-8H26a4 4 0 0 1-4-4V38a4 4 0 0 1 4-4z"/></svg><h3>Interpreted</h3><div class="sub">a live interpreter, line by line</div><ul><li>An <b>interpreter</b> runs the source code every time the app runs. No binary is made ahead of time</li><li><b>Platform-independent</b>: the same code runs on any OS (<b>portability</b>)</li><li>Slower, with limited access to system resources</li><li>Easier to debug: errors show up on the line with the problem</li><li>Most web apps use them. Python, JavaScript, Ruby, Perl</li></ul></div></div><p class="note">Think of a human <b>interpreter</b> who repeats a speaker's words in your language in real time. That is how an interpreted language works.</p></section><section class="panel" aria-label="Syntax and Hello World"><h2>Syntax and "Hello World"</h2><div class="vs"><div class="col A"><h3>Syntax</h3><div class="sub">the rules for writing a language</div><ul><li>Statements, symbols, capitalization, punctuation, comments</li><li><b>Case-sensitive</b> (Java, Python): <code>MyShoes</code> ≠ <code>myshoes</code></li><li>A shared syntax lets programmers read each other's code</li></ul></div><div class="col B"><h3>Choosing a language</h3><div class="sub">things to consider</div><ul><li>Target <b>platform</b> and its <b>OS</b></li><li><b>Performance</b> needed</li><li>Personal or company preference</li></ul></div></div><div class="tw" style="margin-top:12px"><table class="A"><tr><th>Language</th><th>Printing "Hello World" (shows it on screen)</th></tr><tr><td>Python</td><td><code>print("Hello World")</code>: one line</td></tr><tr><td>C++</td><td><code>std::cout &lt;&lt; "Hello World";</code> inside <code>int main()</code></td></tr><tr><td>Assembly</td><td>about 20 lines of CPU instructions and system calls</td></tr></table></div></section><section class="panel" aria-label="Other categories"><h2>Other categories</h2><div class="grid"><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path class="" d="M40 4v12h12"/><path class="" d="M22 30l-4 6 4 6M44 30l4 6-4 6M34 28l-4 16"/></svg><b>Scripting</b><small>automate tasks: Bash, PowerShell</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="12" width="56" height="40" rx="6"/><path class="" d="M22 24l-10 8 10 8M42 24l10 8-10 8M36 22l-8 20"/></svg><b>Markup</b><small>structure and looks, no logic: HTML, XML, Markdown</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 14c0-5 10-8 20-8s20 3 20 8v28c0 5-10 8-20 8S6 47 6 42z"/><path class="" d="M6 14c0 5 10 8 20 8s20-3 20-8M6 28c0 5 10 8 20 8s20-3 20-8"/><circle class="p" cx="46" cy="44" r="10"/><path class="" d="M54 52l8 8"/></svg><b>Query</b><small>ask a database: SQL</small></div></div></section><section class="panel" aria-label="Scripting languages"><h2>Scripting languages</h2><div class="grid"><div class="tile B"><b>PowerShell</b><small>Windows command shell plus a scripting language (ISE). Admin and management tasks, some only possible by script</small></div><div class="tile B"><b>Command Prompt</b><small>runs <b>batch files</b>: commands that run one after another</small></div><div class="tile B"><b>Bash</b><small>the Linux shell and scripting language</small></div><div class="tile B"><b>Python, JS, Ruby, Perl</b><small>interpreted languages are also called scripting languages</small></div></div></section><section class="panel" aria-label="Markup: HTML tags"><h2>Markup: HTML tags</h2><div class="rows A" style="--tagw:1"><div class="row" style="grid-template-columns:minmax(7rem,10rem) 1fr"><b style="font-family:var(--font-mono);font-size:.85rem;overflow-wrap:anywhere">&lt;!DOCTYPE html&gt;</b><span>tells the browser to read the file as HTML</span></div><div class="row" style="grid-template-columns:minmax(7rem,10rem) 1fr"><b style="font-family:var(--font-mono);font-size:.85rem;overflow-wrap:anywhere">&lt;head&gt;</b><span>title, stylesheet links, metadata for search engines</span></div><div class="row" style="grid-template-columns:minmax(7rem,10rem) 1fr"><b style="font-family:var(--font-mono);font-size:.85rem;overflow-wrap:anywhere">&lt;body&gt;</b><span>everything shown on screen</span></div><div class="row" style="grid-template-columns:minmax(7rem,10rem) 1fr"><b style="font-family:var(--font-mono);font-size:.85rem;overflow-wrap:anywhere">&lt;p&gt;</b><span>a paragraph</span></div><div class="row" style="grid-template-columns:minmax(7rem,10rem) 1fr"><b style="font-family:var(--font-mono);font-size:.85rem;overflow-wrap:anywhere">&lt;a href=""&gt;</b><span>a hyperlink</span></div><div class="row" style="grid-template-columns:minmax(7rem,10rem) 1fr"><b style="font-family:var(--font-mono);font-size:.85rem;overflow-wrap:anywhere">&lt;b&gt;…&lt;/b&gt;</b><span>bold. Opening tag in angle brackets, closing tag adds a slash /</span></div></div><p class="note"><b>Hypertext</b> links digital objects together, so clicking a link opens the linked object. HTML adds tags to text and makes no decisions, so it is <b>not</b> a programming language. <b>XML</b> nests tags like boxes inside boxes to show how pieces of data fit together.</p></section><section class="panel" aria-label="Assembly and query languages"><h2>Assembly and query languages</h2><div class="vs"><div class="col A"><h3>Assembly</h3><div class="sub">simplest human-readable language</div><ul><li><b>Low-level</b>: no compiler or interpreter, close to binary</li><li>Talks directly to the hardware, so it is very <b>fast and efficient</b></li><li>Written for one processor or system with known hardware</li><li><b>Direct memory access</b>: a power and a challenge</li><li>Hard to write. Used now only in special areas</li></ul></div><div class="col C"><h3>Query (SQL)</h3><div class="sub">Structured Query Language</div><ul><li>Gets specific data from <b>databases</b> and presents it usefully</li><li>Answers questions: most stock on hand, orders last week, January weather</li><li>Turns raw table data into information for decisions</li></ul></div></div><div class="flow" style="margin-top:12px"><div class="tile C"><span class="num">1</span><b>You search IMDb</b><small>type a movie name, press Enter</small></div><div class="arr">→</div><div class="tile C"><span class="num">2</span><b>Becomes a query</b><small>your words are translated into SQL</small></div><div class="arr">→</div><div class="tile C"><span class="num">3</span><b>Database searched</b><small>all matching records found</small></div><div class="arr">→</div><div class="tile C"><span class="num">4</span><b>Report shown</b><small>results arranged on screen</small></div></div></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Ada Lovelace, 1843: the first program.</li><li>Compiled = translated up front into an .exe: fastest, must be ported. Interpreted = line by line: portable, slower, easy to debug.</li><li>Java and C# = bytecode + runtime engine: in between.</li><li>HTML is <b>markup</b> (not programming), SQL is <b>query</b>.</li><li>Assembly is low level, tied to specific hardware, fast.</li><li>Java and Python are case-sensitive.</li></ul></section>
+  <footer>Summary of playlist videos #126–131 and CompTIA Tech+ CertMaster lesson 10.1 (What is Coding?: 10.1.1–10.1.6). Practice it in the Tech+ Study Deck: objective 4.1 flashcards and quiz.</footer>
+</main>
+
+</body></html>
