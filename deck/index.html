@@ -1,0 +1,607 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tech+ Study Deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column. Home lists every objective with links to flashcards and quiz; sub-pages are single-purpose views (cards, quiz, exercises). */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #e4e9ee;
+  --fg: #14202b;
+  --muted: #566879;
+  --line: #cbd5de;
+  --accent: #0b6e8a;
+  --accent-fg: #ffffff;
+  --good: #1e7a4c;
+  --good-bg: #dff1e7;
+  --bad: #b3382c;
+  --bad-bg: #f7e0dd;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --accent: #5cc0dc; --accent-fg: #062a35; --good: #5bc58a; --good-bg: #17352a; --bad: #f08a7e; --bad-bg: #3a1f1c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --accent: #5cc0dc; --accent-fg: #062a35; --good: #5bc58a; --good-bg: #17352a; --bad: #f08a7e; --bad-bg: #3a1f1c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 42rem; margin: 0 auto; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.15; margin: 6px 0 6px; font-weight: 600; text-wrap: balance; }
+h1 .num { font-family: var(--font-mono); font-weight: 500; color: var(--accent); margin-right: 0.4rem; }
+h2 { font-size: 1.15rem; margin: 0 0 8px; font-weight: 600; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.sub code, code { font-family: var(--font-mono); font-size: 0.9em; color: var(--fg); }
+.back { display: inline-block; margin-bottom: 14px; font-size: 0.95rem; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.status { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 9px 14px; font-weight: 500; text-decoration: none; color: var(--fg); display: inline-block; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.good { border-color: var(--good); color: var(--good); }
+.btn.bad { border-color: var(--bad); color: var(--bad); }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.btn.small { padding: 5px 10px; font-size: 0.9rem; }
+
+.tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 10px; margin-bottom: 16px; }
+.tab { flex: 1; text-align: center; padding: 10px 12px; border-radius: 7px; font-weight: 500; color: var(--muted); text-decoration: none; }
+.tab[aria-current="page"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+
+/* home */
+.dom-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+.dom-head .w { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 0; }
+.obj { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.obj .id { font-family: var(--font-mono); color: var(--accent); min-width: 2.2rem; }
+.obj .nm { flex: 1 1 12rem; min-width: 0; }
+.obj .vd { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.obj .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.best { font-family: var(--font-mono); font-size: 0.8rem; color: var(--good); }
+
+/* flashcard */
+.card { display: block; width: 100%; padding: 0; border: 0; background: none; perspective: 1200px; margin: 16px 0; text-align: left; }
+.card-inner { display: grid; transform-style: preserve-3d; transition: transform 0.45s ease; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; gap: 12px; min-height: 17rem; padding: 20px; border-radius: 12px; border: 1px solid var(--line); }
+.face.front { background: var(--surface-2); }
+.face.back { background: var(--surface); border-color: var(--accent); transform: rotateY(180deg); }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.face .text { font-size: 1.2rem; line-height: 1.4; font-weight: 500; margin: auto 0; text-wrap: pretty; }
+.face.back .text { font-size: 1.05rem; font-weight: 400; }
+.hint { font-size: 0.8rem; color: var(--muted); }
+.marks, .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* quiz */
+.q-prompt { font-size: 1.15rem; font-weight: 500; margin: 14px 0; text-wrap: pretty; }
+.opts { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.opt { width: 100%; display: flex; gap: 12px; align-items: baseline; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.opt:hover:not([disabled]) { border-color: var(--accent); }
+.opt .k { font-family: var(--font-mono); color: var(--muted); }
+.opt.right { border-color: var(--good); background: var(--good-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt[disabled] { cursor: default; }
+.explain { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 0 0 14px; }
+.explain strong.ok { color: var(--good); }
+.explain strong.no { color: var(--bad); }
+.score { font-size: 2.2rem; font-weight: 600; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.missed { margin: 10px 0 16px; padding-left: 1.2rem; color: var(--muted); }
+.missed li { margin-bottom: 6px; }
+.missed b { font-family: var(--font-mono); color: var(--fg); font-weight: 500; }
+.bar { height: 6px; background: var(--surface-2); border-radius: 3px; margin: 8px 0 0; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); }
+
+/* exercises */
+.ex-h { margin: 20px 0 6px; }
+.ex-intro { color: var(--muted); margin: 0 0 8px; }
+.item { border-top: 1px solid var(--line); padding: 12px 0; }
+.item .qq { font-weight: 500; margin: 0 0 8px; }
+.item .ctl { display: flex; flex-wrap: wrap; gap: 8px; }
+.item input[type="text"] { flex: 1 1 10rem; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+.ans { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; }
+.ans.ok { border-left-color: var(--good); }
+.ans.no { border-left-color: var(--bad); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+footer { margin-top: 20px; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 420px) { .panel { padding: 14px; } .face { padding: 16px; min-height: 19rem; } }
+@media (prefers-reduced-motion: reduce) { .card-inner { transition: none; } }
+</style>
+
+<div style="max-width:48rem;margin:0 auto;padding:12px 16px 0;font:500 .85rem/1.4 'IBM Plex Mono',monospace;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--accent,#0b6e8a)">&larr; All notes</a><a href="../plan.html" style="color:var(--accent,#0b6e8a)">Study plan</a></div><div class="wrap" id="app"></div>
+
+<script src="data-d1.js"></script>
+<script src="data-d2.js"></script>
+<script src="data-d3.js"></script>
+<script src="data-d4.js"></script>
+<script src="data-d5.js"></script>
+<script src="data-d6.js"></script>
+<script>
+(function () {
+  var D = window.D;
+  var app = document.getElementById("app");
+  var DOM = {
+    1: ["IT Concepts and Terminology", "13%"],
+    2: ["Infrastructure", "24%"],
+    3: ["Applications and Software", "18%"],
+    4: ["Software Development Concepts", "13%"],
+    5: ["Data and Database Fundamentals", "13%"],
+    6: ["Security", "19%"]
+  };
+  var CHECK = {
+    k1: { t: "Checkpoint: domains 1–3", doms: [1, 2, 3], n: 40 },
+    k2: { t: "Checkpoint: domains 4–6", doms: [4, 5, 6], n: 40 },
+    k3: { t: "Infrastructure checkpoint", doms: [2], n: 40 },
+    k4: { t: "Domain 4 quiz", doms: [4], n: 30 }
+  };
+  var SIM = "https://certificationcynergy.com/courses/comptia-tech-fc0-u71-simulated-exam/";
+
+  /* ---------- helpers ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function link(text, href, cls, ext) {
+    var a = el("a", cls, text);
+    a.href = href;
+    if (ext) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+  function btn(text, cls, fn) {
+    var b = el("button", "btn" + (cls ? " " + cls : ""), text);
+    b.type = "button";
+    if (fn) b.addEventListener("click", fn);
+    return b;
+  }
+  function shuffle(a) {
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+  function sid(id) { return id.replace(".", "-"); }
+  function oid(s) { return s.replace("-", "."); }
+  function objIds() {
+    return Object.keys(D.obj).sort(function (a, b) {
+      var x = a.split("."), y = b.split(".");
+      return (x[0] - y[0]) || (x[1] - y[1]);
+    });
+  }
+  function bestGet(key) {
+    try { var v = localStorage.getItem("tp.best." + key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function bestSet(key, s, n) {
+    try {
+      var cur = bestGet(key);
+      if (!cur || s / n > cur.s / cur.n) localStorage.setItem("tp.best." + key, JSON.stringify({ s: s, n: n }));
+    } catch (e) { /* storage unavailable */ }
+  }
+  function bestText(key) {
+    var b = bestGet(key);
+    return b ? "best " + b.s + "/" + b.n : "";
+  }
+  function setView(node, title) {
+    app.textContent = "";
+    app.appendChild(node);
+    window.scrollTo(0, 0);
+    var h = app.querySelector("h1");
+    if (h) { h.tabIndex = -1; }
+    document.title = title ? title + " · Tech+ Study Deck" : "Tech+ Study Deck";
+  }
+
+  /* question pools */
+  function norm(it, tag) { return { p: it[0], o: it[1], c: it[2], e: it[3], t: tag || it[4] || "" }; }
+  function pool(doms) {
+    var seen = {}, out = [];
+    doms.forEach(function (d) {
+      objIds().forEach(function (id) {
+        var ob = D.obj[id];
+        if (ob.d !== d) return;
+        ob.quiz.forEach(function (it) { if (!seen[it[0]]) { seen[it[0]] = 1; out.push(norm(it, id)); } });
+      });
+      (D.rev[d] || []).forEach(function (it) { if (!seen[it[0]]) { seen[it[0]] = 1; out.push(norm(it)); } });
+    });
+    return out;
+  }
+
+  /* ---------- home ---------- */
+  function home() {
+    var w = el("div");
+    w.appendChild(el("div", "eyebrow", "CompTIA Tech+ FC0-U71"));
+    w.appendChild(el("h1", null, "Tech+ Study Deck"));
+    w.appendChild(el("p", "sub", "Flashcards and a quiz for every objective, exercises for each day of your plan, and checkpoints. Pick an objective after you have watched its videos."));
+
+    var pe = el("section", "panel");
+    pe.appendChild(el("h2", null, "Full practice exam"));
+    pe.appendChild(el("p", "sub", "Use it on Days 19 and 21. It is from the same people who made the video course. It is free but needs a Certification Cynergy login."));
+    var l = el("div", "links");
+    l.appendChild(link("Cynergy simulated exam", SIM, "btn primary", true));
+    pe.appendChild(l);
+    w.appendChild(pe);
+
+    [1, 2, 3, 4, 5, 6].forEach(function (d) {
+      var s = el("section", "panel");
+      var hd = el("div", "dom-head");
+      hd.appendChild(el("h2", null, d + ".0 " + DOM[d][0]));
+      hd.appendChild(el("span", "w", DOM[d][1] + " of exam"));
+      s.appendChild(hd);
+      var ul = el("ul", "list");
+      objIds().forEach(function (id) {
+        var ob = D.obj[id];
+        if (ob.d !== d) return;
+        var li = el("li", "obj");
+        li.appendChild(el("span", "id", id));
+        var nm = el("span", "nm", ob.n + " ");
+        nm.appendChild(el("span", "vd", "videos " + ob.v));
+        li.appendChild(nm);
+        var b = bestText("q" + sid(id));
+        if (b) li.appendChild(el("span", "best", b));
+        var acts = el("span", "acts");
+        acts.appendChild(link("Flashcards", "#o" + sid(id), "btn small"));
+        acts.appendChild(link("Quiz", "#q" + sid(id), "btn small"));
+        li.appendChild(acts);
+        ul.appendChild(li);
+      });
+      var rv = el("li", "obj");
+      rv.appendChild(el("span", "id", "★"));
+      rv.appendChild(el("span", "nm", "Domain " + d + " review quiz"));
+      var rb = bestText("d" + d);
+      if (rb) rv.appendChild(el("span", "best", rb));
+      var ra = el("span", "acts");
+      ra.appendChild(link("Start", "#d" + d, "btn small"));
+      rv.appendChild(ra);
+      ul.appendChild(rv);
+      s.appendChild(ul);
+      w.appendChild(s);
+    });
+
+    var ex = el("section", "panel");
+    ex.appendChild(el("h2", null, "Exercises and checkpoints"));
+    var ul2 = el("ul", "list");
+    Object.keys(D.ex).sort(function (a, b) { return D.ex[a].day - D.ex[b].day; }).forEach(function (k) {
+      var li = el("li", "obj");
+      li.appendChild(el("span", "id", (D.ex[k].lbl || ("Day " + D.ex[k].day)).replace("Days ", "D").replace("Day ", "D")));
+      li.appendChild(el("span", "nm", D.ex[k].title));
+      var a = el("span", "acts");
+      a.appendChild(link("Open", "#" + k, "btn small"));
+      li.appendChild(a);
+      ul2.appendChild(li);
+    });
+    Object.keys(CHECK).forEach(function (k) {
+      var li = el("li", "obj");
+      li.appendChild(el("span", "id", "✓"));
+      li.appendChild(el("span", "nm", CHECK[k].t + " (" + CHECK[k].n + " questions)"));
+      var bt = bestText(k);
+      if (bt) li.appendChild(el("span", "best", bt));
+      var a = el("span", "acts");
+      a.appendChild(link("Start", "#" + k, "btn small"));
+      li.appendChild(a);
+      ul2.appendChild(li);
+    });
+    ex.appendChild(ul2);
+    w.appendChild(ex);
+    w.appendChild(el("footer", null, "Best scores are remembered in this browser only."));
+    setView(w, "");
+  }
+
+  /* ---------- flashcards ---------- */
+  var deckState = {};
+  function cards(id) {
+    var ob = D.obj[id];
+    if (!ob) return home();
+    var st = deckState[id] || (deckState[id] = { order: ob.cards.map(function (_, i) { return i; }), pos: 0, known: {} });
+    var w = el("div");
+    w.appendChild(link("← All objectives", "#home", "back"));
+    w.appendChild(el("div", "eyebrow", "Domain " + ob.d + ".0 " + DOM[ob.d][0]));
+    var h1 = el("h1");
+    h1.appendChild(el("span", "num", id));
+    h1.appendChild(document.createTextNode(ob.n));
+    w.appendChild(h1);
+    w.appendChild(el("p", "sub", "Playlist videos " + ob.v + ". Watch them first, then test yourself."));
+
+    var tabs = el("div", "tabs");
+    var t1 = link("Flashcards", "#o" + sid(id), "tab"); t1.setAttribute("aria-current", "page");
+    tabs.appendChild(t1);
+    tabs.appendChild(link("Quiz", "#q" + sid(id), "tab"));
+    w.appendChild(tabs);
+
+    var panel = el("section", "panel");
+    var top = el("div", "row");
+    var status = el("span", "status");
+    status.setAttribute("aria-live", "polite");
+    top.appendChild(status);
+    var shuf = btn("Shuffle", "small");
+    top.appendChild(shuf);
+    panel.appendChild(top);
+
+    var card = el("button", "card");
+    card.type = "button";
+    card.setAttribute("aria-label", "Flashcard. Press to flip.");
+    var inner = el("span", "card-inner");
+    var f = el("span", "face front"), b = el("span", "face back");
+    var ftext = el("span", "text"), btext = el("span", "text");
+    f.appendChild(el("span", "tag", "Question")); f.appendChild(ftext); f.appendChild(el("span", "hint", "Tap the card to see the answer"));
+    b.appendChild(el("span", "tag", "Answer")); b.appendChild(btext); b.appendChild(el("span", "hint", "Tap the card to flip back"));
+    inner.appendChild(f); inner.appendChild(b); card.appendChild(inner);
+    panel.appendChild(card);
+
+    var ctl = el("div", "row");
+    var marks = el("div", "marks");
+    var know = btn("I knew it", "good"), again = btn("Review again", "bad");
+    marks.appendChild(know); marks.appendChild(again);
+    var nav = el("div", "nav");
+    var prev = btn("Back"), next = btn("Next");
+    nav.appendChild(prev); nav.appendChild(next);
+    ctl.appendChild(marks); ctl.appendChild(nav);
+    panel.appendChild(ctl);
+    w.appendChild(panel);
+
+    function draw() {
+      var c = ob.cards[st.order[st.pos]];
+      ftext.textContent = c[0];
+      btext.textContent = c[1];
+      card.classList.remove("flipped");
+      card.setAttribute("aria-label", "Flashcard question shown. Press to flip.");
+      var n = Object.keys(st.known).filter(function (k) { return st.known[k]; }).length;
+      status.textContent = "Card " + (st.pos + 1) + " of " + ob.cards.length + " · " + n + " known";
+      prev.disabled = st.pos === 0;
+    }
+    function go(d) { st.pos = (st.pos + d + ob.cards.length) % ob.cards.length; draw(); }
+    card.addEventListener("click", function () {
+      var fl = card.classList.toggle("flipped");
+      card.setAttribute("aria-label", fl ? "Flashcard answer shown. Press to flip back." : "Flashcard question shown. Press to flip.");
+    });
+    next.addEventListener("click", function () { go(1); });
+    prev.addEventListener("click", function () { if (st.pos > 0) go(-1); });
+    know.addEventListener("click", function () { st.known[st.order[st.pos]] = true; go(1); });
+    again.addEventListener("click", function () { st.known[st.order[st.pos]] = false; go(1); });
+    shuf.addEventListener("click", function () { st.order = shuffle(st.order); st.pos = 0; draw(); });
+
+    var ids = objIds(), ix = ids.indexOf(id);
+    var pn = el("div", "links");
+    if (ix > 0) pn.appendChild(link("← " + ids[ix - 1], "#o" + sid(ids[ix - 1]), "btn small"));
+    if (ix < ids.length - 1) pn.appendChild(link(ids[ix + 1] + " →", "#o" + sid(ids[ix + 1]), "btn small"));
+    w.appendChild(pn);
+    setView(w, id + " Flashcards");
+    draw();
+  }
+
+  /* ---------- quiz engine ---------- */
+  function runQuiz(cfg) {
+    var qs = cfg.questions();
+    var qi = 0, score = 0, missed = [];
+    var w = el("div");
+    w.appendChild(link("← " + cfg.backLabel, cfg.backHash, "back"));
+    if (cfg.eyebrow) w.appendChild(el("div", "eyebrow", cfg.eyebrow));
+    var h1 = el("h1");
+    if (cfg.num) h1.appendChild(el("span", "num", cfg.num));
+    h1.appendChild(document.createTextNode(cfg.title));
+    w.appendChild(h1);
+    if (cfg.sub) w.appendChild(el("p", "sub", cfg.sub));
+    if (cfg.tabs) w.appendChild(cfg.tabs());
+    var panel = el("section", "panel");
+    var top = el("div", "row");
+    var status = el("span", "status");
+    status.setAttribute("aria-live", "polite");
+    top.appendChild(status);
+    panel.appendChild(top);
+    var body = el("div");
+    panel.appendChild(body);
+    w.appendChild(panel);
+    setView(w, cfg.title);
+
+    function drawQ() {
+      var q = qs[qi];
+      body.textContent = "";
+      status.textContent = "Question " + (qi + 1) + " of " + qs.length + " · " + score + " correct";
+      var bar = el("div", "bar"); var fill = el("i"); fill.style.width = Math.round(qi / qs.length * 100) + "%"; bar.appendChild(fill);
+      body.appendChild(bar);
+      body.appendChild(el("p", "q-prompt", q.p));
+      var order = shuffle(q.o.map(function (_, i) { return i; }));
+      var list = el("ul", "opts");
+      var btns = [];
+      order.forEach(function (orig, k) {
+        var li = document.createElement("li");
+        var b = el("button", "opt");
+        b.type = "button";
+        b.appendChild(el("span", "k", "ABCD".charAt(k)));
+        b.appendChild(el("span", "t", q.o[orig]));
+        b.addEventListener("click", function () { answer(orig, order, btns, q); });
+        btns.push(b);
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      body.appendChild(list);
+    }
+    function answer(orig, order, btns, q) {
+      var ok = orig === q.c;
+      if (ok) score++; else missed.push(q);
+      btns.forEach(function (b, k) {
+        b.disabled = true;
+        if (order[k] === q.c) b.classList.add("right");
+        else if (order[k] === orig) b.classList.add("wrong");
+      });
+      var ex = el("p", "explain");
+      ex.appendChild(el("strong", ok ? "ok" : "no", ok ? "Correct. " : "Not quite. "));
+      ex.appendChild(document.createTextNode(q.e));
+      body.appendChild(ex);
+      var last = qi === qs.length - 1;
+      var nx = btn(last ? "See score" : "Next question", "primary", function () { qi++; if (qi >= qs.length) result(); else drawQ(); });
+      body.appendChild(nx);
+      status.textContent = "Question " + (qi + 1) + " of " + qs.length + " · " + score + " correct";
+      nx.focus();
+    }
+    function result() {
+      body.textContent = "";
+      status.textContent = "Finished";
+      bestSet(cfg.key, score, qs.length);
+      body.appendChild(el("div", "score", score + " / " + qs.length));
+      var pct = score / qs.length;
+      body.appendChild(el("p", "sub", pct >= 0.9 ? "Strong. Move on." : pct >= 0.75 ? "Solid. Fix the misses below, then move on." : "Re-watch the videos for the objectives below and try again."));
+      if (missed.length) {
+        var tally = {};
+        missed.forEach(function (m) { if (m.t) tally[m.t] = (tally[m.t] || 0) + 1; });
+        var tags = Object.keys(tally);
+        if (tags.length) {
+          var p = el("p", "status", "Objectives to review: ");
+          tags.forEach(function (t, i) {
+            if (/^\d\.\d$/.test(t)) p.appendChild(link(t + " (" + tally[t] + ")", "#o" + sid(t)));
+            else p.appendChild(document.createTextNode(t + " (" + tally[t] + ")"));
+            if (i < tags.length - 1) p.appendChild(document.createTextNode(", "));
+          });
+          body.appendChild(p);
+        }
+        var ul = el("ul", "missed");
+        missed.forEach(function (m) {
+          var li = el("li");
+          if (m.t) li.appendChild(el("b", null, "[" + m.t + "] "));
+          li.appendChild(document.createTextNode(m.p + " Answer: " + m.o[m.c]));
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+      var row = el("div", "links");
+      row.appendChild(btn("Try again", "primary", function () { runQuiz(cfg); }));
+      row.appendChild(link(cfg.backLabel, cfg.backHash, "btn"));
+      body.appendChild(row);
+    }
+    drawQ();
+  }
+
+  function quizFor(id) {
+    var ob = D.obj[id];
+    if (!ob) return home();
+    runQuiz({
+      key: "q" + sid(id), title: ob.n, num: id, eyebrow: "Domain " + ob.d + ".0 " + DOM[ob.d][0],
+      sub: "Playlist videos " + ob.v + ". " + ob.quiz.length + " questions.",
+      backLabel: "All objectives", backHash: "#home",
+      questions: function () { return shuffle(ob.quiz.map(function (it) { return norm(it, id); })); },
+      tabs: function () {
+        var t = el("div", "tabs");
+        t.appendChild(link("Flashcards", "#o" + sid(id), "tab"));
+        var q = link("Quiz", "#q" + sid(id), "tab"); q.setAttribute("aria-current", "page");
+        t.appendChild(q);
+        return t;
+      }
+    });
+  }
+  function reviewFor(d) {
+    if (!D.rev[d]) return home();
+    runQuiz({
+      key: "d" + d, title: "Domain " + d + " review", eyebrow: DOM[d][0],
+      sub: D.rev[d].length + " mixed questions covering every objective in this domain.",
+      backLabel: "All objectives", backHash: "#home",
+      questions: function () { return shuffle(D.rev[d].map(function (it) { return norm(it); })); }
+    });
+  }
+  function checkpoint(k) {
+    var c = CHECK[k];
+    if (!c) return home();
+    runQuiz({
+      key: k, title: c.t, eyebrow: "Checkpoint",
+      sub: c.n + " random questions from across the objectives. Take it without notes.",
+      backLabel: "All objectives", backHash: "#home",
+      questions: function () { return shuffle(pool(c.doms)).slice(0, c.n); }
+    });
+  }
+
+  /* ---------- exercises ---------- */
+  function clean(s) { return String(s).toLowerCase().replace(/\s+/g, " ").trim(); }
+  function exercise(k) {
+    var ex = D.ex[k];
+    if (!ex) return home();
+    var w = el("div");
+    w.appendChild(link("← All objectives", "#home", "back"));
+    w.appendChild(el("div", "eyebrow", ex.lbl || ("Day " + ex.day)));
+    w.appendChild(el("h1", null, ex.title));
+    if (ex.intro) w.appendChild(el("p", "sub", ex.intro));
+    var panel = el("section", "panel");
+    ex.sections.forEach(function (sec, si) {
+      panel.appendChild(el("h2", "ex-h", sec.h));
+      if (sec.intro) panel.appendChild(el("p", "ex-intro", sec.intro));
+      sec.items.forEach(function (it, ii) {
+        var box = el("div", "item");
+        box.appendChild(el("p", "qq", it[0]));
+        var ctl = el("div", "ctl");
+        var inp = null;
+        var id = "x-" + k + "-" + si + "-" + ii;
+        if (it[2]) {
+          inp = document.createElement("input");
+          inp.type = "text"; inp.id = id; inp.autocomplete = "off";
+          inp.setAttribute("aria-label", "Your answer for: " + it[0]);
+          ctl.appendChild(inp);
+        }
+        var out = el("div");
+        function reveal(cls) {
+          out.textContent = "";
+          var a = el("p", "ans" + (cls ? " " + cls : ""), it[1]);
+          out.appendChild(a);
+        }
+        if (inp) {
+          var chk = btn("Check", "small", function () {
+            var v = clean(inp.value);
+            var ok = it[2].some(function (a) {
+              a = clean(a);
+              return v === a || (it[3] === "has" && v.indexOf(a) !== -1);
+            });
+            if (ok) reveal("ok"); else { out.textContent = ""; out.appendChild(el("p", "ans no", "Not quite. Try again, or press Show answer.")); }
+          });
+          ctl.appendChild(chk);
+        }
+        ctl.appendChild(btn("Show answer", "small", function () { reveal(""); }));
+        box.appendChild(ctl);
+        box.appendChild(out);
+        panel.appendChild(box);
+      });
+    });
+    w.appendChild(panel);
+    if (ex.links && ex.links.length) {
+      var l = el("div", "links");
+      ex.links.forEach(function (x, i) { l.appendChild(link(x[0], "#" + x[1], i === ex.links.length - 1 ? "btn primary" : "btn")); });
+      w.appendChild(l);
+    }
+    setView(w, ex.title);
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    var h = (location.hash || "").replace("#", "");
+    var m;
+    if (!h || h === "home") return home();
+    if ((m = /^o(\d-\d)$/.exec(h))) return cards(oid(m[1]));
+    if ((m = /^q(\d-\d)$/.exec(h))) return quizFor(oid(m[1]));
+    if ((m = /^d(\d)$/.exec(h))) return reviewFor(+m[1]);
+    if ((m = /^k(\d)$/.exec(h))) return checkpoint("k" + m[1]);
+    if ((m = /^c(\d+)$/.exec(h))) return exercise("c" + m[1]);
+    home();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+
+</body></html>
