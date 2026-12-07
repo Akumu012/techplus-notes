@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Software types Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+.row.t2 { grid-template-columns: 9rem 1fr; }
+.row.t2 > b { font-family: var(--font-mono); font-size: 0.88rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.sum { border-left: 5px solid var(--a); }
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+.remember code { background: transparent; color: inherit; padding: 0; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+  .row.t2 { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="22" width="56" height="34" rx="4"/><path d="M22 22v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8M4 36h56"/><rect class="p" x="26" y="32" width="12" height="10" rx="2"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 3.3</div>
+    <h1>Software types</h1>
+    <p class="lead">Five kinds of software you meet at work. Match each to the <b>job</b> it does.</p>
+  </header>
+
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary · CompTIA guide 3.1, 6.1, 6.2</h2>
+    <ul>
+      <li><b>Software</b> = instructions the OS follows. Apps are built for a specific OS. Phone apps are a ≈ $200 billion business.</li>
+      <li><b>Browsers</b> come bundled with the OS (Edge, Safari, Firefox on Linux). Chrome is the most popular but only comes pre-installed on Android.</li>
+      <li><b>Email:</b> Outlook (an email <b>client</b>, part of Office) or webmail like Gmail (<b>SaaS</b>). <b>Instant messaging</b> is real time: WhatsApp, iMessage (end-to-end encrypted), Slack and Teams on desktops.</li>
+      <li><b>Productivity suites:</b> Microsoft Office (paid), Apple iWork (free on Macs), Google (free, real-time teamwork), and open-source OpenOffice and LibreOffice.</li>
+      <li><b>Collaboration</b> (chat, video, file sharing), <b>work management</b> (Trello, Jira, Monday.com, Basecamp), <b>remote assistance</b> (Quick Assist, TeamViewer, AnyDesk), plus diagramming, imaging and video apps. There's software for every job.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-label="The five types"><h2>The five types</h2><div class="rows A"><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="6" width="52" height="52" rx="5"/><rect class="s" x="14" y="34" width="8" height="16" rx="1"/><rect class="s" x="28" y="24" width="8" height="26" rx="1"/><rect class="s" x="42" y="14" width="8" height="36" rx="1"/></svg><span><b>Productivity</b> everyday work: documents, spreadsheets, slides, email. Microsoft 365, Google Workspace</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="20" cy="20" r="8"/><circle class="t" cx="44" cy="20" r="8"/><path class="t" d="M6 52a14 14 0 0 1 28 0M30 52a14 14 0 0 1 28 0"/><path d="M26 32l12 0"/></svg><span><b>Collaboration</b> teams work together: shared docs, video meetings, boards. Teams, Zoom, Google Docs</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 8h40a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H22l-10 10V38H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M16 20h20M16 28h12"/><path d="M54 22h4a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4h-2v8l-8-8H30"/></svg><span><b>Instant messaging</b> real-time chat with presence and file sharing. Slack, WhatsApp</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="8" width="56" height="48" rx="5"/><path d="M4 20h56"/><circle class="s" cx="10" cy="14" r="1.8"/><circle class="s" cx="16" cy="14" r="1.8"/><circle class="p" cx="32" cy="38" r="12"/><path d="M20 38h24M32 26c-6 8-6 16 0 24M32 26c6 8 6 16 0 24"/></svg><span><b>Web browsing</b> view websites. Chrome, Edge, Firefox, Safari</span></div><div class="row"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><circle class="p" cx="32" cy="32" r="10"/><path d="M14 14l12 12M50 14L38 26M14 50l12-12M50 50L38 38"/></svg><span><b>Remote support</b> a technician views or controls your PC to help. Needs your permission, often a code. Quick Assist, TeamViewer</span></div></div></section>
+
+  <section class="panel" aria-label="Productivity suites"><h2>Productivity suites compared</h2>
+    <div class="tw A"><table>
+      <tr><th>Task</th><th>Microsoft Office<br>(paid licence)</th><th>Apple iWork<br>(free on Macs, iCloud)</th><th>Google<br>(free, browser)</th><th>LibreOffice<br>(free, open source)</th></tr>
+      <tr><td><b>Documents</b></td><td>Word</td><td>Pages</td><td>Docs</td><td>Writer</td></tr>
+      <tr><td><b>Spreadsheets</b></td><td>Excel</td><td>Numbers</td><td>Sheets</td><td>Calc</td></tr>
+      <tr><td><b>Presentations</b></td><td>PowerPoint</td><td>Keynote</td><td>Slides</td><td>Impress</td></tr>
+      <tr><td><b>Email</b></td><td>Outlook</td><td>Mail</td><td>Gmail</td><td>–</td></tr>
+    </table></div>
+    <p class="note">OpenOffice is another free, open-source suite. Open-source suites run on Windows, macOS and Linux and feel like Microsoft's. Microsoft also has online versions with the same layout.</p>
+  </section>
+
+  <section class="panel" aria-label="Word, spreadsheet, presentation details"><h2>Strengths the guide points out</h2>
+    <div class="vs">
+      <div class="col A"><h3>Word processing</h3><div class="sub">read, write, format, edit text</div><ul><li><b>Word:</b> most powerful (indexes, spell check)</li><li><b>Pages:</b> may need exporting to share</li><li><b>Google Docs:</b> needs a Google account, works best in Chrome, real-time co-editing, <b>autosaves</b>, can work offline and sync later</li></ul></div>
+      <div class="col B"><h3>Spreadsheets</h3><div class="sub">rows × columns that calculate</div><ul><li>Formulas, sorting, statistics, finance, charts</li><li><b>Excel:</b> best with big data and analysis, has a <b>macro</b> language to automate tasks</li><li><b>Numbers:</b> basics only. <b>Sheets:</b> needs internet, great co-editing. <b>Calc:</b> few advanced features</li></ul></div>
+      <div class="col C"><h3>Presentations</h3><div class="sub">slides with visuals</div><ul><li><b>PowerPoint:</b> templates, animations, transitions</li><li><b>Keynote:</b> different interface, tricky to share with non-Mac users</li><li><b>Slides:</b> browser, real-time teamwork. <b>Prezi, Canva:</b> more animation</li></ul></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Email and messaging"><h2>Email and messaging</h2>
+    <div class="vs">
+      <div class="col A"><h3>Email client</h3><div class="sub">app installed on the device</div><ul><li><b>Outlook</b> (1990s, Office suite)</li><li>Folders, scheduled send, <b>junk filter</b> (check the junk folder sometimes)</li><li>Also handles contacts, a shared calendar, meeting requests, notes and to-dos, synced across devices</li></ul></div>
+      <div class="col D"><h3>Webmail = SaaS</h3><div class="sub">used in the browser</div><ul><li>Gmail, Outlook on the web</li><li>Mail is stored on the provider's servers, and you see a copy when you log in</li></ul></div>
+      <div class="col B"><h3>Instant messaging</h3><div class="sub">almost no delay</div><ul><li>Text, photos, files, group chats, saved history</li><li><b>WhatsApp</b> (Meta) is free worldwide, with no international texting fees</li><li><b>iMessage</b> (Apple) is <b>end-to-end encrypted</b> and links with iCloud, Siri and FaceTime</li><li>Desktop chat is back through Slack, Teams and Trello</li></ul></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Collaboration and work management"><h2>Collaboration and work management</h2>
+    <div class="rows D">
+      <div class="row t2"><b>Communication</b><span>IM + video calls (Slack, Teams, Google Workspace, Zoom) fill the face-to-face gap. Remote work saves office costs. The hardest part is <b>time zones</b> (US East vs West = 3 h, US vs China = 12–14 h).</span></div>
+      <div class="row t2"><b>File sharing</b><span>Dropbox, <b>OneDrive</b> (was SkyDrive) and iCloud: free storage up to a limit, then a small monthly fee. Better than email, which caps attachments at about <b>25 MB</b>. Everyone works on the <b>latest version</b>, and <b>older versions</b> are kept, so you can recover after a deletion, ransomware or a crash.</span></div>
+      <div class="row t2"><b>Work management</b><span>Monday.com, <b>Trello</b>, <b>Jira</b>, Basecamp. Plan, track and organise a project: timelines, assign tasks, track progress, reports, time tracking, dashboards. Free versions limit users and features.</span></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Remote assistance"><h2>Remote assistance in detail</h2>
+    <div class="vs">
+      <div class="col A"><h3>What it does</h3><div class="sub">"remoting in"</div><ul><li>Full control of keyboard and mouse, files, settings and audio. You can send files both ways</li><li>The user can <b>watch and learn</b></li><li><b>Won't work without internet</b></li><li>Windows: <b>AnyDesk, TeamViewer, Quick Assist</b> (built in). Remote access has been in Windows since <b>XP (2001)</b>. Mac: remote login settings</li></ul></div>
+      <div class="col C"><h3>Mobile and risks</h3><div class="sub">careful</div><ul><li>Android apps allow phone ↔ phone or phone → PC (e.g. a bank helping you pay a bill)</li><li><b>iPhone:</b> no remote-in from a distance. Only works on the <b>same Wi-Fi</b></li><li><b>Scam:</b> fake "support" callers get you to install the software and let them in, then steal money or data</li></ul></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Browsers"><h2>Web browsers (guide 3.1.4, 6.1.2)</h2>
+    <div class="tw B"><table>
+      <tr><th>Device</th><th>Comes with</th></tr>
+      <tr><td>Windows</td><td>Microsoft <b>Edge</b></td></tr>
+      <tr><td>Mac, iPhone, iPad</td><td><b>Safari</b> (Apple only)</td></tr>
+      <tr><td>Linux</td><td>Usually Mozilla <b>Firefox</b></td></tr>
+      <tr><td>Android</td><td>Google <b>Chrome</b>, the most popular browser worldwide</td></tr>
+    </table></div>
+    <p class="note">Browsers request pages from a web server and display them. <b>Tim Berners-Lee</b> made the first browser. Old Internet Explorer ignored HTML/CSS standards. Today's browsers mostly follow them, but very old sites may still need an older browser. It's wise to keep more than one browser. Sign in to sync bookmarks and settings. Mobile browsers have simpler touch interfaces and use <b>responsive</b> mobile pages.</p>
+    <div class="grid" style="margin-top:12px">
+      <div class="tile B"><b>Address bar</b><small>type a URL, or search from it</small></div>
+      <div class="tile B"><b>Back / Forward</b><small>hold for recent history</small></div>
+      <div class="tile B"><b>Refresh</b><small>reload the page (F5)</small></div>
+      <div class="tile B"><b>Home</b><small>default start page</small></div>
+      <div class="tile B"><b>Tabs</b><small>many sites in one window</small></div>
+      <div class="tile B"><b>Bookmarks</b><small>save sites for later</small></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Specialist software"><h2>More software types</h2>
+    <div class="grid">
+      <div class="tile C"><b>Diagramming</b><small>flowcharts, network diagrams. <b>Lucidchart</b></small></div>
+      <div class="tile C"><b>Digital whiteboard</b><small>team brainstorming with text, pictures, video, links. <b>Miro</b></small></div>
+      <div class="tile C"><b>Imaging</b><small>crop, resize, rotate, recolour, brightness/contrast, add text and shapes</small></div>
+      <div class="tile C"><b>Video editing</b><small>Pro: Premiere, Final Cut Pro, DaVinci Resolve. Free: Resolve Free, iMovie, <b>Clipchamp</b></small></div>
+      <div class="tile C"><b>Industry-specific</b><small>hospitals (patient records), mechanics (repairs, part diagrams), banks (interest rates), event planners</small></div>
+    </div>
+    <p class="note"><b>Guide's point:</b> learning one program makes the next easier, since skills transfer. Technicians help departments that each use different software.</p>
+  </section>
+
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul>
+    <li>Remote support needs the user's permission. Beware fake support callers.</li>
+    <li>Collaboration = work together. Productivity = do your own work.</li>
+    <li>Word / Excel / PowerPoint = Pages / Numbers / Keynote = Docs / Sheets / Slides = Writer / Calc / Impress.</li>
+    <li>Outlook = email client. Gmail in a browser = SaaS.</li>
+    <li>Cloud file sharing beats ≈ 25 MB email attachments and keeps old versions.</li>
+    <li>Trello / Jira = work management. Miro = whiteboard. Lucidchart = diagrams.</li>
+    <li>Edge = Windows, Safari = Apple only, Chrome = Android and most popular.</li>
+  </ul></section>
+  <footer>Summary of playlist videos #109–113, plus the CompTIA guide lessons 3.1 (3.1.4), 6.1 and 6.2. Practice it in the Tech+ Study Deck: objective 3.3 flashcards and quiz.</footer>
+</main>
+</body></html>
+
+</body></html>
