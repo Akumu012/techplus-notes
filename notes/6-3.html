@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Password best practices Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="20" cy="32" r="14"/><circle class="p" cx="20" cy="32" r="5"/><path class="" d="M34 32h24M50 32v10M42 32v8"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 6.3</div>
+    <h1>Password best practices</h1>
+    <p class="lead">A good password is <b>long</b>, uses <b>many kinds of characters</b> and is one <b>you can memorize</b>. Add a <b>second factor</b>.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li>A strong password uses <b>uppercase, lowercase, numbers, symbols and length</b>. Every extra character makes it much harder to guess. The best password is long, mixed and one you can memorize.</li><li><b>Default logins</b> (usually admin / password, the same on every model) must be changed. Turn a password on for any device on a network or holding sensitive data.</li><li>Change it when it <b>expires</b> (policy, or sooner after a cyberattack), when the system <b>history</b> blocks your last passwords, or after a <b>data breach</b>.</li><li><b>Avoid:</b> sharing, reusing, incrementing (password1, password2), birthdates and pet names, dictionary words only, patterns like 1234, xoxo, abc123.</li><li><b>Where to keep them:</b> a password manager (one master password), a physical notebook in a locked place, or a digital record that is protected. Do not name the file My Passwords.</li><li><b>2FA</b> uses your phone as a second step, an app prompt or a text, with a time limit.</li><li>Change a password if it is short, letters only, reused, guards sensitive data, or the site was breached. Watch your credit score after a breach.</li></ul></section>
+  <section class="panel" aria-label="A strong password has five things"><h2>A strong password has five things</h2><div class="grid"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="8"/><text class="s" x="32" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">'A'</text></svg><b>Uppercase</b><small>capital letters</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="14" width="56" height="36" rx="8"/><text class="s" x="32" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">"Hello"</text></svg><b>Lowercase</b><small>small letters</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="10"/><text class="s" x="32" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="600">1</text></svg><b>Numbers</b></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M24 8c-8 0-8 4-8 10v6c0 4-4 8-8 8 4 0 8 4 8 8v6c0 6 0 10 8 10M40 8c8 0 8 4 8 10v6c0 4 4 8 8 8-4 0-8 4-8 8v6c0 6 0 10-8 10"/></svg><b>Symbols</b><small># @ + _ $ % ^</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 42L42 6l16 16L22 58z"/><path class="" d="M14 42l4 4M22 34l4 4M30 26l4 4M38 18l4 4M26 38l6 6M34 30l6 6"/></svg><b>Length</b><small>every extra character multiplies the guesses</small></div></div></section><section class="panel" aria-label="When to change a password"><h2>When to change a password</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 6h24l28 28-24 24L6 30z"/><circle class="p" cx="18" cy="18" r="4"/></svg><b>Default login</b><small>admin / password is the same on every model. Change it. Turn a password <b>on</b> for devices on a network or with sensitive data</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M12 6h40M12 58h40M16 6c0 20 16 18 16 26S16 44 16 58M48 6c0 20-16 18-16 26s16 12 16 26"/></svg><b>It expires</b><small>schools and businesses require changes every few months, or sooner after an attack</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="24"/><path class="" d="M32 18v14l-10 8"/><path class="" d="M8 24l-4 8 10 0"/></svg><b>History</b><small>the system remembers your last 5, so you cannot reuse them</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="14" y="30" width="36" height="26" rx="4"/><path class="" d="M20 30v-10a12 12 0 0 1 24 0v10"/><path class="" d="M30 30l-4 8 8 4-4 10"/></svg><b>Data breach</b><small>a site was hacked, or odd messages you did not send. Change it <b>right away</b></small></div></div></section><section class="panel" aria-label="Avoid these"><h2>Avoid these</h2><div class="grid"><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M22 24h2M40 24h2"/><rect class="p" x="28" y="34" width="8" height="18" rx="4"/><path class="" d="M26 46h-4"/></svg><b>Sharing</b><small>never give it to anyone</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M52 28A20 20 0 0 0 16 20M12 36a20 20 0 0 0 36 8"/><path class="" d="M52 12v16H36M12 52V36h16"/></svg><b>Reusing</b><small>one breach opens every account</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M32 46V18M20 30l12-12 12 12"/></svg><b>Incrementing</b><small>password1, then password2</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="10" y="4" width="40" height="56" rx="3"/><path class="" d="M18 4v56"/><path class="" d="M26 18h18M26 28h18M26 38h12"/><path class="" d="M52 14h6M52 26h6M52 38h6"/></svg><b>Easy details</b><small>birthdate, pet name (they are on your social media)</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M8 10h20a4 4 0 0 1 4 4v42a4 4 0 0 0-4-4H8z"/><path class="t" d="M56 10H36a4 4 0 0 0-4 4v42a4 4 0 0 1 4-4h20z"/></svg><b>Only dictionary words</b><small>balloon, marigold, photograph</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M52 24a22 22 0 0 0-40-6M12 40a22 22 0 0 0 40 6"/><path class="" d="M12 6v14h14M52 58V44H38"/></svg><b>Common patterns</b><small>1234, xoxo, abc123</small></div></div></section><section class="panel" aria-label="Where to keep many passwords"><h2>Where to keep many passwords</h2><div class="grid"><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="20" cy="22" r="10"/><circle class="p" cx="20" cy="22" r="3.5"/><path class="" d="M28 28l24 24M42 42l6-6M48 48l6-6"/></svg><b>Password manager</b><small>encrypts them or makes random ones like X%3a*!4q_e23#Fl4t9. You remember <b>one master password</b>. If the service is hacked, accounts are exposed</small></div><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="10" y="10" width="44" height="48" rx="4"/><path class="" d="M20 6v8M32 6v8M44 6v8M20 26h24M20 36h24M20 46h14"/></svg><b>Physical notebook</b><small>keep it in a locked cabinet or home safe</small></div><div class="tile D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="10" y="10" width="44" height="32" rx="3"/><rect class="p" x="14" y="14" width="36" height="24" rx="1.5"/><path class="t" d="M2 46h60l-4 8H6z"/></svg><b>Digital record</b><small>convenient but less secure. Do not name it My Passwords. Add a password to the file</small></div></div><p class="note"><b>Password managers</b> can be free (Google Chrome's Password Manager) or paid (Keeper, Dashlane), installed as a browser extension or an app. Once you use one, switch your passwords to the random ones it generates. <b>Why not "My Passwords"?</b> Hackers run scripts that search for the word "password".</p></section><section class="panel" aria-label="Change a password in Windows 11"><h2>Change a password in Windows 11</h2><div class="flow"><div class="tile B"><span class="num">1</span><b>Start → Settings</b></div><span class="arr" aria-hidden="true">→</span><div class="tile B"><span class="num">2</span><b>Accounts → Sign-in options</b></div><span class="arr" aria-hidden="true">→</span><div class="tile B"><span class="num">3</span><b>Password → Change</b></div><span class="arr" aria-hidden="true">→</span><div class="tile B"><span class="num">4</span><b>Old, then new twice</b><small>optional hint, but not an obvious one</small></div><span class="arr" aria-hidden="true">→</span><div class="tile B"><span class="num">5</span><b>Next</b><small>done</small></div></div></section><section class="panel" aria-label="Beyond passwords"><h2>Beyond passwords</h2><div class="grid"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="16" y="3" width="32" height="58" rx="7"/><rect class="p" x="20" y="10" width="24" height="38" rx="2"/><circle class="s" cx="32" cy="55" r="2"/></svg><b>Two-factor authentication (2FA)</b><small>your phone is the second step: an app prompt or a text. There is a time limit, so you may need a second try</small></div></div><p class="note"><b>Should I change it?</b> Is it short? Only letters? Does the site hold sensitive data? Do I reuse it? Was the site breached? Target (2013) lost over 40 million card numbers. Watch your credit score, and take any free credit monitoring.</p><p class="note"><b>Think about what the password guards.</b> A weak password on a 3D-printing file site is low risk. If you reuse it on your bank, though, change both. Breaches can stay hidden for <b>months</b>; when one comes out, change the password and every account where you reused it. Sometimes the company forces everyone to reset.</p></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Upper, lower, numbers, symbols and length. Best: long and memorable.</li><li>Never share, reuse or increment passwords.</li><li>Change defaults, when it expires, and after a breach (the system may block your last 5).</li><li>Add 2FA. Use a password manager (Chrome free; Keeper, Dashlane paid) with one master password.</li><li>Windows 11: Settings → Accounts → Sign-in options → Password → Change.</li></ul></section>
+  <footer>Summary of playlist video #181, checked against CompTIA CertMaster Learn Tech+ lesson 2.3 (What Needs a Password?, Password Management, Should I Change My Password?, Resetting a Password). The page already matched most of it. The encryption pages of lesson 2.3 are covered under objective 6.4. Practice it in the Tech+ Study Deck: objective 6.3 flashcards and quiz.</footer>
+</main>
+
+</body></html>
