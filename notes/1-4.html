@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Troubleshooting methodology Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+@media (min-width: 761px) { .flow.tight .tile { flex: 1 1 70px; min-width: 0; } .flow.tight { flex-wrap: nowrap; } .flow.tight .arr { font-size: 1.1rem; } .flow.tight .tile small { font-size: .72rem; } }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M12 52l26-26"/><path class="t" d="M44 8a10 10 0 0 0-10 14l-24 24 6 6 24-24A10 10 0 0 0 52 20l-6 6-6-2-2-6z"/><path class="t" d="M40 54l12-12 4 4-12 12z"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 1.4</div>
+    <h1>Troubleshooting methodology</h1>
+    <p class="lead">Fixing a problem is <b>detective work in six steps</b>, always in the same order. Follow the steps (an SOP) so you never skip one.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li>Problems happen for reasons you cannot always control: a device stops working, a cable comes loose, software gets corrupted. A <b>standard operating procedure (SOP)</b> gives you clear steps so you fix IT problems the same careful way every time. The <b>CompTIA Troubleshooting Methodology</b> is one example.</li><li><b>1 · Identify the problem:</b> find out what it is and how widespread. <b>Interview users</b>, <b>duplicate the problem</b>, write down symptoms and error messages <b>one at a time</b>, and check recent changes (the knowledge base, Windows Update History, newly installed apps).</li><li><b>2 · Theory of probable cause:</b> <b>question the obvious</b> (is the cable plugged in? try a reboot), <b>consider multiple approaches</b> (for example test with a bootable Linux flash drive to rule out the OS), and <b>start at one end</b> of the system and work step by step.</li><li><b>3 · Test the theory:</b> if it is confirmed, make a plan. If not, make a new theory or <b>ask for help</b>. Break the problem into smaller parts, such as hardware or software.</li><li><b>4 · Plan and implement:</b> have the tools, admin rights and approval, think about downtime and side effects, <b>back up important data</b>, and change <b>one thing at a time</b>. If it is beyond you, <b>escalate</b> to a more experienced or specialist tech.</li><li><b>5 · Verify full functionality:</b> have the user do their normal tasks, watch for new problems the fix may cause, and add <b>preventive measures</b> (for example replace a cable whose clip is broken).</li><li><b>6 · Document your findings:</b> write the steps as you go, in detail, including what did not work. It builds the knowledge base, helps undo changes, and helps the next person.</li></ul></section>
+  <section class="panel" aria-label="The six steps (a cycle)"><h2>The six steps (a cycle)</h2><div class="flow tight"><div class="tile A"><span class="num">1</span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="26" cy="26" r="18"/><path class="" d="M40 40l18 18"/><path class="" d="M18 24a10 10 0 0 1 8-8"/></svg><b>Identify</b><small>the problem: ask, watch, read errors</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">2</span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 6a18 18 0 0 0-10 33c2 2 3 4 3 8h14c0-4 1-6 3-8A18 18 0 0 0 32 6z"/><rect class="s" x="24" y="50" width="16" height="5" rx="2"/><rect class="s" x="26" y="57" width="12" height="4" rx="2"/><path class="" d="M32 20v14M26 26l6 8 6-8"/></svg><b>Theory</b><small>of probable cause: question the obvious</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">3</span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M24 6h16M26 6v16L10 52a4 4 0 0 0 4 6h36a4 4 0 0 0 4-6L38 22V6"/><path class="" d="M18 42h28"/><circle class="s" cx="26" cy="48" r="2"/><circle class="s" cx="36" cy="50" r="2.5"/></svg><b>Test</b><small>the theory. right? plan. wrong? new theory</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">4</span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="10" y="10" width="44" height="48" rx="4"/><path class="" d="M20 6v8M32 6v8M44 6v8M20 26h24M20 36h24M20 46h14"/></svg><b>Plan + fix</b><small>backup, approval, one change</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">5</span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M18 33l10 10 20-22"/></svg><b>Verify</b><small>user tries it, add prevention</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">6</span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="10" y="4" width="44" height="56" rx="3"/><path class="" d="M18 4v56M26 16h20M26 26h20M26 36h14"/></svg><b>Document</b><small>write it all down</small></div></div><p class="note">It is a <b>cycle</b>: if the check in step 5 fails, or you learn something new, you go back around.</p></section><section class="panel" aria-label="1 · Identify the problem"><h2>1 · Identify the problem</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="20" cy="20" r="8"/><circle class="t" cx="44" cy="20" r="8"/><path class="t" d="M6 52a14 14 0 0 1 28 0M30 52a14 14 0 0 1 28 0"/><path class="" d="M26 32l12 0"/></svg><b>Interview users</b><small>what were they doing? anything strange? a feature update the night before?</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M52 28A20 20 0 0 0 16 20M12 36a20 20 0 0 0 36 8"/><path class="" d="M52 12v16H36M12 52V36h16"/></svg><b>Duplicate the problem</b><small>repeat what the user did and see it yourself</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 6L4 56h56z"/><path class="" d="M32 24v16"/><circle class="s" cx="32" cy="48" r="2"/></svg><b>Symptoms, one at a time</b><small>write down each symptom and error message</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="24"/><path class="" d="M32 18v14l-10 8"/><path class="" d="M8 24l-4 8 10 0"/></svg><b>Recent changes</b><small>new updates or apps? Windows Settings, Update History</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="10" width="12" height="46" rx="2"/><rect class="t" x="20" y="14" width="12" height="42" rx="2"/><path class="t" d="M36 20l12-4 8 38-12 4z"/><path class="" d="M6 22h12M20 26h12"/></svg><b>Knowledge base</b><small>search by issue, symptom or error message</small></div></div><p class="note"><b>How widespread is it?</b> One user with a working backup printer is less urgent than a user with no Internet.</p></section><section class="panel" aria-label="2 · Theory of probable cause"><h2>2 · Theory of probable cause</h2><div class="grid"><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="18" y="24" width="28" height="18" rx="5"/><path class="" d="M24 8v16M40 8v16M32 42v14"/></svg><b>Question the obvious</b><small>globe with a tiny X? check the Ethernet cable. Try a reboot</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 4c-10 0-14 10-14 22 0 8-8 12-8 24 0 8 10 12 22 12s22-4 22-12c0-12-8-16-8-24C54 14 42 4 32 4z"/><path class="p" d="M32 30c-8 0-10 10-10 18 0 6 6 8 10 8s10-2 10-8c0-8-2-18-10-18z"/><circle class="s" cx="26" cy="20" r="2.5"/><circle class="s" cx="38" cy="20" r="2.5"/><path class="s" d="M28 26h8l-4 5z"/></svg><b>Multiple approaches</b><small>OS, hardware or ISP? Boot a Linux flash drive and test the Internet</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="14" y="12" width="36" height="36" rx="4"/><path class="" d="M20 48v10M44 48v10"/><rect class="p" x="20" y="20" width="24" height="16" rx="2"/><rect class="s" x="23.0" y="22" width="2.2" height="10" rx="0"/><rect class="s" x="27.5" y="22" width="2.2" height="10" rx="0"/><rect class="s" x="32.0" y="22" width="2.2" height="10" rx="0"/><rect class="s" x="36.5" y="22" width="2.2" height="10" rx="0"/><rect class="s" x="41.0" y="22" width="2.2" height="10" rx="0"/></svg><b>Start at one end</b><small>RJ-45 port, then cable, then wall jack, then switch port</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M4 16h56v10a6 6 0 0 0 0 12v10H4V38a6 6 0 0 0 0-12z"/><path class="" d="M24 16v32"/><path class="" d="M34 26h18M34 38h12"/></svg><b>Previous tickets</b><small>same computer, server or network part before?</small></div></div></section><section class="panel" aria-label="3 · Test the theory"><h2>3 · Test the theory</h2><div class="vs"><div class="col D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M18 33l10 10 20-22"/></svg><h3>Theory confirmed</h3><div class="sub">go to the plan of action</div><ul><li>Example: Windows crashes, hard drive failing, replace it and confirm it boots</li></ul></div><div class="col A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 10c-4-6-16-4-16 6-6 2-8 12-2 16-2 8 8 14 14 8"/><path class="" d="M32 10c4-6 16-4 16 6 6 2 8 12 2 16 2 8-8 14-14 8"/><path class="" d="M32 10v40M22 24c4 0 6 2 6 6M42 24c-4 0-6 2-6 6M24 40c3 0 5-2 5-5M40 40c-3 0-5-2-5-5"/></svg><h3>Not confirmed</h3><div class="sub">step back and think again</div><ul><li>Make a new theory</li><li>Gather more information</li><li>Ask for help: documentation, Internet, coworkers, manager</li></ul></div></div><p class="note">Break big problems into parts: is it <b>hardware or software</b>?</p></section><section class="panel" aria-label="4 · Plan and implement the fix"><h2>4 · Plan and implement the fix</h2><div class="grid"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="22" width="56" height="34" rx="4"/><path class="" d="M22 22v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8M4 36h56"/><rect class="p" x="26" y="32" width="12" height="10" rx="2"/></svg><b>Understand the process</b><small>tools, admin rights, downtime. A quick temporary fix now, the permanent fix after hours</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="12" width="56" height="40" rx="5"/><circle class="p" cx="22" cy="28" r="7"/><path class="" d="M12 46a10 10 0 0 1 20 0"/><path class="" d="M38 24h16M38 32h16M38 40h10"/></svg><b>Get approval</b><small>a new cable: no. Shutting down a server to add memory: yes</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M8 46a24 24 0 0 1 48 0"/><path class="" d="M32 46l12-14"/><circle class="s" cx="32" cy="46" r="3.5"/><path class="" d="M14 36l4 3M32 24v5M50 36l-4 3"/></svg><b>Identify potential effects</b><small>a slower replacement cable means complaints</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M52 28A20 20 0 1 0 50 44"/><path class="" d="M52 12v16H36M32 22v12l8 4"/></svg><b>Back up important data</b><small>always, if in doubt. Ask the user how and where</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="8" width="48" height="48" rx="10"/><text class="s" x="32" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="600">1</text></svg><b>One change at a time</b><small>or you will not know what fixed it</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="14" r="8"/><path class="t" d="M18 58V36a14 14 0 0 1 28 0v22"/><path class="" d="M44 34l8-22a4 4 0 0 0-7-2l-6 14"/></svg><b>Or escalate</b><small>ask a more experienced or specialist tech</small></div></div></section><section class="panel" aria-label="5 · Verify full functionality"><h2>5 · Verify full functionality</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="p" x="18" y="4" width="28" height="20" rx="1"/><rect class="t" x="4" y="22" width="56" height="24" rx="5"/><rect class="p" x="16" y="38" width="32" height="20" rx="1"/><path class="" d="M22 45h20M22 51h14"/><circle class="s" cx="51" cy="30" r="2.2"/></svg><b>Let the user test</b><small>printing, email, their usual websites</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 6L4 56h56z"/><path class="" d="M32 24v16"/><circle class="s" cx="32" cy="48" r="2"/></svg><b>Watch for new problems</b><small>a security fix may block resources users need</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 4l22 8v20c0 14-10 24-22 28C20 56 10 46 10 32V12z"/><path class="" d="M22 32l7 7 13-14"/></svg><b>Preventive measures</b><small>cable keeps falling out? the clip is broken, replace the cable</small></div></div><p class="note">Sometimes the user just needs <b>training</b>, not a fix.</p></section><section class="panel" aria-label="6 · Document your findings"><h2>6 · Document your findings</h2><div class="grid"><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="6" y="10" width="12" height="46" rx="2"/><rect class="t" x="20" y="14" width="12" height="42" rx="2"/><path class="t" d="M36 20l12-4 8 38-12 4z"/><path class="" d="M6 22h12M20 26h12"/></svg><b>Add to the knowledge base</b><small>write steps as you go, not at the end</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M14 4h26l12 12v44H14z"/><path class="" d="M40 4v12h12"/><path class="" d="M22 28h22M22 36h22M22 44h14"/></svg><b>Explain in detail</b><small>include what did not work and the fix that did</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M52 24a22 22 0 0 0-40-6M12 40a22 22 0 0 0 40 6"/><path class="" d="M12 6v14h14M52 58V44H38"/></svg><b>Helps you undo changes</b><small>good notes make it easy to roll back</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="20" cy="20" r="8"/><circle class="t" cx="44" cy="20" r="8"/><path class="t" d="M6 52a14 14 0 0 1 28 0M30 52a14 14 0 0 1 28 0"/><path class="" d="M26 32l12 0"/></svg><b>Helps the team</b><small>teamwork, training, and the problem coming back months later</small></div></div></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Identify → Theory → Test → Plan and implement → Verify → Document.</li><li>Question the obvious first: cable, power, reboot.</li><li>One change at a time. Back up before you change data.</li><li>Theory wrong? New theory, or ask for help.</li><li>Verify with the user, then add prevention, then document.</li></ul></section>
+  <footer>Summary of playlist videos #14–21 and CompTIA Tech+ guide lesson 6.4 (checked 2026-12-06: nothing missing). Practice it in the Tech+ Study Deck: objective 1.4 flashcards and quiz.</footer>
+</main>
+
+</body></html>
