@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Database structures Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M26 38l-8 8a8 8 0 0 1-12-12l12-12a8 8 0 0 1 12 0M38 26l8-8a8 8 0 0 1 12 12L46 42a8 8 0 0 1-12 0M24 40l16-16"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 5.3</div>
+    <h1>Database structures</h1>
+    <p class="lead">Data comes in three shapes, and relational databases link tables with <b>keys</b>.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>In short</h2><ul>
+    <li>A database stores <b>entities</b> (real things such as a customer or a product), their <b>attributes</b> (details such as name or price) and the <b>relationships</b> between them (a sale links a customer to a product).</li>
+    <li>In a database table, a column is a <b>field</b> and a row is a <b>record</b>. Each record describes exactly one entity.</li>
+    <li>The shape of the data decides the database: tidy, structured data suits a <b>relational</b> database; messier data suits a <b>non-relational (NoSQL)</b> one, such as a key-value or document database.</li>
+    <li>A <b>schema</b> is the plan for how a database is built. You design it with three models, from simple to detailed: <b>conceptual → logical → physical</b>.</li>
+    <li>Relational tables connect through keys: a <b>primary key</b> gives every record a unique ID, and a <b>foreign key</b> borrows another table's primary key to link the two.</li>
+  </ul></section>
+
+  <section class="panel" aria-label="Three shapes of data"><h2>Three shapes of data</h2><div class="grid"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="10" width="56" height="44" rx="3"/><path class="" d="M4 24h56M4 38h56M22 10v44M42 10v44"/></svg><b>Structured</b><small>fixed rows and columns: an SQL table</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M24 8c-8 0-8 4-8 10v6c0 4-4 8-8 8 4 0 8 4 8 8v6c0 6 0 10 8 10M40 8c8 0 8 4 8 10v6c0 4 4 8 8 8-4 0-8 4-8 8v6c0 6 0 10-8 10"/></svg><b>Semi-structured</b><small>tags or keys, no fixed table: JSON, XML</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="10" width="56" height="44" rx="3"/><path class="" d="M16 10v44M48 10v44"/><rect class="s" x="6" y="14" width="6" height="5" rx="1"/><rect class="s" x="52" y="14" width="6" height="5" rx="1"/><rect class="s" x="6" y="23" width="6" height="5" rx="1"/><rect class="s" x="52" y="23" width="6" height="5" rx="1"/><rect class="s" x="6" y="32" width="6" height="5" rx="1"/><rect class="s" x="52" y="32" width="6" height="5" rx="1"/><rect class="s" x="6" y="41" width="6" height="5" rx="1"/><rect class="s" x="52" y="41" width="6" height="5" rx="1"/><circle class="s" cx="32" cy="26" r="5"/><path class="" d="M20 46l8-8 6 6 6-8 6 10"/></svg><b>Unstructured</b><small>no set format: photos, video, email, posts</small></div></div><div class="tw" style="margin-top:14px"><table class="A"><tr><th>Data shape</th><th>CompTIA example</th><th>Fits best in</th></tr><tr><td><b>Structured</b></td><td>Library catalog: every book has title, author, date, call number</td><td>Relational database (strict plan, linked tables)</td></tr><tr><td><b>Semi-structured</b></td><td>Animals: all have a name and size, but only birds need a wingspan</td><td>Key-value database (some keys shared, some differ)</td></tr><tr><td><b>Non-structured</b></td><td>Civil War journals, photos, telegrams, newspapers</td><td>XML tags give the mixed items enough structure to store and find</td></tr></table></div><p class="note">The guide says <b>non-structured</b> where others say unstructured. It's the same idea.</p></section><section class="panel" aria-label="Building blocks"><h2>Building blocks</h2><div class="grid"><div class="tile B"><span class="e" style="font-size:2.4rem">👤</span><b>Entity</b><small>a real thing the business tracks: a customer, a product</small></div><div class="tile B"><span class="e" style="font-size:2.4rem">🏷️</span><b>Attribute</b><small>a detail of the entity: name, phone, price</small></div><div class="tile B"><span class="e" style="font-size:2.4rem">🤝</span><b>Relationship</b><small>connects two entities: a customer buys a product</small></div><div class="tile C"><span class="e" style="font-size:2.4rem">↕️</span><b>Field</b><small>a column; one detail</small></div><div class="tile C"><span class="e" style="font-size:2.4rem">↔️</span><b>Record</b><small>a row; everything about one entity, always unique</small></div></div></section><section class="panel" aria-label="Keys link tables"><h2>Keys link tables</h2><div class="tbls B"><figure><figcaption>Customers</figcaption><div class="tw"><table><tr><th>CustomerID 🪪 (primary key)</th><th>Name</th></tr><tr><td>1</td><td>Sam</td></tr><tr><td>2</td><td>Lea</td></tr></table></div></figure><figure><figcaption>Orders</figcaption><div class="tw"><table><tr><th>OrderID 🪪</th><th>CustomerID 🔗 (foreign key)</th><th>Total</th></tr><tr><td>101</td><td>1</td><td>$20</td></tr><tr><td>102</td><td>2</td><td>$35</td></tr><tr><td>103</td><td>1</td><td>$12</td></tr></table></div></figure></div><p class="note"><b>Primary key</b> <svg class="ic inl" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="12" width="56" height="40" rx="5"/><circle class="p" cx="22" cy="28" r="7"/><path class="" d="M12 46a10 10 0 0 1 20 0"/><path class="" d="M38 24h16M38 32h16M38 40h10"/></svg> = unique ID for each record. <b>Foreign key</b> <svg class="ic inl" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M26 38l-8 8a8 8 0 0 1-12-12l12-12a8 8 0 0 1 12 0M38 26l8-8a8 8 0 0 1 12 12L46 42a8 8 0 0 1-12 0M24 40l16-16"/></svg> = points at another table's primary key.</p><div class="vs" style="margin-top:14px"><div class="col B"><h3>Primary key rules</h3><div class="sub">one per table</div><ul><li><b>Unique:</b> four employees named Michael Smith still get four different Employee IDs</li><li><b>Never blank</b></li><li><b>Never changes</b> for the life of the database</li><li>Usually a number, but any unique value works</li></ul></div><div class="col B"><h3>Foreign key</h3><div class="sub">the link</div><ul><li>A copy of another table's primary key</li><li>Usually has the same field name in both tables</li><li>Keeps linked data accurate and consistent</li></ul></div></div><div class="tw" style="margin-top:14px"><table class="B"><tr><th>Relationship</th><th>Meaning</th><th>Example</th></tr><tr><td><b>One-to-one</b></td><td>a record links to only one record in the other table</td><td>one student ↔ one gifted-program entry</td></tr><tr><td><b>One-to-many</b></td><td>one record links to many records in the other table</td><td>one student → five yearly enrollment records</td></tr></table></div></section><section class="panel" aria-label="Schema and data models"><h2>Schema: three design models</h2><p style="margin:0 0 12px">A <b>schema</b> is the blueprint of a database: how data is stored, how tables relate and who can reach what. Designing it is called <b>data modeling</b>. It keeps names consistent and shows missing or duplicate data early.</p><div class="ladder"><div class="step D" style="min-height:90px"><b>1 · Conceptual</b><small>simplest; <b>what</b> the system holds: entities, attributes, relationships. No keys, no hardware.</small></div><div class="step D" style="min-height:120px"><b>2 · Logical</b><small>more detail; <b>how</b> to structure it: adds primary and foreign keys. Still not tied to a product.</small></div><div class="step D" style="min-height:150px"><b>3 · Physical</b><small>most detail; exactly how to build it in one specific DBMS on real hardware.</small></div></div></section><section class="panel" aria-label="Relational or NoSQL?"><h2>Relational or NoSQL?</h2><div class="vs"><div class="col C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="2" y="8" width="24" height="20" rx="2"/><path class="" d="M2 16h24"/><rect class="t" x="38" y="34" width="24" height="22" rx="2"/><path class="" d="M38 42h24"/><path class="" d="M26 20h6a6 6 0 0 1 6 6v8"/></svg><h3>Relational</h3><div class="sub">tables + SQL</div><ul><li>Rows and columns linked by keys</li><li>MySQL, PostgreSQL, SQL Server</li><li>Best for structured data</li></ul></div><div class="col D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M10 54C6 28 22 10 54 8c2 28-10 44-38 44"/><path class="" d="M10 54L40 24"/></svg><h3>Non-relational (NoSQL)</h3><div class="sub">flexible</div><ul><li>Documents, key-value, graphs</li><li>Easy to scale</li><li>MongoDB</li></ul></div></div><p class="note"><b>NoSQL</b> means "not only SQL". These databases skip rows and columns and use query languages suited to their data. Software that runs a relational database is an <b>RDBMS</b>.</p></section><section class="panel" aria-label="Comparing database systems"><h2>Comparing database systems</h2><div class="grid"><div class="tile C"><span class="e" style="font-size:2rem">👥</span><b>Capacity</b><small>how many users at once before errors</small></div><div class="tile C"><span class="e" style="font-size:2rem">📈</span><b>Scalability</b><small>can it grow, and how much can it hold</small></div><div class="tile C"><span class="e" style="font-size:2rem">⚡</span><b>Speed</b><small>how fast users find data</small></div><div class="tile C"><span class="e" style="font-size:2rem">🧩</span><b>Support</b><small>many data types, or only one</small></div></div></section><section class="panel" aria-label="Two NoSQL types"><h2>Two NoSQL types</h2><div class="vs"><div class="col D"><h3>Key-value</h3><div class="sub">key → value</div><div class="tw"><table class="D"><tr><th>Key</th><th>Value</th></tr><tr><td>Color</td><td>Red</td></tr><tr><td>Size</td><td>Medium</td></tr><tr><td>Year of release</td><td>1982</td></tr></table></div><ul><li>Each key is unique; a value can be any kind of data</li><li>Very fast, simple, flexible, grows easily</li><li>Used as a cache to speed up apps, and for game scores and rankings</li><li>No search: you must know the key</li></ul></div><div class="col D"><h3>Document</h3><div class="sub">JSON or XML documents</div><ul><li>For messy data that won't fit tidy tables: nested files, arrays</li><li>One field can hold several pieces of information (a relational field can't)</li><li>Documents in the same collection can have different fields</li><li>Examples: company inventory, blog posts; your computer's file system works the same way</li></ul></div></div></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Entity = thing, attribute = detail, relationship = link. Field = column, record = row.</li><li>Structured → relational. Semi-structured → key-value. JSON/XML documents → document database.</li><li>Primary key: unique, never blank, never changes. Foreign key: another table's primary key.</li><li>One-to-one vs one-to-many.</li><li>Schema models: conceptual (what) → logical (how, keys) → physical (specific DBMS and hardware).</li><li>NoSQL = "not only SQL"; key-value needs the key, document stores JSON/XML.</li><li>Compare DBMSs on capacity, scalability, speed, support.</li></ul></section>
+  <footer>Summary of playlist videos #162–164, updated with CompTIA CertMaster Learn Tech+ lessons 9.2 (Database Structure, Relational and Non-relational Databases, Key-Value Databases, Document Databases) and 9.3 (Schemas, Primary and Foreign Keys). Practice it in the Tech+ Study Deck: objective 5.3 flashcards and quiz.</footer>
+</main>
+
+</body></html>
