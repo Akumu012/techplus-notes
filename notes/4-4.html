@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Organization and logic Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M32 58V30M32 30L12 8M32 30l20-22"/><path class="" d="M6 8h12M46 8h12"/><circle class="s" cx="12" cy="8" r="4"/><circle class="s" cx="52" cy="8" r="4"/><circle class="s" cx="32" cy="56" r="4"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 4.4</div>
+    <h1>Organization and logic</h1>
+    <p class="lead">Logic is a <b>map of decisions</b>. Flowcharts draw it, pseudocode writes it, and branches and loops control it.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li><b>Plan before you code</b>, like the prep work before painting a room. Decide what the program should do: its variables, inputs, outputs, what the user sees, and every possible outcome. Example: Rock-Paper-Scissors, where neither choice is shown until both players pick.</li><li><b>Script vs program:</b> a script is <b>interpreted</b> by another program (a scripting engine) and automates specific tasks. A program is <b>compiled</b> to machine code, runs directly on the OS, and is usually more complex and independent.</li><li><b>Flowcharts</b> show the sequence of logic and make it easier for beginners to follow. Shapes: <b>oval</b> = start/end, <b>parallelogram</b> = input/output, <b>diamond</b> = yes/no decision, <b>rectangle</b> = process, <b>arrow</b> = logical flow.</li><li><b>Pseudocode</b> describes the code in plain language after the flowchart. It breaks big programs into pieces and can be reused. An <b>algorithm</b> is the step-by-step logic (if-else, branches, loops) that solves a problem.</li><li>The six pseudocode <b>constructs</b>, always in UPPERCASE: <b>SEQUENCE, WHILE, REPEAT-UNTIL, FOR, IF-THEN-ELSE, CASE</b>.</li><li>SEQUENCE keywords: Input = READ, OBTAIN, GET. Output = PRINT, DISPLAY, SHOW. Compute = CALCULATE, COMPUTE, DETERMINE. Initialize = SET, INIT. Add = INCREMENT. Subtract = DECREMENT.</li><li><b>Relational operators:</b> = or == (equal), != (not equal), &gt;, &lt;, &gt;=, &lt;=.</li><li><b>Program flow</b> is the order statements run. It is <b>sequential</b> by default (top to bottom) unless it <b>branches</b> (if-then-else), <b>loops</b> (FOR or WHILE), makes a <b>function call</b> (jump, run, return) or hits an <b>exception</b> (error handling).</li><li><b>FOR</b> runs a set number of times (deal 5 cards). <b>WHILE</b> runs as long as a condition is true (while cards in hand &lt; 5). A loop with no exit is an <b>infinite loop</b>.</li><li><b>Comments</b> explain the code and are ignored by the computer: # (Python), ' or //. Windows 11 has about 50 million lines of code, so documentation is a must.</li><li><b>Debugging:</b> reproduce the problem, understand the code, gather details and logs, use debugging tools, divide and conquer, and test small pieces. <b>Grace Hopper</b> named it after a moth crashed a 1940s computer.</li></ul></section>
+  
+  <section class="panel" aria-label="Flowchart shapes"><h2>Flowchart shapes</h2><div class="grid"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="2" y="16" width="60" height="32" rx="16"/></svg><b>Oval</b><small>start / end</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="2" y="16" width="60" height="32" rx="3"/></svg><b>Rectangle</b><small>a process step</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M32 4l28 28-28 28L4 32z"/></svg><b>Diamond</b><small>a decision (yes/no)</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M16 16h46L48 48H2z"/></svg><b>Parallelogram</b><small>input or output</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M6 32h46M42 22l12 10-12 10"/></svg><b>Arrow</b><small>the logical flow between steps</small></div></div><p class="note"><b>Pseudocode</b> is the same steps written in plain language, with no strict syntax. Another programmer should be able to follow it easily.</p></section><section class="panel" aria-label="Plan a coding project"><h2>Plan a coding project</h2><div class="flow"><div class="tile D"><span class="num">1</span><b>Define it</b><small>what should it do? Variables, inputs, outputs, screens, every outcome</small></div><div class="arr">→</div><div class="tile D"><span class="num">2</span><b>Flowchart</b><small>map the sequence and every possible change</small></div><div class="arr">→</div><div class="tile D"><span class="num">3</span><b>Pseudocode</b><small>plain-language steps. Breaks big programs into pieces</small></div><div class="arr">→</div><div class="tile D"><span class="num">4</span><b>Code + comments</b><small>write it, explain it, debug it</small></div></div><div class="vs" style="margin-top:12px"><div class="col B"><h3>Script</h3><div class="sub">interpreted by a scripting engine</div><ul><li>Automates specific tasks</li></ul></div><div class="col C"><h3>Program</h3><div class="sub">compiled to machine code</div><ul><li>Run directly by the OS</li><li>More complex, can work on its own</li></ul></div></div><p class="note">An <b>algorithm</b> is the step-by-step logic that solves a problem (if-else, branches, loops). It is usually drawn in a flowchart or written in pseudocode before it becomes code.</p></section><section class="panel" aria-label="Pseudocode constructs"><h2>Pseudocode constructs (always UPPERCASE)</h2><div class="tw"><table class="B"><tr><th>Construct</th><th>Meaning</th></tr><tr><td><b>SEQUENCE</b></td><td>tasks in order, one after another</td></tr><tr><td><b>WHILE</b></td><td>loop with the condition at the <b>beginning</b></td></tr><tr><td><b>REPEAT-UNTIL</b></td><td>loop with the condition at the <b>end</b></td></tr><tr><td><b>FOR</b></td><td>another way to loop a section (a set number of times)</td></tr><tr><td><b>IF-THEN-ELSE</b></td><td>a condition changes the flow</td></tr><tr><td><b>CASE</b></td><td>a general form of IF-THEN-ELSE (many options)</td></tr></table></div><h2 style="margin-top:16px">SEQUENCE keywords</h2><div class="tw"><table class="A"><tr><th>Step</th><th>Keywords</th></tr><tr><td>Input</td><td>READ, OBTAIN, GET</td></tr><tr><td>Output</td><td>PRINT, DISPLAY, SHOW</td></tr><tr><td>Compute</td><td>CALCULATE, COMPUTE, DETERMINE</td></tr><tr><td>Initialize</td><td>SET, INIT</td></tr><tr><td>Add</td><td>INCREMENT</td></tr><tr><td>Subtract</td><td>DECREMENT</td></tr></table></div></section><section class="panel" aria-label="Program flow"><h2>Program flow</h2><div class="grid"><div class="tile A"><b>Sequential</b><small>the default: top to bottom, one statement after another</small></div><div class="tile B"><b>Conditional</b><small>if-then-else. Shoes in stock &lt; 1 → add to the daily report and order more</small></div><div class="tile C"><b>Loop</b><small>FOR or WHILE. Game: WHILE health &gt; 0 keep playing. Health ≤ 0 = game over</small></div><div class="tile D"><b>Function call</b><small>jump to another part, run it, then return</small></div><div class="tile A"><b>Exception</b><small>on an error, flow goes to the code that handles it</small></div></div></section><section class="panel" aria-label="Branch or loop?"><h2>Branch or loop?</h2><div class="vs"><div class="col B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M32 58V30M32 30L12 8M32 30l20-22"/><path class="" d="M6 8h12M46 8h12"/><circle class="s" cx="12" cy="8" r="4"/><circle class="s" cx="52" cy="8" r="4"/><circle class="s" cx="32" cy="56" r="4"/></svg><h3>Branching</h3><div class="sub">choose a path</div><ul><li>IF / ELSE IF / ELSE</li><li>IF age &gt;= 18 THEN adult ELSE minor</li><li>Rock-Paper-Scissors: IF player 2 has chosen, show both picks. ELSE remind them</li></ul></div><div class="col C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M52 24a22 22 0 0 0-40-6M12 40a22 22 0 0 0 40 6"/><path class="" d="M12 6v14h14M52 58V44H38"/></svg><h3>While loop</h3><div class="sub">repeat while true</div><ul><li>Checks the condition <b>first</b></li><li>Never becomes false = infinite loop </li><li><code>while cardsInHand &lt; 5</code>: deal a card, check again</li><li>REPEAT-UNTIL checks at the <b>end</b> instead</li></ul></div><div class="col D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><text class="s" x="32" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">1·2·3</text><path class="" d="M12 44a20 14 0 0 0 40 0M46 38l6 6-8 2"/></svg><h3>For loop</h3><div class="sub">repeat a set number of times</div><ul><li>Once for each item in a list</li><li><code>for card in range(0, 5)</code>: deal five cards, then stop</li></ul></div></div></section><section class="panel" aria-label="Logic words"><h2>Logic words</h2><div class="grid"><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M8 14h12M8 50h12M20 8v48h16a22 24 0 0 0 0-48z"/><path class="" d="M52 32h8"/></svg><b>AND</b><small>true only if <b>both</b> are true</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M8 14h14M8 50h14M16 8c8 12 8 36 0 48 20 2 36-10 40-24-4-14-20-26-40-24z"/></svg><b>OR</b><small>true if <b>either</b> is true</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M10 8v48l36-24z"/><circle class="p" cx="52" cy="32" r="5"/><path class="" d="M2 32h8M57 32h5"/></svg><b>NOT</b><small>flips true and false</small></div><div class="tile C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="" d="M32 8v46M18 54h28M10 20h44"/><path class="t" d="M10 20L2 38a8 8 0 0 0 16 0zM54 20l-8 18a8 8 0 0 0 16 0z"/></svg><b>Compare</b><small>= or == equal, != not equal, &lt; &gt; &lt;= &gt;=</small></div></div><div class="tw" style="margin-top:12px"><table class="C"><tr><th>Operator</th><th>Means</th><th>True example</th></tr><tr><td>= / ==</td><td>is equal to</td><td>5 == 5</td></tr><tr><td>!=</td><td>is not equal to</td><td>100 != 5</td></tr><tr><td>&gt;</td><td>greater than</td><td>100 &gt; 5</td></tr><tr><td>&lt;</td><td>less than</td><td>5 &lt; 100</td></tr><tr><td>&gt;=</td><td>greater than or equal</td><td>100 &gt;= 100</td></tr><tr><td>&lt;=</td><td>less than or equal</td><td>5 &lt;= 5</td></tr></table></div></section><section class="panel" aria-label="Comments and debugging"><h2>Comments and debugging</h2><div class="vs"><div class="col A"><h3>Comments</h3><div class="sub">notes for people, ignored by the computer</div><ul><li>Symbols: <code>#</code> (Python), <code>'</code> or <code>//</code></li><li>Put them before the code they explain. Say <b>why</b> and <b>how</b> it works</li><li>Windows 11 ≈ 50 million lines of code, so documentation is a must</li></ul></div><div class="col C"><h3>Debugging</h3><div class="sub">finding and fixing mistakes</div><ul><li>1. Find and <b>reproduce</b> the problem</li><li>2. Understand what the code should do (comments help)</li><li>3. Gather details: logs, what was happening</li><li>4. Use debugging tools</li><li>5. <b>Divide and conquer</b>: test small pieces</li></ul></div></div><p class="note"><b>Grace Hopper</b>, a US Navy admiral, is credited with the term "debugging" after removing a moth that crashed a 1940s computer.</p></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Oval = start/end. Parallelogram = input/output. Diamond = decision. Rectangle = process. Arrow = flow.</li><li>Plan: define → flowchart → pseudocode → code.</li><li>Six constructs: SEQUENCE, WHILE, REPEAT-UNTIL, FOR, IF-THEN-ELSE, CASE.</li><li>WHILE checks first. REPEAT-UNTIL checks last. FOR counts.</li><li>GET/READ = input. PRINT/DISPLAY = output. SET/INIT = initialize. INCREMENT/DECREMENT.</li><li>AND needs both, OR needs one.</li><li>Script = interpreted. Program = compiled.</li></ul></section>
+  <footer>Summary of playlist videos #138–139, 143–149 and CompTIA Tech+ CertMaster lessons 10.2 (Planning a Coding Project) and 10.4 (Program Flow, Documentation, Branching, Looping, Debugging). Practice it in the Tech+ Study Deck: objective 4.4 flashcards and quiz.</footer>
+</main>
+
+</body></html>
