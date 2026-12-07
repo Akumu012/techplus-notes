@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Programming concepts Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="4" y="12" width="24" height="12" rx="1.5"/><rect class="t" x="32" y="12" width="28" height="12" rx="1.5"/><rect class="t" x="4" y="28" width="14" height="12" rx="1.5"/><rect class="t" x="22" y="28" width="24" height="12" rx="1.5"/><rect class="t" x="50" y="28" width="10" height="12" rx="1.5"/><rect class="t" x="4" y="44" width="24" height="12" rx="1.5"/><rect class="t" x="32" y="44" width="28" height="12" rx="1.5"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 4.3</div>
+    <h1>Programming concepts</h1>
+    <p class="lead">Six building blocks. Think of <b>boxes, labels, trains, machines and cars</b>.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li>A <b>variable</b> is a container for a value that can <b>change</b>. A shoe store sets <code>Shoes = 7</code> and the number goes down as pairs sell. A "signed in" variable can hold true or false.</li><li>A <b>constant</b> holds a value that <b>never changes</b> once it is set, like pi to 15 decimal places. You type its name instead of the long number.</li><li>Variables and constants are both <b>identifiers</b>: unique names given to things in a program.</li><li>Good practice: <b>declare</b> a variable with its data type and a starting value at the start of the routine. Skipping this makes code harder to read and more error-prone.</li><li><b>Containers</b> hold a set of values. The two common ones are <b>arrays</b> and <b>vectors</b>.</li><li>An <b>array</b> holds many values of the <b>same type</b> in one variable, each reached by an <b>index starting at 0</b>. In <code>[23,7,451]</code>, 23 is at index 0. A <b>for loop</b> can go through every value, like listing a customer's transaction history.</li><li>Arrays can be <b>multidimensional</b>: an array of arrays is 2D, like a table, and an array of arrays of arrays is 3D, like a cube. Adding columns to a table keeps it 2D.</li><li>A <b>vector</b> is a group of same-type variables whose <b>size can change</b> while the program runs.</li><li>A <b>function</b> is code that does one job: it takes input, processes it and returns output. Write it once and reuse it. This keeps code <b>DRY</b> (Don't Repeat Yourself). Functions can be called from inside other functions (<b>nested</b>).</li><li><b>Object-oriented programming (OOP)</b> models real things (customers, seats, shows) in code. A <b>class</b> is the blueprint. <b>Objects</b> are the specific things built from it.</li><li>Classes have <b>properties</b> (attributes, like material) and <b>methods</b> (actions, like brake). Keeping them as private fields that other code can't easily change is called <b>encapsulation</b>. C++, C# and Python all support OOP.</li></ul></section>
+  
+  <section class="panel" aria-label="Names and boxes"><h2>Names and boxes</h2><div class="grid"><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 6h24l28 28-24 24L6 30z"/><circle class="p" cx="18" cy="18" r="4"/></svg><b>Identifier</b><small>the name of a variable or function. No spaces, can't start with a number: total_price</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M8 22l24-12 24 12v26L32 60 8 48z"/><path class="" d="M8 22l24 12 24-12M32 34v26"/><text class="s" x="32" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">x</text></svg><b>Variable</b><small>a box whose contents can change</small></div><div class="tile A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M8 22l24-12 24 12v26L32 60 8 48z"/><path class="" d="M8 22l24 12 24-12M32 34v26"/><text class="s" x="32" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">x</text></svg><b>Constant</b><small>a locked box: value never changes</small></div></div></section><section class="panel" aria-label="Collections, machines, things"><h2>Collections, machines, things</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="2" y="18" width="18" height="26" rx="3"/><text class="s" x="11" y="35" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">0</text><rect class="t" x="22" y="18" width="18" height="26" rx="3"/><text class="s" x="31" y="35" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">1</text><rect class="t" x="42" y="18" width="18" height="26" rx="3"/><text class="s" x="51" y="35" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">2</text><path class="" d="M2 50h60"/><circle class="p" cx="10" cy="54" r="4"/><circle class="p" cx="30" cy="54" r="4"/><circle class="p" cx="50" cy="54" r="4"/></svg><b>Array</b><small>carriages in order. Position (index) starts at <b>0</b></small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="p" cx="24" cy="34" r="12"/><path class="" d="M24 18v4M24 46v4M8 34h4M36 34h4"/><circle class="p" cx="44" cy="26" r="8"/><path class="" d="M2 34h6M52 34h10M58 28l4 6-4 6"/><circle class="s" cx="24" cy="34" r="4"/></svg><b>Function</b><small>a reusable machine: inputs in, result out. Write once, use often</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 40l6-16a6 6 0 0 1 6-4h28a6 6 0 0 1 6 4l6 16v10H6z"/><circle class="p" cx="18" cy="50" r="6"/><circle class="p" cx="46" cy="50" r="6"/><path class="" d="M16 28h32"/></svg><b>Object</b><small>data + actions: a car has colour (property) and drive() (method)</small></div></div><p class="note">CompTIA groups them like this: <b>identifiers</b> = variables and constants (named values). <b>Containers</b> = arrays and vectors (hold a set of values).</p></section><section class="panel" aria-label="Variables and constants"><h2>Variables and constants</h2><div class="vs"><div class="col A"><h3>Variable</h3><div class="sub">the value can change</div><ul><li>Shoe store: <code>Shoes = 7</code> at opening, then it goes down with sales and up with deliveries</li><li>Login: <code>signedIn</code> = true after log in, false after log out</li><li><b>Declare</b> it with a type and starting value at the start of the routine</li></ul></div><div class="col C"><h3>Constant</h3><div class="sub">set once, never changes</div><ul><li>Pi to 15 decimal places</li><li>Type the constant's name instead of the long number</li></ul></div></div></section><section class="panel" aria-label="Arrays and vectors"><h2>Arrays and vectors</h2><div class="tw"><table class="B"><tr><th>Index</th><th>0</th><th>1</th><th>2</th></tr><tr><td>Value</td><td>23</td><td>7</td><td>451</td></tr></table></div><div class="vs" style="margin-top:12px"><div class="col B"><h3>Array</h3><div class="sub">many values, one variable</div><ul><li>All values the <b>same type</b>, reached by <b>index</b> (starts at 0)</li><li>One variable for all of a customer's transactions</li><li>A <b>for loop</b> walks through every value to list them</li><li><b>Multidimensional</b>: a table = 2D, a cube = 3D. More columns still = 2D</li></ul></div><div class="col D"><h3>Vector</h3><div class="sub">a flexible group</div><ul><li>A group of variables of the same type</li><li>How many it holds can <b>change while the program runs</b></li></ul></div></div></section><section class="panel" aria-label="Functions"><h2>Functions</h2><div class="flow"><div class="tile B"><span class="num">1</span><b>Name it</b><small>write it separately from the main code</small></div><div class="arr">→</div><div class="tile B"><span class="num">2</span><b>Call it</b><small>its name + parentheses: <code>add(2, 3)</code></small></div><div class="arr">→</div><div class="tile B"><span class="num">3</span><b>Arguments in</b><small>the values inside the parentheses</small></div><div class="arr">→</div><div class="tile B"><span class="num">4</span><b>Value returned</b><small>the result goes back to the main code</small></div></div><div class="tw" style="margin-top:12px"><table class="A"><tr><th>Example</th></tr><tr><td><code>function add(num1, num2)<br>&nbsp;&nbsp;return num1 + num2<br>end</code></td></tr></table></div><p class="note"><b>DRY</b> = Don't Repeat Yourself. Write the code once in a function instead of copying and pasting it. A function needs <b>input and output</b>, and can be <b>nested</b> (called from inside another function). Example: capitalize the first letter of every sentence.</p></section><section class="panel" aria-label="Object-oriented programming (OOP)"><h2>Object-oriented programming (OOP)</h2><div class="flow"><div class="tile D"><b>Class</b><small>the <b>blueprint</b> or template. Example: Cup</small></div><div class="arr">→</div><div class="tile D"><b>Objects</b><small>specific models built from it: paper travel cup, ceramic mug, metal trophy</small></div></div><div class="vs" style="margin-top:12px"><div class="col A"><h3>Properties</h3><div class="sub">attributes: what it has</div><ul><li>Cup: design, weight (30 g, 300 g, 3 kg), material (paper, ceramic, metal)</li></ul></div><div class="col C"><h3>Methods</h3><div class="sub">behaviours: what it does</div><ul><li>Car: start engine, accelerate, brake, start wipers</li><li>Can take input, give output and change data</li></ul></div></div><p class="note"><b>Encapsulation</b>: properties and methods are kept as private <b>fields</b> that other programs can't easily change, so every object made from the class has the same properties. OOP models real things (a ticket app tracks customers, venues, seats, shows). Supported by <b>C++, C# and Python</b>. Older programs were just one long list of instructions.</p></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>Identifiers = variables (change) and constants (don't).</li><li>Containers = arrays (fixed set, same type, index from 0) and vectors (size can change).</li><li>Function = input → process → output. Keeps code DRY.</li><li>Class = blueprint. Object = the thing built from it. Object = properties + methods.</li><li>Encapsulation = keeping an object's data private inside the class.</li></ul></section>
+  <footer>Summary of playlist videos #140–142, 150–151 and CompTIA Tech+ CertMaster lessons 10.3 (Variables, Arrays) and 10.4 (Functions, Object-Oriented Programming). Practice it in the Tech+ Study Deck: objective 4.3 flashcards and quiz.</footer>
+</main>
+
+</body></html>
