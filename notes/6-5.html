@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Small wireless network security Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #e4e9ee; --fg: #14202b; --muted: #566879; --line: #cbd5de;
+  --a: #0b6e8a; --a-bg: #dcf0f6;
+  --b: #6a3fa0; --b-bg: #ece3f7;
+  --c: #8a5a00; --c-bg: #f8ecd0;
+  --d: #1e7a4c; --d-bg: #dff1e7;
+  --bad: #b3382c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+    --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #17212a; --surface-2: #1f2c37; --fg: #e6edf2; --muted: #93a4b3; --line: #2c3b48;
+  --a: #5cc0dc; --a-bg: #12333d; --b: #b794e6; --b-bg: #2d2140; --c: #f0bd5a; --c-bg: #3a2e12; --d: #5bc58a; --d-bg: #17352a; --bad: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 48rem; margin: 0 auto; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.hero .big { width: clamp(72px, 18vw, 104px); height: auto; grid-row: 1 / span 3; color: var(--a); }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 40rem; grid-column: 1 / -1; }
+h2 { font-size: 0.85rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+.note b { color: var(--fg); }
+.ic { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .t { fill: currentColor; fill-opacity: 0.16; }
+.ic .s { fill: currentColor; stroke: none; }
+.ic .p { fill: var(--surface); }
+.inl { width: 1.1em; height: 1.1em; vertical-align: -0.2em; display: inline-block; color: var(--ac, var(--a)); }
+.e { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; }
+
+.A { --ac: var(--a); --ac-bg: var(--a-bg); } .B { --ac: var(--b); --ac-bg: var(--b-bg); }
+.C { --ac: var(--c); --ac-bg: var(--c-bg); } .D { --ac: var(--d); --ac-bg: var(--d-bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 12px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; min-width: 0; }
+.tile .ic { width: 64px; height: 64px; color: var(--ac); }
+.tile b { font-size: 1rem; color: var(--fg); overflow-wrap: anywhere; }
+.tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+
+.flow { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.flow .tile { flex: 1 1 110px; position: relative; }
+.flow .arr { align-self: center; color: var(--muted); font-size: 1.4rem; flex: none; }
+.num { position: absolute; top: 6px; left: 8px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ac); }
+
+.ladder { display: flex; align-items: flex-end; gap: 6px; }
+.ladder .step { flex: 1 1 0; min-width: 0; border-radius: 12px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 8px 4px; display: grid; gap: 3px; justify-items: center; text-align: center; align-content: end; }
+.ladder .step b { font-size: 0.88rem; overflow-wrap: anywhere; }
+.ladder .step small { font-size: 0.74rem; color: var(--muted); line-height: 1.2; overflow-wrap: anywhere; }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { border-radius: 14px; border: 2px solid var(--ac); background: var(--ac-bg); padding: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.col .ic { width: 72px; height: 72px; color: var(--ac); justify-self: center; }
+.col h3 { margin: 0; text-align: center; font-size: 1.1rem; color: var(--ac); }
+.col .sub { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: -2px; }
+.col ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+.col li { margin-bottom: 2px; }
+
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 12px; min-width: 0; }
+.row .ic { width: 44px; height: 44px; color: var(--ac); justify-self: center; }
+.row b { color: var(--ac); }
+.row span { font-size: 0.92rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: var(--ac-bg); color: var(--ac); font-family: var(--font-mono); font-size: 0.8rem; }
+.tw { overflow-x: auto; }
+.tbls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tbls figcaption { font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; color: var(--muted); }
+.tbls figure { margin: 0; min-width: 0; }
+
+.sum ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; line-height: 1.5; }
+.remember { background: var(--fg); color: var(--bg); border-radius: 16px; padding: 18px 20px; }
+.remember b { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.04em; }
+.remember ul { margin: 6px 0 0; padding-left: 1.1rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .flow { flex-direction: column; }
+  .flow .arr { transform: rotate(90deg); }
+  .flow .tile { flex: none; }
+  .ladder { flex-wrap: wrap; align-items: stretch; }
+  .ladder .step { flex: 1 1 28%; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+}
+</style>
+<main class="wrap"><nav style="font-family:var(--font-mono,monospace);font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap"><a href="../index.html" style="color:var(--a)">&larr; All notes</a><a href="../deck/index.html" style="color:var(--a)">Study Deck</a><a href="../plan.html" style="color:var(--a)">Study plan</a></nav>
+  <header class="hero">
+    <svg class="ic big" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="8" y="42" width="8" height="12" rx="1.5"/><rect class="s" x="22" y="32" width="8" height="22" rx="1.5"/><rect class="s" x="36" y="22" width="8" height="32" rx="1.5"/><rect class="t" x="50" y="10" width="8" height="44" rx="1.5"/></svg>
+    <div class="eyebrow">CompTIA Tech+ · objective 6.5</div>
+    <h1>Small wireless network security</h1>
+    <p class="lead">Lock the Wi-Fi like a front door: <b>new name, new passwords, strong encryption</b>.</p>
+  </header>
+  <section class="panel sum" aria-label="Lesson summary"><h2>Lesson summary</h2><ul><li>Securing a small network means protecting both the <b>data</b> (encryption) and the <b>equipment</b> (locks).</li><li>Wi-Fi works without encryption, but then outsiders can join, see private data or disrupt the network. Each new Wi-Fi generation supports the same or better security.</li><li><b>WEP</b> (1997, 64 or 128-bit) is easily hacked and <b>deprecated</b>. <b>WPA</b> (2003) brought 256-bit encryption, <b>WPA2</b> added <b>AES</b>, and <b>WPA3</b> has personal and business versions. Most routers support WPA2 and WPA3.</li><li>On the router, change the default <b>SSID</b> and passwords. The SSID is <b>case-sensitive</b>. After a Wi-Fi password change, every device must reconnect.</li><li>A <b>pre-shared key</b> (PSK) is the one Wi-Fi password IT gives to users. Its risk: it can be passed on to the wrong people.</li><li>Turn on the <b>guest network</b> for visitors, but give it a password so strangers can't use up your bandwidth.</li><li>Physical and device security: lock doors and closets, use cable locks, give every computer a login password, and use biometrics. Upgrade from the router's built-in firewall to a <b>standalone firewall</b> if the data is sensitive.</li></ul></section>
+  <section class="panel" aria-label="Encryption ladder: weak to strong"><h2>Encryption ladder: weak to strong</h2><div class="ladder"><div class="step A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:51px;height:51px;color:var(--ac)"><rect class="t" x="14" y="30" width="36" height="26" rx="4"/><path class="" d="M20 30v-10a12 12 0 0 1 24-2"/><circle class="s" cx="32" cy="43" r="3"/></svg><b>Open</b><small>none</small></div><div class="step A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:56px;height:56px;color:var(--ac)"><rect class="t" x="14" y="30" width="36" height="26" rx="4"/><path class="" d="M20 30v-10a12 12 0 0 1 24 0v10"/><path class="" d="M30 30l-4 8 8 4-4 10"/></svg><b>WEP</b><small>broken</small></div><div class="step A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:62px;height:62px;color:var(--ac)"><rect class="t" x="14" y="30" width="36" height="26" rx="4"/><path class="" d="M20 30v-10a12 12 0 0 1 24 0v10"/><path class="" d="M24 44h16"/></svg><b>WPA</b><small>weak</small></div><div class="step A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:68px;height:68px;color:var(--ac)"><rect class="t" x="20" y="30" width="24" height="20" rx="4"/><path class="" d="M24 30v-8a8 8 0 0 1 16 0v8"/><circle class="s" cx="32" cy="40" r="2.5"/></svg><b>WPA2</b><small>strong (AES)</small></div><div class="step A"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" style="width:74px;height:74px;color:var(--ac)"><path class="t" d="M6 56V20h8v8h8v-8h8v-8h4v8h8v8h8v-8h8v36z"/><rect class="p" x="26" y="40" width="12" height="16" rx="6"/></svg><b>WPA3</b><small>strongest</small></div></div><div class="tw" style="margin-top:14px"><table class="A"><thead><tr><th>Protocol</th><th>From the guide</th></tr></thead><tbody><tr><td><b>WEP</b> (Wired Equivalent Privacy)</td><td>1997. 64 or 128-bit. The password had to be exactly 10 hexadecimal characters, so many people in the US used their phone number. Easily hacked; now <b>deprecated</b> (no longer used).</td></tr><tr><td><b>WPA</b> (Wi-Fi Protected Access)</td><td>2003. Improved 256-bit encryption.</td></tr><tr><td><b>WPA2</b></td><td>Adds the <b>AES</b> (Advanced Encryption Standard) algorithm.</td></tr><tr><td><b>WPA3</b></td><td>Current. Separate versions for <b>personal</b> and <b>business</b> use. Most routers support WPA2 and WPA3.</td></tr></tbody></table></div></section><section class="panel" aria-label="Set up and lock a Wi-Fi network (guide video)"><h2>Set up and lock a Wi-Fi network (guide video)</h2><div class="flow"><div class="tile A"><span class="num">1</span><span class="e" style="font-size:2.2rem" aria-hidden="true">🖥️</span><b>Wired PC</b><small>open a browser and type the router's address (on the sticker underneath)</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">2</span><span class="e" style="font-size:2.2rem" aria-hidden="true">🔐</span><b>Log in</b><small>default is often admin / password. Change it!</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">3</span><span class="e" style="font-size:2.2rem" aria-hidden="true">📶</span><b>Wireless tab</b><small>type the SSID (network name), then Apply Settings</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">4</span><span class="e" style="font-size:2.2rem" aria-hidden="true">🔒</span><b>Wireless Security tab</b><small>mode WPA2 Personal + shared key (the Wi-Fi password), then Apply Settings</small></div><span class="arr" aria-hidden="true">→</span><div class="tile A"><span class="num">5</span><span class="e" style="font-size:2.2rem" aria-hidden="true">💻</span><b>Connect laptop</b><small>Network → Wi-Fi → pick the SSID → Connect → type the key → Next</small></div></div><p class="note">You can also change the SSID and password later from a <b>phone app</b> or browser. The <b>SSID is case-sensitive</b>, and after a password change <b>every device must reconnect</b>.</p></section><section class="panel" aria-label="Do this on a new router"><h2>Do this on a new router</h2><div class="grid"><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M6 6h24l28 28-24 24L6 30z"/><circle class="p" cx="18" cy="18" r="4"/></svg><b>Change the SSID</b><small>don't show the brand or personal info</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="20" cy="32" r="14"/><circle class="p" cx="20" cy="32" r="5"/><path class="" d="M34 32h24M50 32v10M42 32v8"/></svg><b>Change both passwords</b><small>Wi-Fi (PSK) and router admin</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M32 46V18M20 30l12-12 12 12"/></svg><b>Update firmware</b></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M14 14l36 36"/></svg><b>Disable WPS</b></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="24" width="48" height="20" rx="6"/><rect class="t" x="4" y="32" width="10" height="22" rx="4"/><rect class="t" x="50" y="32" width="10" height="22" rx="4"/><path class="" d="M14 54v4M50 54v4"/></svg><b>Guest network</b><small>for visitors and IoT</small></div><div class="tile B"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="26"/><path class="" d="M6 32h52M32 6c-14 14-14 38 0 52M32 6c14 14 14 38 0 52M10 20h44M10 44h44"/></svg><b>Remote admin off</b><small>if you don't need it</small></div></div></section><section class="panel" aria-label="Open or encrypted?"><h2>Open or encrypted?</h2><div class="vs"><div class="col C"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="t" d="M22 30a14 14 0 1 1 28 0c0 8-8 10-8 18a8 8 0 0 1-16 0"/><path class="" d="M32 30a4 4 0 1 1 8 0"/></svg><h3>Open network</h3><div class="sub">anyone nearby can capture your traffic</div><ul><li>No password, easy to join (cafés, public places)</li><li>Usually only a modem and router on it, so no computers to attack</li><li>But data crossing it can still be stolen</li><li>Outsiders can join, snoop or disrupt</li></ul></div><div class="col D"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="20" y="30" width="24" height="20" rx="4"/><path class="" d="M24 30v-8a8 8 0 0 1 16 0v8"/><circle class="s" cx="32" cy="40" r="2.5"/></svg><h3>Encrypted network</h3><div class="sub">traffic is scrambled</div><ul><li>Set up automatically when you turn on wireless security</li><li>Only people you invite can join</li><li>Computers on it are safe from tampering</li></ul></div></div><p class="note"><b>Hiding the SSID is not security.</b> Encryption and a strong password are.</p></section><section class="panel" aria-label="Keys, guests and the building"><h2>Keys, guests and the building</h2><div class="rows"><div class="row B"><span class="e" style="font-size:1.8rem;text-align:center" aria-hidden="true">🗝️</span><span><b>Pre-shared key (PSK)</b> one Wi-Fi password that IT sets on the router or access point and gives to users. Risk: it may get shared with the wrong people.</span></div><div class="row B"><span class="e" style="font-size:1.8rem;text-align:center" aria-hidden="true">🧑‍🤝‍🧑</span><span><b>Guest network</b> switch it on or off in the router. Give it a password so random people can't use up your bandwidth.</span></div><div class="row C"><span class="e" style="font-size:1.8rem;text-align:center" aria-hidden="true">🚪</span><span><b>Physical security</b> lock doors and closets so thieves can't take equipment. Use cable locks on laptops.</span></div><div class="row C"><span class="e" style="font-size:1.8rem;text-align:center" aria-hidden="true">👆</span><span><b>Device login</b> every computer needs a password: strong, but not so hard it frustrates the user. Biometrics (a fingerprint scanner) make logging in easy and keep attackers out.</span></div><div class="row D"><span class="e" style="font-size:1.8rem;text-align:center" aria-hidden="true">🧱</span><span><b>Firewall</b> the router's built-in firewall is fine for a basic network. A bigger network, or one with sensitive data (an accounting office holding tax returns), should add a <b>standalone small office firewall</b>.</span></div></div></section>
+  <section class="remember" aria-label="Remember"><b>REMEMBER</b><ul><li>WPA3 &gt; WPA2 &gt; WPA &gt; WEP &gt; open.</li><li>Change SSID, Wi-Fi and admin passwords.</li><li>Hidden SSID does not secure anything.</li><li>WEP = 1997, deprecated, 10 hex characters. WPA = 2003. WPA2 = AES. WPA3 = personal + business.</li><li>SSID is case-sensitive. A new Wi-Fi password means every device reconnects.</li><li>PSK risk: the key gets shared. Guest network still needs a password.</li><li>Lock rooms, cable-lock laptops, password every computer, standalone firewall for sensitive data.</li></ul></section>
+  <footer>Summary of playlist videos #185–186 and CompTIA Tech+ guide lesson 5.4 (page 5.4.5 Securing Small Wireless Networks and the 5.4.6 video). Practice it in the Tech+ Study Deck: objective 6.5 flashcards and quiz.</footer>
+</main>
+
+</body></html>
