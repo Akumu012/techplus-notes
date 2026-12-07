@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech+ Study Notes</title>
+<meta name="description" content="Free study notes, flashcards and quizzes for CompTIA Tech+ (FC0-U71), one visual page per exam objective.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --bg:#eef1f4; --surface:#fff; --surface-2:#e4e9ee; --fg:#14202b; --muted:#566879; --line:#cbd5de;
+  --a:#0b6e8a; --a-bg:#dcf0f6; --b:#6a3fa0; --b-bg:#ece3f7; --c:#8a5a00; --c-bg:#f8ecd0; --d:#1e7a4c; --d-bg:#dff1e7;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0f161c; --surface:#17212a; --surface-2:#1f2c37; --fg:#e6edf2; --muted:#93a4b3; --line:#2c3b48;
+  --a:#5cc0dc; --a-bg:#12333d; --b:#b794e6; --b-bg:#2d2140; --c:#f0bd5a; --c-bg:#3a2e12; --d:#5bc58a; --d-bg:#17352a; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0f161c; --surface:#17212a; --surface-2:#1f2c37; --fg:#e6edf2; --muted:#93a4b3; --line:#2c3b48;
+  --a:#5cc0dc; --a-bg:#12333d; --b:#b794e6; --b-bg:#2d2140; --c:#f0bd5a; --c-bg:#3a2e12; --d:#5bc58a; --d-bg:#17352a; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 var(--font-body); padding:32px 16px 64px; }
+.wrap { max-width:52rem; margin:0 auto; display:grid; gap:22px; }
+.eyebrow { font:500 .8rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+h1 { font-size:clamp(2rem,7vw,2.8rem); line-height:1.1; margin:4px 0 8px; }
+.lead { color:var(--muted); margin:0; max-width:40rem; }
+.start { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.big { display:grid; gap:4px; text-decoration:none; color:var(--fg); background:var(--surface); border:2px solid var(--a); border-radius:16px; padding:18px; }
+.big:hover { background:var(--a-bg); }
+.big b { font-size:1.15rem; color:var(--a); }
+.big small { color:var(--muted); }
+section.dom { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px; }
+.dom h2 { margin:0 0 4px; font-size:1.1rem; }
+.dom .w { font:500 .8rem var(--font-mono); color:var(--muted); margin-bottom:12px; }
+.dom ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px; }
+.dom a { display:flex; gap:10px; align-items:baseline; text-decoration:none; color:var(--fg); background:var(--surface-2); border-radius:10px; padding:9px 12px; border:1px solid transparent; }
+.dom a:hover { border-color:var(--ac); }
+.dom a span { font:600 .85rem var(--font-mono); color:var(--ac); min-width:2.2em; }
+.A { --ac:var(--a); } .B { --ac:var(--b); } .C { --ac:var(--c); } .D { --ac:var(--d); }
+footer { color:var(--muted); font-size:.85rem; line-height:1.5; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">CompTIA Tech+ · FC0-U71</div>
+    <h1>Tech+ Study Notes</h1>
+    <p class="lead">One visual page for every exam objective, plus flashcards, quizzes and practice checkpoints. Free to use.</p>
+  </header>
+
+  <div class="start">
+    <a class="big" href="deck/index.html"><b>Study Deck &rarr;</b><small>Flashcards and a quiz for every objective, domain reviews and timed checkpoints.</small></a>
+    <a class="big" href="plan.html"><b>Study plan &rarr;</b><small>A day-by-day plan through all six domains, with a summary of each objective.</small></a>
+  </div>
+
+  <section class="dom A"><h2>1.0 IT Concepts and Terminology</h2><div class="w">13% of the exam</div><ul>
+    <li><a href="notes/1-1.html"><span>1.1</span>Computing cycle</a></li>
+    <li><a href="notes/1-2.html"><span>1.2</span>Number systems</a></li>
+    <li><a href="notes/1-3.html"><span>1.3</span>Units of measure</a></li>
+    <li><a href="notes/1-4.html"><span>1.4</span>Troubleshooting methodology</a></li>
+  </ul></section>
+
+  <section class="dom B"><h2>2.0 Infrastructure</h2><div class="w">24% of the exam</div><ul>
+    <li><a href="notes/2-1.html"><span>2.1</span>Common computing devices</a></li>
+    <li><a href="notes/2-2.html"><span>2.2</span>Internal components</a></li>
+    <li><a href="notes/2-3.html"><span>2.3</span>Storage types</a></li>
+    <li><a href="notes/2-4.html"><span>2.4</span>Peripheral installation</a></li>
+    <li><a href="notes/2-5.html"><span>2.5</span>Input/output interfaces</a></li>
+    <li><a href="notes/2-6.html"><span>2.6</span>Virtualization and cloud</a></li>
+    <li><a href="notes/2-7.html"><span>2.7</span>Internet service types</a></li>
+    <li><a href="notes/2-8.html"><span>2.8</span>Basic networking concepts</a></li>
+    <li><a href="notes/2-9.html"><span>2.9</span>Small wireless networks</a></li>
+  </ul></section>
+
+  <section class="dom C"><h2>3.0 Applications and Software</h2><div class="w">18% of the exam</div><ul>
+    <li><a href="notes/3-1.html"><span>3.1</span>Operating system components</a></li>
+    <li><a href="notes/3-2.html"><span>3.2</span>Operating system purpose</a></li>
+    <li><a href="notes/3-3.html"><span>3.3</span>Software types</a></li>
+    <li><a href="notes/3-4.html"><span>3.4</span>Web browser features</a></li>
+    <li><a href="notes/3-5.html"><span>3.5</span>Artificial intelligence uses</a></li>
+  </ul></section>
+
+  <section class="dom D"><h2>4.0 Software Development Concepts</h2><div class="w">13% of the exam</div><ul>
+    <li><a href="notes/4-1.html"><span>4.1</span>Programming language categories</a></li>
+    <li><a href="notes/4-2.html"><span>4.2</span>Fundamental data types</a></li>
+    <li><a href="notes/4-3.html"><span>4.3</span>Programming concepts</a></li>
+    <li><a href="notes/4-4.html"><span>4.4</span>Organization and logic</a></li>
+  </ul></section>
+
+  <section class="dom A"><h2>5.0 Data and Database Fundamentals</h2><div class="w">13% of the exam</div><ul>
+    <li><a href="notes/5-1.html"><span>5.1</span>Value of data</a></li>
+    <li><a href="notes/5-2.html"><span>5.2</span>Database concepts</a></li>
+    <li><a href="notes/5-3.html"><span>5.3</span>Database structures</a></li>
+    <li><a href="notes/5-4.html"><span>5.4</span>Data backup concepts</a></li>
+  </ul></section>
+
+  <section class="dom B"><h2>6.0 Security</h2><div class="w">19% of the exam</div><ul>
+    <li><a href="notes/6-1.html"><span>6.1</span>Security concepts and frameworks</a></li>
+    <li><a href="notes/6-2.html"><span>6.2</span>Device security</a></li>
+    <li><a href="notes/6-3.html"><span>6.3</span>Password best practices</a></li>
+    <li><a href="notes/6-4.html"><span>6.4</span>Encryption use cases</a></li>
+    <li><a href="notes/6-5.html"><span>6.5</span>Small wireless network security</a></li>
+  </ul></section>
+
+  <footer>Unofficial study notes written in my own words. Not affiliated with or endorsed by CompTIA. CompTIA and CompTIA Tech+ are trademarks of CompTIA, Inc. Quiz scores and plan ticks are saved only in your own browser.</footer>
+</main>
+</body>
+</html>
